@@ -1,0 +1,36 @@
+hardware:
+  name: "NVIDIA Blackwell B200"
+  architecture: "SM100"
+  compute_capability: [10, 0]
+  sm_count: 160
+  hbm3e_bandwidth_tb_s: 8.0
+  tensor_core_fp4_tflops: 4500.0
+  cuda_core_fp32_tflops: 90.0
+  max_warps_per_sm: 64
+  max_threads_per_sm: 2048
+  registers_per_sm: 65536
+  shared_memory_per_sm_kb: 228
+
+kernel_config:
+  small_m_gemv:
+    target_batches: [1, 2, 4, 8]
+    elements_per_thread_step: 16
+    warps_per_block: 4
+    threads_per_block: 128
+    unroll_depth: 16
+    use_register_lut: true
+    bypass_intermediate_workspace: true
+
+sampler_config:
+  ears:
+    enabled: true
+    beta: 0.10
+    epsilon: 1.0e-10
+  reset:
+    enabled: true
+    base_temperature: 0.70
+    target_step_entropy: 1.20
+    entropy_std: 0.30
+    damping_gamma: 0.35
+    boundary_tokens: ["\n", "\n\n", "</think>", "Step ", "## ", "\\boxed{"]
+
