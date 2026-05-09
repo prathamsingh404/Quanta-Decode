@@ -1,0 +1,26 @@
+hardware:
+  name: "NVIDIA GeForce RTX 5050 Laptop GPU"
+  architecture: "SM120"
+  compute_capability: [12, 0]
+  sm_count: 24
+  memory_bandwidth_gb_s: 288.0
+  cuda_core_fp32_tflops: 14.5
+  max_warps_per_sm: 48
+  max_threads_per_sm: 1536
+  registers_per_sm: 65536
+
+kernel_config:
+  small_m_gemv:
+    target_batches: [1, 2, 4, 8]
+    warps_per_block: 4
+    threads_per_block: 128
+    unroll_depth: 8
+
+sampler_config:
+  ears:
+    enabled: true
+    beta: 0.12
+  reset:
+    enabled: true
+    base_temperature: 0.80
+
