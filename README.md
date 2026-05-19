@@ -9,3 +9,5 @@ Standard speculative decoding acceptance collapses at temperature >= 0.6.
 Multi-step reasoning suffers from cumulative 4-bit rounding noise.
 > [!NOTE]
 > Intuition: Tensor Cores are 18-wheelers carrying 128 pallets; CUDA-Cores are agile motorcycles for 1 package.
+> [!NOTE]
+> Intuition: EARS lets the master chef accept paprika when uncertain instead of rolling rigid dice.
