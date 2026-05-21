@@ -11,3 +11,5 @@ Multi-step reasoning suffers from cumulative 4-bit rounding noise.
 > Intuition: Tensor Cores are 18-wheelers carrying 128 pallets; CUDA-Cores are agile motorcycles for 1 package.
 > [!NOTE]
 > Intuition: EARS lets the master chef accept paprika when uncertain instead of rolling rigid dice.
+> [!NOTE]
+> Intuition: ReSET checks compass headings at macro-step boundaries to keep the model on track.
