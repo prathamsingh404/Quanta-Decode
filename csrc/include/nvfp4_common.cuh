@@ -12,3 +12,6 @@ __device__ __constant__ static const float E2M1_SIGNED_LUT[16] = {
 namespace quanta_decode {
 __device__ __forceinline__ float unpack_e2m1_to_fp32(uint8_t nibble) { return E2M1_SIGNED_LUT[nibble & 0x0F]; }
 }
+namespace quanta_decode {
+__device__ __forceinline__ float e4m3_to_fp32(uint8_t b) { uint32_t s=(b>>7)&1; uint32_t e=(b>>3)&0xF; uint32_t m=b&7; if(e==0) return (m/8.0f)*0.015625f; uint32_t f=(s<<31)|(((e-7)+127)<<23)|(m<<20); return __uint_as_float(f); }
+}
