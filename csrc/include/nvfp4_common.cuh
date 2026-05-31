@@ -15,3 +15,6 @@ __device__ __forceinline__ float unpack_e2m1_to_fp32(uint8_t nibble) { return E2
 namespace quanta_decode {
 __device__ __forceinline__ float e4m3_to_fp32(uint8_t b) { uint32_t s=(b>>7)&1; uint32_t e=(b>>3)&0xF; uint32_t m=b&7; if(e==0) return (m/8.0f)*0.015625f; uint32_t f=(s<<31)|(((e-7)+127)<<23)|(m<<20); return __uint_as_float(f); }
 }
+namespace quanta_decode {
+__device__ __forceinline__ void unpack_byte_nvfp4(uint8_t p, float& v0, float& v1) { v0 = E2M1_SIGNED_LUT[p & 0x0F]; v1 = E2M1_SIGNED_LUT[(p>>4) & 0x0F]; }
+}
