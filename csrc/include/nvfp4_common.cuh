@@ -18,3 +18,7 @@ __device__ __forceinline__ float e4m3_to_fp32(uint8_t b) { uint32_t s=(b>>7)&1; 
 namespace quanta_decode {
 __device__ __forceinline__ void unpack_byte_nvfp4(uint8_t p, float& v0, float& v1) { v0 = E2M1_SIGNED_LUT[p & 0x0F]; v1 = E2M1_SIGNED_LUT[(p>>4) & 0x0F]; }
 }
+namespace quanta_decode {
+__device__ __forceinline__ void unpack_word8_nvfp4(uint32_t w, float o[8]) { #pragma unroll
+ for(int i=0;i<8;++i) o[i]=E2M1_SIGNED_LUT[(w>>(i*4))&0xF]; }
+}
