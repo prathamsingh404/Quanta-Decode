@@ -6,3 +6,5 @@ def quantize_scalar_e2m1(val: float) -> int:
     sign = 1 if val < 0 else 0
     diffs = torch.abs(E2M1_MAGNITUDES - abs(val))
     return (sign << 3) | (torch.argmin(diffs).item() & 0x7)
+
+# Group-16 scale calculation and block normalization
