@@ -13,3 +13,7 @@ Multi-step reasoning suffers from cumulative 4-bit rounding noise.
 > Intuition: EARS lets the master chef accept paprika when uncertain instead of rolling rigid dice.
 > [!NOTE]
 > Intuition: ReSET checks compass headings at macro-step boundaries to keep the model on track.
+
+### NVFP4 Bit Layout
+`[Sign (1 bit) | Exponent (2 bits) | Mantissa (1 bit)]`
+Values: +/- {0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0}
