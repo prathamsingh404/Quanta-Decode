@@ -17,3 +17,14 @@ Multi-step reasoning suffers from cumulative 4-bit rounding noise.
 ### NVFP4 Bit Layout
 `[Sign (1 bit) | Exponent (2 bits) | Mantissa (1 bit)]`
 Values: +/- {0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0}
+
+
+```mermaid
+sequenceDiagram
+    participant HBM as HBM3e Memory
+    participant Reg as Warp Registers
+    participant FMA as CUDA Core FMAs
+    HBM->>Reg: Coalesced 128-bit uint4 load
+    Reg->>Reg: Bitwise Nibble Unpack + LUT
+    Reg->>FMA: Direct FMA Multiply-Add
+```
