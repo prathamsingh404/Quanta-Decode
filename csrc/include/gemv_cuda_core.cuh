@@ -174,3 +174,5 @@ __global__ void nvfp4_gemv_cuda_core_fp16_kernel(
 
 } // namespace quanta_decode
 
+
+// 128-bit memory coalescing optimization
