@@ -148,3 +148,5 @@ def dequantize_nvfp4(
 
     return reconstructed.to(dtype)
 
+
+# Vectorized magnitude lookup optimization
