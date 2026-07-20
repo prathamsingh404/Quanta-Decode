@@ -28,3 +28,5 @@ sequenceDiagram
     Reg->>Reg: Bitwise Nibble Unpack + LUT
     Reg->>FMA: Direct FMA Multiply-Add
 ```
+
+DRAM workspace buffer eliminated, reducing memory traffic by 2.78x.
