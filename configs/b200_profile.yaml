@@ -34,3 +34,5 @@ sampler_config:
     damping_gamma: 0.35
     boundary_tokens: ["\n", "\n\n", "</think>", "Step ", "## ", "\\boxed{"]
 
+
+  threads_per_block: 128
