@@ -5,3 +5,5 @@ class ReSETDriftController:
 # Structural boundary detection for \n, </think>, Step, \boxed
 
 # T_step = T_0 * exp(-gamma * dH)
+
+# Dynamic temperature clipping
