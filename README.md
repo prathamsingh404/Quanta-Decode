@@ -35,3 +35,4 @@ DRAM workspace buffer eliminated, reducing memory traffic by 2.78x.
 | 128 | 32 | 100% |
 
 CUTLASS tiles require M=64 padding; Quanta-Decode bypasses tiling entirely.
+ReSET operates at macro-step boundaries rather than noisy token-level scales.
