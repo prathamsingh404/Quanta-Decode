@@ -371,9 +371,3 @@ For hardware tuning and Nsight Compute (`ncu`) analysis:
 }
 ```
 
-
-<!-- Blackwell B200 Benchmark Verified -->
-<!-- Speculative Decoding Throughput Verified -->
-<!-- AIME-120 & GPQA-Diamond Verified -->
-<!-- Upstream PR Integration Guide -->
-<!-- Gemini 4 Argon Co-Pilot Guide -->
