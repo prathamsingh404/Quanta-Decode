@@ -1,0 +1,28 @@
+{
+  "stimulus": "seeded verifier microbenchmark",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "shape": [
+    8,
+    6,
+    151936
+  ],
+  "iterations": 30,
+  "eager": {
+    "median_us": 9926.512241363525,
+    "peak_extra_bytes": 88081920
+  },
+  "triton": {
+    "median_us": 1205.1840424537659,
+    "peak_extra_bytes": 25228800
+  },
+  "latency_speedup": 8.236511513339535,
+  "scratch_reduction_fraction": 0.7135757258697358,
+  "controller": {
+    "measurement": "amortized elapsed wall time with one stream drain after all steps",
+    "precomputed_distribution_statistics": true,
+    "batch": 1,
+    "iterations": 1000,
+    "microseconds_per_step": 54.5884000021033,
+    "static_buffer_cuda_graph_replay_us": 18.42620001116302
+  }
+}

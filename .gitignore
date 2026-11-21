@@ -15,4 +15,5 @@ telemetry_ncu_report.txt
 *.log
 .vscode/
 .idea/
+.venv/
 

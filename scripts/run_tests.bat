@@ -1,11 +1,8 @@
 @echo off
-echo ==========================================================
-echo  Running Quanta-Decode Full Test Suite
-echo ==========================================================
-python -m unittest discover -s tests -v
-if %errorlevel% neq 0 (
-    echo [ERROR] Test suite failed!
-    exit /b %errorlevel%
+cd /d "%~dp0.."
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" -m pytest -ra %*
+) else (
+    python -m pytest -ra %*
 )
-echo [SUCCESS] All unit and integration tests passed!
-
+exit /b %errorlevel%

@@ -8,6 +8,7 @@ from quanta_decode.ops.quantization import quantize_to_nvfp4, dequantize_nvfp4
 from quanta_decode.ops.gemv_cuda import nvfp4_gemv_small_m, NVFP4Linear
 
 
+@unittest.skipUnless(torch.cuda.is_available(), "requires CUDA")
 class TestGEMVCorrectness(unittest.TestCase):
     def setUp(self):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"

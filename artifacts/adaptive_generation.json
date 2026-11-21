@@ -1,0 +1,102 @@
+{
+  "prompt": "A little bird sat on a branch",
+  "prompt_tokens": 7,
+  "token_ids": [
+    290,
+    7342,
+    262,
+    6766,
+    13,
+    198,
+    198,
+    1,
+    40,
+    1101,
+    7926,
+    553,
+    673,
+    531,
+    13,
+    366
+  ],
+  "completion": " and watched the sky.\n\n\"I'm sorry,\" she said. \"",
+  "policy": {
+    "temperature": 0.0,
+    "low_temperature": 0.2,
+    "reference_entropy": 0.0,
+    "window": 16,
+    "reset": false,
+    "beta": 0.0
+  },
+  "seed": 0,
+  "steps": [
+    {
+      "proposed": 4,
+      "accepted": 1,
+      "emitted": 2,
+      "ready_seconds": 3.3435243999992963
+    },
+    {
+      "proposed": 4,
+      "accepted": 1,
+      "emitted": 2,
+      "ready_seconds": 3.4653399999951944
+    },
+    {
+      "proposed": 4,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 3.565116700003273
+    },
+    {
+      "proposed": 4,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 3.645332900006906
+    },
+    {
+      "proposed": 4,
+      "accepted": 1,
+      "emitted": 2,
+      "ready_seconds": 3.739814700005809
+    },
+    {
+      "proposed": 4,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 3.871971999993548
+    },
+    {
+      "proposed": 4,
+      "accepted": 1,
+      "emitted": 2,
+      "ready_seconds": 3.9725384000048507
+    },
+    {
+      "proposed": 4,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 4.053846099996008
+    },
+    {
+      "proposed": 3,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 4.253475699995761
+    },
+    {
+      "proposed": 2,
+      "accepted": 2,
+      "emitted": 3,
+      "ready_seconds": 4.415313599994988
+    }
+  ],
+  "seconds": 4.415345700006583,
+  "output_tokens_per_second": 3.6237253178105955,
+  "target": "C:\\Users\\prath\\.cache\\huggingface\\hub\\models--EleutherAI--gpt-neo-125m\\snapshots\\21def0189f5705e2521767faed922f1f15e7d7db",
+  "draft": "C:\\Users\\prath\\AppData\\Local\\quanta-decode\\models\\TinyStories-1M\\77f1b168e219585646439073245fe87e56b3023e",
+  "precision": "adaptive_fp4",
+  "dtype": "float16",
+  "packed_projection_count": 72,
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU"
+}

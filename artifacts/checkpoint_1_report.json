@@ -1,0 +1,194 @@
+{
+  "torch": "2.13.0+cu130",
+  "torch_cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "checkpoint": "21def0189f5705e2521767faed922f1f15e7d7db",
+  "tensor": "transformer.h.0.attn.attention.q_proj.weight",
+  "seed": 2026,
+  "scale_policy": "min_error_neighbors",
+  "gaussian": {
+    "shape": [
+      512,
+      1024
+    ],
+    "dtype": "torch.float32",
+    "scale_policy": "min_error_neighbors",
+    "global_scale": 0.0018318045185878873,
+    "sqnr_db": 21.26791028602508,
+    "best_possible_db_at_stored_scales": 21.26791028602508,
+    "suboptimal_codes": 0,
+    "max_relative_error_nonzero": 1.0,
+    "payload_and_scales_bytes": 294912,
+    "global_scale_bytes": 4,
+    "ratio_to_fp16": 0.28125,
+    "ratio_including_global": 0.2812538146972656
+  },
+  "trained_projection": {
+    "shape": [
+      768,
+      768
+    ],
+    "dtype": "torch.float32",
+    "scale_policy": "min_error_neighbors",
+    "global_scale": 0.0006510416860692203,
+    "sqnr_db": 21.29444009289805,
+    "best_possible_db_at_stored_scales": 21.29444009289805,
+    "suboptimal_codes": 0,
+    "max_relative_error_nonzero": 1.0,
+    "payload_and_scales_bytes": 331776,
+    "global_scale_bytes": 4,
+    "ratio_to_fp16": 0.28125,
+    "ratio_including_global": 0.2812533908420139
+  },
+  "absmax_reference": {
+    "gaussian": {
+      "shape": [
+        512,
+        1024
+      ],
+      "dtype": "torch.float32",
+      "scale_policy": "absmax",
+      "global_scale": 0.0018318045185878873,
+      "sqnr_db": 20.42575825468401,
+      "best_possible_db_at_stored_scales": 20.42575825468401,
+      "suboptimal_codes": 0,
+      "max_relative_error_nonzero": 1.0,
+      "payload_and_scales_bytes": 294912,
+      "global_scale_bytes": 4,
+      "ratio_to_fp16": 0.28125,
+      "ratio_including_global": 0.2812538146972656
+    },
+    "trained_projection": {
+      "shape": [
+        768,
+        768
+      ],
+      "dtype": "torch.float32",
+      "scale_policy": "absmax",
+      "global_scale": 0.0006510416860692203,
+      "sqnr_db": 20.47275077652356,
+      "best_possible_db_at_stored_scales": 20.47275077652356,
+      "suboptimal_codes": 0,
+      "max_relative_error_nonzero": 1.0,
+      "payload_and_scales_bytes": 331776,
+      "global_scale_bytes": 4,
+      "ratio_to_fp16": 0.28125,
+      "ratio_including_global": 0.2812533908420139
+    }
+  },
+  "portable": {
+    "arch": "sm_120a",
+    "fp4_mismatches": 0,
+    "finite_fp8_mismatches": 0,
+    "fp8_nan_class_mismatches": 0,
+    "nvrtc": [
+      13,
+      0
+    ]
+  },
+  "native": {
+    "arch": "sm_120a",
+    "fp4_mismatches": 0,
+    "finite_fp8_mismatches": 0,
+    "fp8_nan_class_mismatches": 0,
+    "nvrtc": [
+      13,
+      0
+    ]
+  },
+  "projection_sweep_db": {
+    "transformer.h.0.attn.attention.q_proj.weight": {
+      "absmax": 20.47275077652356,
+      "min_error_neighbors": 21.29444009289805
+    },
+    "transformer.h.1.attn.attention.q_proj.weight": {
+      "absmax": 20.44548508747556,
+      "min_error_neighbors": 21.26780418658077
+    },
+    "transformer.h.10.attn.attention.q_proj.weight": {
+      "absmax": 20.446112717915824,
+      "min_error_neighbors": 21.268862081083522
+    },
+    "transformer.h.11.attn.attention.q_proj.weight": {
+      "absmax": 20.432629247710537,
+      "min_error_neighbors": 21.257034447902008
+    },
+    "transformer.h.2.attn.attention.q_proj.weight": {
+      "absmax": 20.435457112503308,
+      "min_error_neighbors": 21.260229893781585
+    },
+    "transformer.h.3.attn.attention.q_proj.weight": {
+      "absmax": 20.44391286993222,
+      "min_error_neighbors": 21.279336287493003
+    },
+    "transformer.h.4.attn.attention.q_proj.weight": {
+      "absmax": 20.449885366874206,
+      "min_error_neighbors": 21.269114734110456
+    },
+    "transformer.h.5.attn.attention.q_proj.weight": {
+      "absmax": 20.425184778873046,
+      "min_error_neighbors": 21.256179804668967
+    },
+    "transformer.h.6.attn.attention.q_proj.weight": {
+      "absmax": 20.432068202725663,
+      "min_error_neighbors": 21.259973836884292
+    },
+    "transformer.h.7.attn.attention.q_proj.weight": {
+      "absmax": 20.426868898252497,
+      "min_error_neighbors": 21.26216921674008
+    },
+    "transformer.h.8.attn.attention.q_proj.weight": {
+      "absmax": 20.422141385777792,
+      "min_error_neighbors": 21.251608869672264
+    },
+    "transformer.h.9.attn.attention.q_proj.weight": {
+      "absmax": 20.437138962954037,
+      "min_error_neighbors": 21.248940975324516
+    }
+  },
+  "gaussian_sweep_db": {
+    "0": {
+      "absmax": 20.418267195018814,
+      "min_error_neighbors": 21.267312369397683
+    },
+    "1": {
+      "absmax": 20.438959172894414,
+      "min_error_neighbors": 21.276187165821838
+    },
+    "2": {
+      "absmax": 20.427486052157438,
+      "min_error_neighbors": 21.27683395799234
+    },
+    "3": {
+      "absmax": 20.440409680295666,
+      "min_error_neighbors": 21.275881829119264
+    },
+    "4": {
+      "absmax": 20.44165645383426,
+      "min_error_neighbors": 21.27591493333714
+    },
+    "5": {
+      "absmax": 20.439162192463026,
+      "min_error_neighbors": 21.27399751753275
+    },
+    "6": {
+      "absmax": 20.439918198316338,
+      "min_error_neighbors": 21.278761363925994
+    },
+    "7": {
+      "absmax": 20.43575546730527,
+      "min_error_neighbors": 21.266095821864855
+    }
+  },
+  "criteria": {
+    "bit_exact": true,
+    "nearest_value": true,
+    "gaussian_sqnr_gt_21_db": true,
+    "storage": true
+  },
+  "status": "PASS"
+}

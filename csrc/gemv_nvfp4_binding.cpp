@@ -1,5 +1,8 @@
 #include <torch/extension.h>
 #include <c10/cuda/CUDAStream.h>
+#include <c10/cuda/CUDAGuard.h>
+#include <c10/cuda/CUDAException.h>
+#include <limits>
 #include <cuda_runtime.h>
 #include <cuda_fp16.h>
 
@@ -39,11 +42,26 @@ torch::Tensor nvfp4_gemv_forward(
     TORCH_CHECK(W_packed.is_cuda(), "W_packed must be a CUDA tensor");
     TORCH_CHECK(S_block.is_cuda(), "S_block must be a CUDA tensor");
     TORCH_CHECK(X.is_cuda(), "X must be a CUDA tensor");
+    TORCH_CHECK(W_packed.device() == X.device() && S_block.device() == X.device(),
+                "All tensors must reside on the same CUDA device");
+    c10::cuda::CUDAGuard guard(X.device());
+    TORCH_CHECK(W_packed.scalar_type() == at::kByte && S_block.scalar_type() == at::kByte,
+                "Pass packed weights and scale bytes as uint8");
+    TORCH_CHECK(W_packed.is_contiguous() && S_block.is_contiguous() && X.is_contiguous(),
+                "The native kernel requires contiguous tensors");
+    TORCH_CHECK(reinterpret_cast<uintptr_t>(W_packed.data_ptr()) % alignof(uint32_t) == 0,
+                "The packed payload must be uint32-aligned");
 
     TORCH_CHECK(W_packed.dim() == 2, "W_packed must be 2D [N, K / 2]");
     TORCH_CHECK(S_block.dim() == 2, "S_block must be 2D [N, K / 16]");
     TORCH_CHECK(X.dim() == 2, "X must be 2D [M, K]");
 
+    TORCH_CHECK(X.size(0) >= 1 && X.size(0) <= 8, "Expected 1 to 8 activation rows");
+    TORCH_CHECK(W_packed.size(0) > 0 && W_packed.size(1) > 0 && W_packed.size(1) % 8 == 0,
+                "Expected nonempty rows of complete NVFP4 blocks");
+    TORCH_CHECK(W_packed.size(1) <= (std::numeric_limits<int>::max() - 512) / 2 &&
+                W_packed.size(0) <= std::numeric_limits<int>::max() / X.size(0) - 4,
+                "Shape exceeds native kernel index range");
     int N = W_packed.size(0);
     int K_half = W_packed.size(1);
     int K = K_half * 2;
@@ -85,6 +103,7 @@ torch::Tensor nvfp4_gemv_forward(
         TORCH_CHECK(false, "Unsupported activation dtype: only float32 and float16 are supported.");
     }
 
+    C10_CUDA_KERNEL_LAUNCH_CHECK();
     return Y;
 }
 

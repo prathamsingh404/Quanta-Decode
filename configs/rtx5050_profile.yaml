@@ -1,3 +1,4 @@
+# Historical design estimates. Runtime calibration and benchmark reports use the actual GPU.
 hardware:
   name: "NVIDIA GeForce RTX 5050 Laptop GPU"
   architecture: "SM120"

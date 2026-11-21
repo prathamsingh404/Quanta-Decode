@@ -1,72 +1,50 @@
-"""
-Setup script for Quanta-Decode: Microscaled NVFP4 GEMV & Adaptive Speculative Serving.
-"""
-
+"""Build the native GEMV extension when a CUDA toolkit and PyTorch are available."""
 import os
-import sys
-from setuptools import setup, find_packages
 
-ext_modules = []
-cmdclass = {}
+from setuptools import find_packages, setup
 
+extensions = []
+commands = {}
+require_cuda = os.environ.get("QUANTA_BUILD_CUDA") == "1"
 try:
     import torch
     from torch.utils.cpp_extension import BuildExtension, CUDAExtension, CUDA_HOME
-
-    if CUDA_HOME is not None and torch.cuda.is_available():
-        # Compilation flags targeting Blackwell (SM100/SM120) and Hopper (SM90)
-        extra_compile_args = {
-            "cxx": ["-O3", "-std=c++17"],
-            "nvcc": [
-                "-O3",
-                "--use_fast_math",
-                "-std=c++17",
-                "-gencode=arch=compute_90,code=sm_90",   # Hopper
-                "-gencode=arch=compute_100,code=sm_100", # Blackwell Datacenter
-                "-gencode=arch=compute_120,code=sm_120", # Blackwell Desktop/Laptop
-                "-U__CUDA_NO_HALF_OPERATORS__",
-                "-U__CUDA_NO_HALF_CONVERSIONS__",
-                "-U__CUDA_NO_HALF2_OPERATORS__",
-            ]
-        }
-
-        ext = CUDAExtension(
-            name="quanta_decode_csrc",
-            sources=[
-                "csrc/gemv_nvfp4_binding.cpp",
-                "csrc/gemv_nvfp4_kernel.cu",
-            ],
-            include_dirs=["csrc/include"],
-            extra_compile_args=extra_compile_args
-        )
-        ext_modules.append(ext)
-        cmdclass["build_ext"] = BuildExtension
-    else:
-        print("[Quanta-Decode Notice] CUDA_HOME not detected. Installing pure Python / JIT runtime.")
 except ImportError:
-    print("[Quanta-Decode Notice] PyTorch not pre-installed. Native extension build deferred.")
-
+    if require_cuda:
+        raise
+else:
+    if require_cuda and CUDA_HOME is None:
+        raise RuntimeError("QUANTA_BUILD_CUDA=1 requires a CUDA toolkit with nvcc")
+    if require_cuda:
+        # BuildExtension selects visible architectures or TORCH_CUDA_ARCH_LIST.
+        extensions.append(CUDAExtension(
+            name="quanta_decode_csrc",
+            sources=["csrc/gemv_nvfp4_binding.cpp", "csrc/gemv_nvfp4_kernel.cu"],
+            extra_compile_args={
+                "cxx": ["/O2"] if os.name == "nt" else ["-O3"],
+                "nvcc": ["-O3", "--use_fast_math", "-lineinfo",
+                         "-U__CUDA_NO_HALF_OPERATORS__", "-U__CUDA_NO_HALF_CONVERSIONS__",
+                         "-U__CUDA_NO_HALF2_OPERATORS__"],
+            }))
+        commands["build_ext"] = BuildExtension
 
 setup(
     name="quanta_decode",
     version="1.0.0",
-    author="Quanta-Decode Engineering Team",
-    description="Microscaled NVFP4 GEMV & Adaptive Speculative Serving on NVIDIA Blackwell",
-    packages=find_packages(),
-    ext_modules=ext_modules,
-    cmdclass=cmdclass,
+    description="Microscaled NVFP4 packing and experimental decode operators",
+    packages=find_packages("src"),
+    package_dir={"": "src"},
+    package_data={"quanta_decode.ops": ["kernels/*.cuh"]},
+    entry_points={"console_scripts": ["quanta-generate=quanta_decode.generate:main",
+                                      "quanta-serve=quanta_decode.serve:main"]},
+    ext_modules=extensions,
+    cmdclass=commands,
     python_requires=">=3.10",
-    install_requires=[
-        "torch>=2.4.0",
-        "numpy>=1.24.0",
-        "scipy>=1.10.0",
-        "transformers>=4.40.0",
-        "pyyaml>=6.0"
-    ],
-    classifiers=[
-        "Programming Language :: Python :: 3",
-        "Programming Language :: C++",
-        "Topic :: Scientific/Engineering :: Artificial Intelligence"
-    ]
+    install_requires=["torch>=2.4", "cuda-bindings>=12.8"],
+    extras_require={
+        "audit": ["pytest", "safetensors", "matplotlib"],
+        "inference": ["transformers>=4.55,<5", "safetensors",
+                      "nvidia-cuda-runtime; sys_platform == 'win32'",
+                      "triton-windows; sys_platform == 'win32'", "triton; sys_platform == 'linux'"],
+    },
 )
-

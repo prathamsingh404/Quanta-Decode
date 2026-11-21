@@ -1,0 +1,65 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "shape": [
+    14336,
+    4096
+  ],
+  "tensor": null,
+  "stimulus": "seeded kernel inputs",
+  "iterations": 200,
+  "l2_flush_bytes": 67108864,
+  "copy_read_write_gb_s": 333.39061543911936,
+  "rows": [
+    {
+      "m": 1,
+      "median_us": {
+        "cuda_core": 120.7680031657219,
+        "tensor_core_w4a16": 1515.0240063667297,
+        "adaptive": 112.67200112342834,
+        "dense_fp16": 382.6719969511032,
+        "native_w4a4_prepacked": 159.59999710321426,
+        "native_w4a4_dynamic": 608.959972858429
+      },
+      "cuda_function_attributes": {
+        "registers_per_thread": 37,
+        "local_bytes_per_thread": 0,
+        "static_shared_bytes": 0
+      },
+      "cosine_vs_dense": {
+        "cuda_core": 1.0,
+        "tensor_core_w4a16": 1.0,
+        "adaptive": 1.0,
+        "dense_fp16": 1.0
+      },
+      "native_w4a4_cosine_vs_dense": 0.9954606890678406,
+      "effective_gb_s": 273.80603415810685,
+      "fraction_of_copy_bandwidth": 0.821276969051658
+    },
+    {
+      "m": 4,
+      "median_us": {
+        "cuda_core": 290.94401001930237,
+        "tensor_core_w4a16": 1518.992006778717,
+        "adaptive": 282.9279899597168,
+        "dense_fp16": 379.60000336170197,
+        "native_w4a4_prepacked": 153.43999862670898,
+        "native_w4a4_dynamic": 501.5520006418228
+      },
+      "cuda_function_attributes": {
+        "registers_per_thread": 60,
+        "local_bytes_per_thread": 0,
+        "static_shared_bytes": 0
+      },
+      "cosine_vs_dense": {
+        "cuda_core": 1.0,
+        "tensor_core_w4a16": 1.0,
+        "adaptive": 1.0,
+        "dense_fp16": 0.9999998807907104
+      },
+      "native_w4a4_cosine_vs_dense": 0.9954712390899658,
+      "effective_gb_s": 114.03431195506953,
+      "fraction_of_copy_bandwidth": 0.34204415683648237
+    }
+  ]
+}

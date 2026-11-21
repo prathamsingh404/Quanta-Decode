@@ -1,0 +1,68 @@
+import pytest
+import torch
+
+from quanta_decode.ops.gemv_cuda import nvfp4_gemv_small_m
+from quanta_decode.ops.packed_matmul import matmul
+from quanta_decode.quant import quantize_to_nvfp4, ref_nvfp4_linear
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="requires NVIDIA GPU")
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float16, torch.bfloat16])
+@pytest.mark.parametrize("k", [48, 1056])
+def test_native_rows_and_tail(dtype, k):
+    rng = torch.Generator(device="cuda").manual_seed(33)
+    w, s, scale = quantize_to_nvfp4(torch.randn(37, k, generator=rng, device="cuda") / k**0.5)
+    scale = scale.item()
+    for m in range(1, 9):
+        x = torch.randn(m, k, device="cuda", dtype=dtype, generator=rng)
+        expected = ref_nvfp4_linear(x, w, s, scale).to(dtype)
+        actual = nvfp4_gemv_small_m(w, s, x, scale)
+        torch.testing.assert_close(actual, expected, atol=1e-5, rtol=torch.finfo(dtype).eps * 2 + 1e-5)
+        if dtype != torch.float32:
+            torch.testing.assert_close(matmul(w, s, x, scale), expected,
+                                       atol=2e-4, rtol=torch.finfo(dtype).eps*2)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="requires NVIDIA GPU")
+def test_cuda_graph_replays_updated_activation():
+    w, s, scale = quantize_to_nvfp4(torch.randn(67, 64, device="cuda"))
+    scale = scale.item()
+    x = torch.ones(3, 64, device="cuda", dtype=torch.float16)
+    nvfp4_gemv_small_m(w, s, x, scale)
+    graph = torch.cuda.CUDAGraph()
+    with torch.cuda.graph(graph):
+        y = nvfp4_gemv_small_m(w, s, x, scale)
+    x.mul_(2)
+    graph.replay()
+    torch.testing.assert_close(y, nvfp4_gemv_small_m(w, s, x, scale), rtol=0, atol=0)
+    torch.testing.assert_close(y, torch.ops.quanta_decode.nvfp4_gemv_small_m(w, s, x, scale), rtol=0, atol=0)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available() or torch.cuda.get_device_capability()[0] < 10,
+                    reason="requires Blackwell native FP4 matrix multiplication")
+@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16])
+def test_w4a4_activation_layout_and_projection(dtype):
+    from quanta_decode.ops.native_fp4 import NativeFP4Linear, blocked_scales, pack_activations
+    from quanta_decode.quant import dequantize_nvfp4_ref
+
+    rng = torch.Generator(device="cuda").manual_seed(27)
+    dense = torch.nn.Linear(128, 144, dtype=dtype, device="cuda")
+    layer = NativeFP4Linear(dense, "min_error_neighbors")
+    w, s, g = quantize_to_nvfp4(dense.weight.detach(), scale_policy="min_error_neighbors")
+    weights = dequantize_nvfp4_ref(w, s, g)
+    for m in (1, 17, 129):
+        x = torch.randn(m, 128, dtype=dtype, device="cuda", generator=rng)
+        x[0, :16] = -0.
+        padded = torch.nn.functional.pad(x, (0, 0, 0, (-m)%16))
+        codes, scales, scalar = quantize_to_nvfp4(padded)
+        actual_codes, actual_scales, actual_scalar = pack_activations(x)
+        torch.testing.assert_close(actual_codes, codes, rtol=0, atol=0)
+        torch.testing.assert_close(actual_scales, blocked_scales(scales), rtol=0, atol=0)
+        torch.testing.assert_close(actual_scalar, scalar, rtol=0, atol=0)
+        activations = dequantize_nvfp4_ref(codes, scales, scalar)[:m]
+        expected = (activations @ weights.T).to(dtype) + dense.bias
+        torch.testing.assert_close(layer(x), expected, rtol=2*torch.finfo(dtype).eps, atol=.001)
+    adaptive = NativeFP4Linear(dense, "min_error_neighbors", adaptive_precision=True)
+    out = adaptive(x)
+    allowed = (adaptive._w4a16(x) + dense.bias, adaptive._w4a4(x) + dense.bias)
+    assert any(torch.equal(out, candidate) for candidate in allowed)

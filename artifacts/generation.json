@@ -1,0 +1,92 @@
+{
+  "prompt": "Once upon a time, there was a small",
+  "prompt_tokens": 9,
+  "token_ids": [
+    45549,
+    29935,
+    11,
+    810,
+    340,
+    373,
+    3706,
+    706,
+    262,
+    19765,
+    13,
+    383,
+    45549,
+    29935,
+    373,
+    3170
+  ],
+  "completion": " pavilion, where it was named after the internationally. The pavilion was built",
+  "policy": {
+    "temperature": 0.8,
+    "low_temperature": 0.2,
+    "reference_entropy": 0.0,
+    "window": 16,
+    "reset": true,
+    "beta": 0.1
+  },
+  "seed": 0,
+  "steps": [
+    {
+      "proposed": 4,
+      "accepted": 0,
+      "emitted": 1
+    },
+    {
+      "proposed": 4,
+      "accepted": 0,
+      "emitted": 1
+    },
+    {
+      "proposed": 4,
+      "accepted": 0,
+      "emitted": 1
+    },
+    {
+      "proposed": 4,
+      "accepted": 3,
+      "emitted": 4
+    },
+    {
+      "proposed": 4,
+      "accepted": 0,
+      "emitted": 1
+    },
+    {
+      "proposed": 4,
+      "accepted": 0,
+      "emitted": 1
+    },
+    {
+      "proposed": 4,
+      "accepted": 0,
+      "emitted": 1
+    },
+    {
+      "proposed": 4,
+      "accepted": 2,
+      "emitted": 3
+    },
+    {
+      "proposed": 2,
+      "accepted": 0,
+      "emitted": 1
+    },
+    {
+      "proposed": 1,
+      "accepted": 1,
+      "emitted": 2
+    }
+  ],
+  "seconds": 44.08743300000788,
+  "output_tokens_per_second": 0.36291520987391446,
+  "target": "C:\\Users\\prath\\.cache\\huggingface\\hub\\models--EleutherAI--gpt-neo-125m\\snapshots\\21def0189f5705e2521767faed922f1f15e7d7db",
+  "draft": "C:\\Users\\prath\\AppData\\Local\\quanta-decode\\models\\TinyStories-1M\\77f1b168e219585646439073245fe87e56b3023e",
+  "precision": "nvfp4",
+  "dtype": "float16",
+  "packed_projection_count": 72,
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU"
+}

@@ -1,0 +1,2804 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "target": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "draft": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "dataset_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "subset": "first questions in file order",
+  "questions": 5,
+  "max_new_tokens": 192,
+  "dtype": "bfloat16",
+  "seed": 0,
+  "draft_length": 4,
+  "temperature": 0.8,
+  "answer_rule": "last standalone #### numeric line",
+  "packed_projections": [
+    "model.layers.0.self_attn.q_proj",
+    "model.layers.0.self_attn.k_proj",
+    "model.layers.0.self_attn.v_proj",
+    "model.layers.0.self_attn.o_proj",
+    "model.layers.0.mlp.gate_proj",
+    "model.layers.0.mlp.up_proj",
+    "model.layers.0.mlp.down_proj",
+    "model.layers.1.self_attn.q_proj",
+    "model.layers.1.self_attn.k_proj",
+    "model.layers.1.self_attn.v_proj",
+    "model.layers.1.self_attn.o_proj",
+    "model.layers.1.mlp.gate_proj",
+    "model.layers.1.mlp.up_proj",
+    "model.layers.1.mlp.down_proj",
+    "model.layers.2.self_attn.q_proj",
+    "model.layers.2.self_attn.k_proj",
+    "model.layers.2.self_attn.v_proj",
+    "model.layers.2.self_attn.o_proj",
+    "model.layers.2.mlp.gate_proj",
+    "model.layers.2.mlp.up_proj",
+    "model.layers.2.mlp.down_proj",
+    "model.layers.3.self_attn.q_proj",
+    "model.layers.3.self_attn.k_proj",
+    "model.layers.3.self_attn.v_proj",
+    "model.layers.3.self_attn.o_proj",
+    "model.layers.3.mlp.gate_proj",
+    "model.layers.3.mlp.up_proj",
+    "model.layers.3.mlp.down_proj",
+    "model.layers.4.self_attn.q_proj",
+    "model.layers.4.self_attn.k_proj",
+    "model.layers.4.self_attn.v_proj",
+    "model.layers.4.self_attn.o_proj",
+    "model.layers.4.mlp.gate_proj",
+    "model.layers.4.mlp.up_proj",
+    "model.layers.4.mlp.down_proj",
+    "model.layers.5.self_attn.q_proj",
+    "model.layers.5.self_attn.k_proj",
+    "model.layers.5.self_attn.v_proj",
+    "model.layers.5.self_attn.o_proj",
+    "model.layers.5.mlp.gate_proj",
+    "model.layers.5.mlp.up_proj",
+    "model.layers.5.mlp.down_proj",
+    "model.layers.6.self_attn.q_proj",
+    "model.layers.6.self_attn.k_proj",
+    "model.layers.6.self_attn.v_proj",
+    "model.layers.6.self_attn.o_proj",
+    "model.layers.6.mlp.gate_proj",
+    "model.layers.6.mlp.up_proj",
+    "model.layers.6.mlp.down_proj",
+    "model.layers.7.self_attn.q_proj",
+    "model.layers.7.self_attn.k_proj",
+    "model.layers.7.self_attn.v_proj",
+    "model.layers.7.self_attn.o_proj",
+    "model.layers.7.mlp.gate_proj",
+    "model.layers.7.mlp.up_proj",
+    "model.layers.7.mlp.down_proj",
+    "model.layers.8.self_attn.q_proj",
+    "model.layers.8.self_attn.k_proj",
+    "model.layers.8.self_attn.v_proj",
+    "model.layers.8.self_attn.o_proj",
+    "model.layers.8.mlp.gate_proj",
+    "model.layers.8.mlp.up_proj",
+    "model.layers.8.mlp.down_proj",
+    "model.layers.9.self_attn.q_proj",
+    "model.layers.9.self_attn.k_proj",
+    "model.layers.9.self_attn.v_proj",
+    "model.layers.9.self_attn.o_proj",
+    "model.layers.9.mlp.gate_proj",
+    "model.layers.9.mlp.up_proj",
+    "model.layers.9.mlp.down_proj",
+    "model.layers.10.self_attn.q_proj",
+    "model.layers.10.self_attn.k_proj",
+    "model.layers.10.self_attn.v_proj",
+    "model.layers.10.self_attn.o_proj",
+    "model.layers.10.mlp.gate_proj",
+    "model.layers.10.mlp.up_proj",
+    "model.layers.10.mlp.down_proj",
+    "model.layers.11.self_attn.q_proj",
+    "model.layers.11.self_attn.k_proj",
+    "model.layers.11.self_attn.v_proj",
+    "model.layers.11.self_attn.o_proj",
+    "model.layers.11.mlp.gate_proj",
+    "model.layers.11.mlp.up_proj",
+    "model.layers.11.mlp.down_proj",
+    "model.layers.12.self_attn.q_proj",
+    "model.layers.12.self_attn.k_proj",
+    "model.layers.12.self_attn.v_proj",
+    "model.layers.12.self_attn.o_proj",
+    "model.layers.12.mlp.gate_proj",
+    "model.layers.12.mlp.up_proj",
+    "model.layers.12.mlp.down_proj",
+    "model.layers.13.self_attn.q_proj",
+    "model.layers.13.self_attn.k_proj",
+    "model.layers.13.self_attn.v_proj",
+    "model.layers.13.self_attn.o_proj",
+    "model.layers.13.mlp.gate_proj",
+    "model.layers.13.mlp.up_proj",
+    "model.layers.13.mlp.down_proj",
+    "model.layers.14.self_attn.q_proj",
+    "model.layers.14.self_attn.k_proj",
+    "model.layers.14.self_attn.v_proj",
+    "model.layers.14.self_attn.o_proj",
+    "model.layers.14.mlp.gate_proj",
+    "model.layers.14.mlp.up_proj",
+    "model.layers.14.mlp.down_proj",
+    "model.layers.15.self_attn.q_proj",
+    "model.layers.15.self_attn.k_proj",
+    "model.layers.15.self_attn.v_proj",
+    "model.layers.15.self_attn.o_proj",
+    "model.layers.15.mlp.gate_proj",
+    "model.layers.15.mlp.up_proj",
+    "model.layers.15.mlp.down_proj",
+    "model.layers.16.self_attn.q_proj",
+    "model.layers.16.self_attn.k_proj",
+    "model.layers.16.self_attn.v_proj",
+    "model.layers.16.self_attn.o_proj",
+    "model.layers.16.mlp.gate_proj",
+    "model.layers.16.mlp.up_proj",
+    "model.layers.16.mlp.down_proj",
+    "model.layers.17.self_attn.q_proj",
+    "model.layers.17.self_attn.k_proj",
+    "model.layers.17.self_attn.v_proj",
+    "model.layers.17.self_attn.o_proj",
+    "model.layers.17.mlp.gate_proj",
+    "model.layers.17.mlp.up_proj",
+    "model.layers.17.mlp.down_proj",
+    "model.layers.18.self_attn.q_proj",
+    "model.layers.18.self_attn.k_proj",
+    "model.layers.18.self_attn.v_proj",
+    "model.layers.18.self_attn.o_proj",
+    "model.layers.18.mlp.gate_proj",
+    "model.layers.18.mlp.up_proj",
+    "model.layers.18.mlp.down_proj",
+    "model.layers.19.self_attn.q_proj",
+    "model.layers.19.self_attn.k_proj",
+    "model.layers.19.self_attn.v_proj",
+    "model.layers.19.self_attn.o_proj",
+    "model.layers.19.mlp.gate_proj",
+    "model.layers.19.mlp.up_proj",
+    "model.layers.19.mlp.down_proj",
+    "model.layers.20.self_attn.q_proj",
+    "model.layers.20.self_attn.k_proj",
+    "model.layers.20.self_attn.v_proj",
+    "model.layers.20.self_attn.o_proj",
+    "model.layers.20.mlp.gate_proj",
+    "model.layers.20.mlp.up_proj",
+    "model.layers.20.mlp.down_proj",
+    "model.layers.21.self_attn.q_proj",
+    "model.layers.21.self_attn.k_proj",
+    "model.layers.21.self_attn.v_proj",
+    "model.layers.21.self_attn.o_proj",
+    "model.layers.21.mlp.gate_proj",
+    "model.layers.21.mlp.up_proj",
+    "model.layers.21.mlp.down_proj",
+    "model.layers.22.self_attn.q_proj",
+    "model.layers.22.self_attn.k_proj",
+    "model.layers.22.self_attn.v_proj",
+    "model.layers.22.self_attn.o_proj",
+    "model.layers.22.mlp.gate_proj",
+    "model.layers.22.mlp.up_proj",
+    "model.layers.22.mlp.down_proj",
+    "model.layers.23.self_attn.q_proj",
+    "model.layers.23.self_attn.k_proj",
+    "model.layers.23.self_attn.v_proj",
+    "model.layers.23.self_attn.o_proj",
+    "model.layers.23.mlp.gate_proj",
+    "model.layers.23.mlp.up_proj",
+    "model.layers.23.mlp.down_proj",
+    "model.layers.24.self_attn.q_proj",
+    "model.layers.24.self_attn.k_proj",
+    "model.layers.24.self_attn.v_proj",
+    "model.layers.24.self_attn.o_proj",
+    "model.layers.24.mlp.gate_proj",
+    "model.layers.24.mlp.up_proj",
+    "model.layers.24.mlp.down_proj",
+    "model.layers.25.self_attn.q_proj",
+    "model.layers.25.self_attn.k_proj",
+    "model.layers.25.self_attn.v_proj",
+    "model.layers.25.self_attn.o_proj",
+    "model.layers.25.mlp.gate_proj",
+    "model.layers.25.mlp.up_proj",
+    "model.layers.25.mlp.down_proj",
+    "model.layers.26.self_attn.q_proj",
+    "model.layers.26.self_attn.k_proj",
+    "model.layers.26.self_attn.v_proj",
+    "model.layers.26.self_attn.o_proj",
+    "model.layers.26.mlp.gate_proj",
+    "model.layers.26.mlp.up_proj",
+    "model.layers.26.mlp.down_proj",
+    "model.layers.27.self_attn.q_proj",
+    "model.layers.27.self_attn.k_proj",
+    "model.layers.27.self_attn.v_proj",
+    "model.layers.27.self_attn.o_proj",
+    "model.layers.27.mlp.gate_proj",
+    "model.layers.27.mlp.up_proj",
+    "model.layers.27.mlp.down_proj",
+    "model.layers.28.self_attn.q_proj",
+    "model.layers.28.self_attn.k_proj",
+    "model.layers.28.self_attn.v_proj",
+    "model.layers.28.self_attn.o_proj",
+    "model.layers.28.mlp.gate_proj",
+    "model.layers.28.mlp.up_proj",
+    "model.layers.28.mlp.down_proj",
+    "model.layers.29.self_attn.q_proj",
+    "model.layers.29.self_attn.k_proj",
+    "model.layers.29.self_attn.v_proj",
+    "model.layers.29.self_attn.o_proj",
+    "model.layers.29.mlp.gate_proj",
+    "model.layers.29.mlp.up_proj",
+    "model.layers.29.mlp.down_proj",
+    "model.layers.30.self_attn.q_proj",
+    "model.layers.30.self_attn.k_proj",
+    "model.layers.30.self_attn.v_proj",
+    "model.layers.30.self_attn.o_proj",
+    "model.layers.30.mlp.gate_proj",
+    "model.layers.30.mlp.up_proj",
+    "model.layers.30.mlp.down_proj",
+    "model.layers.31.self_attn.q_proj",
+    "model.layers.31.self_attn.k_proj",
+    "model.layers.31.self_attn.v_proj",
+    "model.layers.31.self_attn.o_proj",
+    "model.layers.31.mlp.gate_proj",
+    "model.layers.31.mlp.up_proj",
+    "model.layers.31.mlp.down_proj"
+  ],
+  "runs": [
+    {
+      "prompt": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nJanet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?\nSolve the problem step by step. End with a separate line containing #### and the final number.<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_tokens": 117,
+      "token_ids": [
+        2683,
+        359,
+        2887,
+        338,
+        339,
+        457,
+        260,
+        7718,
+        1833,
+        29,
+        1717,
+        29,
+        5528,
+        284,
+        339,
+        523,
+        325,
+        2567,
+        338,
+        1833,
+        29,
+        1717,
+        29,
+        5528,
+        347,
+        339,
+        685,
+        738,
+        260,
+        1732,
+        30,
+        198,
+        198,
+        4590,
+        359,
+        260,
+        3301,
+        339,
+        523,
+        325,
+        2498,
+        42,
+        1116,
+        33,
+        30,
+        21866,
+        260,
+        2956,
+        2719,
+        1230,
+        282,
+        26077,
+        338,
+        38615,
+        21910,
+        327,
+        13848,
+        30,
+        198,
+        34,
+        30,
+        28046,
+        260,
+        2956,
+        1230,
+        282,
+        35114,
+        927,
+        338,
+        1041,
+        26064,
+        30,
+        198,
+        35,
+        30,
+        21866,
+        260,
+        2956,
+        2719,
+        1230,
+        282,
+        26077,
+        338,
+        1041,
+        26064,
+        284,
+        965,
+        17109,
+        411,
+        216,
+        35,
+        288,
+        820,
+        260,
+        2719,
+        2956,
+        1230,
+        282,
+        26077,
+        3459,
+        30,
+        198,
+        36,
+        30,
+        28046,
+        260,
+        2956,
+        2719,
+        338,
+        1041,
+        21768,
+        335,
+        260,
+        26077,
+        418,
+        260,
+        5283,
+        23,
+        2342,
+        284,
+        965,
+        17557,
+        338,
+        429,
+        260,
+        2719,
+        2956,
+        26077,
+        3459,
+        284,
+        17109,
+        411,
+        216,
+        34,
+        288,
+        820,
+        260,
+        2956,
+        2719,
+        338,
+        1041,
+        21768,
+        335,
+        260,
+        26077,
+        418,
+        260,
+        5283,
+        23,
+        2342,
+        30,
+        198,
+        37,
+        30,
+        21866,
+        260,
+        2719,
+        1902,
+        282,
+        2478,
+        1041,
+        2022,
+        578,
+        282,
+        874,
+        2956,
+        17744,
+        282,
+        26077,
+        30,
+        198,
+        198,
+        1589,
+        3419,
+        702,
+        346,
+        359,
+        4421,
+        327,
+        260,
+        3403,
+        1833,
+        28,
+        915,
+        5876,
+        281,
+        260,
+        3301,
+        288,
+        5482,
+        260,
+        1732
+      ],
+      "completion": "You are correct that I have the explanation step-by-step and I will be doing that step-by-step as I go through the problem.\n\nHere are the steps I will be taking:\n\n1. Calculate the daily total number of ducks that Janet eats for breakfast.\n2. Compute the daily number of muffins that she sells.\n3. Calculate the daily total number of ducks that she sells and then multiply by 3 to get the total daily number of ducks sold.\n4. Compute the daily total that she spends on the ducks at the farmers' market and then subtract that from the total daily ducks sold and multiply by 2 to get the daily total that she spends on the ducks at the farmers' market.\n5. Calculate the total amount of money she makes out of her daily purchases of ducks.\n\nIt seems like you are ready for the final step, just fill in the steps to solve the problem",
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 4.815772300004028
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 5.359704100003
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 5.901688400001149
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 6.478356000006897
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 7.024280400000862
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 7.60496179999609
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 8.181259400007548
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 8.750860200001625
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 9.292254400003003
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 9.888373499998124
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 10.47365680000803
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 11.044731400004821
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 11.576147200001287
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 12.170885500003351
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 12.711435899997014
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 13.224696300007054
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 13.759541899999022
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 14.41880339999625
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 15.089465600001859
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 15.656728000001749
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 16.200109500001417
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 16.73145819999627
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 17.31963199999882
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 17.85598900000332
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 18.354795200008084
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 18.88201509999635
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 19.396340799998143
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 19.9283482000028
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 20.43773040000815
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 20.92893300000287
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 21.406254000001354
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 21.933335399997304
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 22.43273549999867
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 22.9592593999987
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 23.46635590000369
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 23.947428100000252
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 24.438265400007367
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 24.90945210000791
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 25.39976129999559
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 25.959127900001477
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 26.464956600000733
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 26.982214700008626
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 27.4818593999953
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 27.95303469999635
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 28.488679000001866
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 29.025520199997118
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 29.555923399995663
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 30.076752000008128
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 30.589297800004715
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 31.07260870000755
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 31.565821099997265
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 32.04165240000293
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 32.56131780000578
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 33.04675170000701
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 33.585914900002535
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 34.07832319999579
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 34.65273149999848
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 35.132316200004425
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 35.64979100000346
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 36.13516429999436
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 36.660957800006145
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 37.141379299995606
+        },
+        {
+          "proposed": 2,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 37.52462920000835
+        }
+      ],
+      "seconds": 37.52468260000751,
+      "output_tokens_per_second": 5.116632219028059,
+      "index": 0,
+      "precision": "native_w4a4",
+      "mode": "exact",
+      "expected": "18",
+      "prediction": null,
+      "correct": false
+    },
+    {
+      "prompt": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?\nSolve the problem step by step. End with a separate line containing #### and the final number.<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_tokens": 77,
+      "token_ids": [
+        13896,
+        508,
+        318,
+        260,
+        1230,
+        282,
+        34080,
+        282,
+        4461,
+        7161,
+        411,
+        260,
+        1230,
+        282,
+        34080,
+        282,
+        4461,
+        7161,
+        30,
+        472,
+        35,
+        34080,
+        282,
+        4461,
+        7161,
+        1672,
+        216,
+        34,
+        34080,
+        282,
+        4461,
+        7161,
+        446,
+        216,
+        38,
+        34080,
+        282,
+        4461,
+        7161,
+        198,
+        35,
+        1672,
+        216,
+        34,
+        446,
+        216,
+        38,
+        198,
+        33,
+        30941,
+        282,
+        4461,
+        7161,
+        1672,
+        216,
+        34,
+        34080,
+        282,
+        4461,
+        7161,
+        446,
+        216,
+        34,
+        34080,
+        282,
+        4461,
+        7161,
+        198,
+        198,
+        2696,
+        17109,
+        260,
+        2719,
+        1230,
+        282,
+        34080,
+        411,
+        260,
+        2719,
+        1230,
+        282,
+        34080,
+        30,
+        472,
+        34,
+        1672,
+        216,
+        38,
+        446,
+        216,
+        33,
+        34,
+        198,
+        33,
+        34,
+        198,
+        33,
+        34,
+        1672,
+        216,
+        34,
+        446,
+        216,
+        34,
+        36,
+        198,
+        34,
+        36,
+        198,
+        34,
+        36,
+        1672,
+        216,
+        34,
+        446,
+        216,
+        36,
+        40,
+        198,
+        36,
+        40,
+        198,
+        36,
+        40,
+        1672,
+        216,
+        34,
+        446,
+        216,
+        41,
+        38,
+        198,
+        41,
+        38,
+        198,
+        198,
+        13182,
+        351,
+        42,
+        198,
+        36,
+        40,
+        198,
+        41,
+        38,
+        198,
+        33,
+        34,
+        198,
+        36,
+        40,
+        198,
+        41,
+        38,
+        198,
+        198,
+        29288,
+        1230,
+        282,
+        34080,
+        314,
+        3717,
+        36,
+        40,
+        198,
+        41,
+        38,
+        198,
+        33,
+        34,
+        198,
+        41,
+        38,
+        2
+      ],
+      "completion": "Multiply the number of bolts of blue fiber by the number of bolts of blue fiber.\n   3 bolts of blue fiber * 2 bolts of blue fiber = 6 bolts of blue fiber\n3 * 2 = 6\n1 bolt of blue fiber * 2 bolts of blue fiber = 2 bolts of blue fiber\n\nNow multiply the total number of bolts by the total number of bolts.\n   2 * 6 = 12\n12\n12 * 2 = 24\n24\n24 * 2 = 48\n48\n48 * 2 = 96\n96\n\nEnd with:\n48\n96\n12\n48\n96\n\nFinal number of bolts is \n48\n96\n12\n96",
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 0.8125562999921385
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 1.3317240999895148
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 1.8282208000018727
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.325942600000417
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 2.8168833999952767
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.319799499993678
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.782928200002061
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 4.251457099991967
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 4.719151500001317
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 5.196550699998625
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 5.676581399995484
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 6.146962400001939
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 6.627290199990966
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 7.127322799991816
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 7.655213699996239
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 8.159603499996592
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 8.644914799995604
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.237229599995771
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 9.729768799996236
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 10.238546199994744
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 10.732877999995253
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 11.21865219999745
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 11.740939600000274
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 12.279147799999919
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 12.78394589999516
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 13.259538300000713
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 13.768441399995936
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 14.261236899998039
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 14.829684700001962
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 15.449764699995285
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 15.990820199993323
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 16.480123000001186
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 17.004814100000658
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 17.489827899989905
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 17.977239499989082
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 18.46971819999453
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 18.97996250000142
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 19.48842579999473
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 20.009683899988886
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 20.538799699992524
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 21.055746300000465
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 21.54585889998998
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 22.040416399991955
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 22.51037720000022
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 22.98079339999822
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 23.454639799994766
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 23.966635199991288
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 24.45059290000063
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 25.01963519999117
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 25.662815299991053
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 26.236047799990047
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 26.736562399994
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 27.223371000000043
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 27.70717589999549
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 28.27559979999205
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 28.76469329999236
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 29.264821699995082
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 29.7453405999986
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 30.24947149999207
+        }
+      ],
+      "seconds": 30.24950799999351,
+      "output_tokens_per_second": 5.752159671490767,
+      "index": 1,
+      "precision": "native_w4a4",
+      "mode": "exact",
+      "expected": "3",
+      "prediction": null,
+      "correct": false
+    },
+    {
+      "prompt": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nJosh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?\nSolve the problem step by step. End with a separate line containing #### and the final number.<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_tokens": 108,
+      "token_ids": [
+        48290,
+        34680,
+        253,
+        2291,
+        327,
+        1885,
+        40,
+        32,
+        28,
+        32,
+        32,
+        32,
+        284,
+        10779,
+        281,
+        1885,
+        37,
+        32,
+        28,
+        32,
+        32,
+        32,
+        28,
+        2474,
+        260,
+        1685,
+        282,
+        260,
+        2291,
+        411,
+        216,
+        33,
+        37,
+        32,
+        8006,
+        669,
+        1530,
+        650,
+        725,
+        2291,
+        314,
+        4048,
+        1885,
+        40,
+        32,
+        28,
+        32,
+        32,
+        32,
+        1672,
+        216,
+        32,
+        30,
+        33,
+        37,
+        446,
+        1885,
+        41,
+        32,
+        28,
+        32,
+        32,
+        32,
+        30,
+        198,
+        198,
+        2696,
+        392,
+        820,
+        253,
+        725,
+        284,
+        3227,
+        2028,
+        28,
+        260,
+        1685,
+        282,
+        650,
+        2291,
+        990,
+        260,
+        3791,
+        7131,
+        314,
+        1885,
+        41,
+        32,
+        28,
+        32,
+        32,
+        32,
+        30,
+        378,
+        3403,
+        5421,
+        281,
+        260,
+        1685,
+        282,
+        260,
+        2291,
+        314,
+        260,
+        3193,
+        826,
+        260,
+        3403,
+        1685,
+        284,
+        260,
+        3791,
+        1685,
+        28,
+        527,
+        314,
+        1885,
+        41,
+        32,
+        28,
+        32,
+        32,
+        32,
+        731,
+        1885,
+        41,
+        32,
+        28,
+        32,
+        32,
+        32,
+        446,
+        1885,
+        32,
+        30,
+        198,
+        198,
+        504,
+        3403,
+        1902,
+        314,
+        1885,
+        32,
+        30,
+        198,
+        198,
+        504,
+        3403,
+        1230,
+        314,
+        260,
+        3403,
+        1902,
+        28,
+        588,
+        260,
+        3403,
+        1230,
+        314,
+        1885,
+        32,
+        30,
+        198,
+        198,
+        504,
+        3403,
+        1230,
+        314,
+        260,
+        3403,
+        1902,
+        2
+      ],
+      "completion": "Josh buys a house for $80,000 and puts in $50,000, increasing the value of the house by 150%. This means his new house is worth $80,000 * 0.15 = $90,000.\n\nNow we get a new and larger sum, the value of his house after the initial purchase is $90,000. The final reduction in the value of the house is the difference between the final value and the initial value, which is $90,000 - $90,000 = $0.\n\nThe final amount is $0.\n\nThe final number is the final amount, so the final number is $0.\n\nThe final number is the final amount",
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0
+      },
+      "seed": 2,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7897884999983944
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2716997999959858
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 1.7827167000068584
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 2.2610519000008935
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 2.752466200006893
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 3.2384586999978637
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.7330286000069464
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 4.282640399993397
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 4.7633428999979515
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 5.250982900004601
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 5.745880899994518
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 6.240032100002281
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 6.765290600000299
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 7.251742799999192
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 7.728309099999024
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 8.236869000000297
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 8.722935500001768
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.214043600004516
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 9.709713200005353
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 10.21243329999561
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 10.71715569999651
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 11.286574700003257
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 11.779440800004522
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 12.29183610000473
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 12.77578640000138
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 13.405686199999764
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 13.937155299994629
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 14.441241799999261
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 14.991012800004683
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 15.469868600004702
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 16.015314699994633
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 16.531686300004367
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 17.048426199995447
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 17.543914399997448
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 18.03514659999928
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 18.606222899994464
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 19.10031350000645
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 19.65776420000475
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 20.284174400003394
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 20.81041710000136
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 21.29125419999764
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 21.770816899996134
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 22.247286900004838
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 22.782044199993834
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 23.31611929999781
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 23.79411089999485
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 24.287085100004333
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 24.772293300004094
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 25.251168400005554
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 25.72310319999815
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 26.19772070000181
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 26.71026449999772
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 27.21858020000218
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 27.71434710000176
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 28.205338100000517
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 28.707429699992645
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 29.17120939999586
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 29.661891600000672
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 30.15448800000013
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 30.688049799995497
+        }
+      ],
+      "seconds": 30.68808629999694,
+      "output_tokens_per_second": 5.6047809015714725,
+      "index": 2,
+      "precision": "native_w4a4",
+      "mode": "exact",
+      "expected": "70000",
+      "prediction": null,
+      "correct": false
+    },
+    {
+      "prompt": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nJames decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?\nSolve the problem step by step. End with a separate line containing #### and the final number.<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_tokens": 86,
+      "token_ids": [
+        3512,
+        216,
+        33,
+        42,
+        29490,
+        30074,
+        99,
+        288,
+        8137,
+        198,
+        38,
+        32,
+        8137,
+        567,
+        30074,
+        198,
+        38,
+        32,
+        26,
+        216,
+        35,
+        446,
+        216,
+        33,
+        40,
+        32,
+        8137,
+        567,
+        30074,
+        198,
+        198,
+        3512,
+        216,
+        34,
+        42,
+        39403,
+        318,
+        30074,
+        99,
+        411,
+        8137,
+        567,
+        30074,
+        198,
+        38,
+        32,
+        26,
+        216,
+        33,
+        40,
+        32,
+        446,
+        216,
+        41,
+        28,
+        40,
+        32,
+        32,
+        8137,
+        198,
+        198,
+        29288,
+        2988,
+        42,
+        216,
+        41,
+        40,
+        32,
+        32,
+        16046,
+        8137,
+        2
+      ],
+      "completion": "Step 1: Convert sprints to meters\n60 meters per sprint\n60* 3 = 180 meters per sprint\n\nStep 2: Multiply sprints by meters per sprint\n60* 180 = 9,800 meters\n\nFinal answer: 9800 Total meters",
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0
+      },
+      "seed": 3,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8772446999937529
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 1.529571599996416
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.177871799998684
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 2.653017499993439
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 3.233041100000264
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 3.7981946999934735
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 4.315221600001678
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 4.815939699998125
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 5.371385499995085
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 5.909773399995174
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 6.41369339999801
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 6.899869799992302
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 7.371079099990311
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 7.838864999997895
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 8.332266899989918
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 8.820354299998144
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 9.292275400002836
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 9.774697200002265
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 10.311309400000027
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 10.82738750000135
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 11.317219999997178
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 11.84141880000243
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 12.346788499999093
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 13.037985000002664
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 13.584973799996078
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 14.061195799993584
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 14.588923099989188
+        }
+      ],
+      "seconds": 14.589038599995547,
+      "output_tokens_per_second": 4.935212111922302,
+      "index": 3,
+      "precision": "native_w4a4",
+      "mode": "exact",
+      "expected": "540",
+      "prediction": null,
+      "correct": false
+    },
+    {
+      "prompt": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nEvery day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables to help keep them healthy.  She gives the chickens their feed in three separate meals. In the morning, she gives her flock of chickens 15 cups of feed.  In the afternoon, she gives her chickens another 25 cups of feed.  How many cups of feed does she need to give her chickens in the final meal of the day if the size of Wendi's flock is 20 chickens?\nSolve the problem step by step. End with a separate line containing #### and the final number.<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_tokens": 161,
+      "token_ids": [
+        8600,
+        1194,
+        28,
+        30079,
+        89,
+        17586,
+        971,
+        282,
+        874,
+        18345,
+        1296,
+        12382,
+        282,
+        6468,
+        9610,
+        2645,
+        28,
+        5085,
+        5035,
+        28,
+        6960,
+        18456,
+        28,
+        284,
+        5136,
+        288,
+        1446,
+        601,
+        2458,
+        30,
+        2306,
+        3894,
+        260,
+        18345,
+        480,
+        2645,
+        281,
+        1296,
+        4447,
+        7052,
+        30,
+        533,
+        260,
+        5738,
+        28,
+        1041,
+        3894,
+        874,
+        20147,
+        282,
+        18345,
+        216,
+        33,
+        37,
+        12382,
+        282,
+        2645,
+        30,
+        533,
+        260,
+        11342,
+        28,
+        1041,
+        3894,
+        260,
+        1142,
+        1902,
+        282,
+        2645,
+        28,
+        216,
+        34,
+        37,
+        12382,
+        30,
+        198,
+        198,
+        2068,
+        1042,
+        260,
+        3403,
+        1230,
+        282,
+        12382,
+        282,
+        2645,
+        327,
+        260,
+        3403,
+        6960,
+        282,
+        260,
+        1194,
+        28,
+        392,
+        737,
+        288,
+        1771,
+        260,
+        2719,
+        1902,
+        282,
+        2645,
+        2350,
+        284,
+        260,
+        1230,
+        282,
+        18345,
+        30,
+        1644,
+        392,
+        416,
+        7529,
+        260,
+        2719,
+        12382,
+        2350,
+        411,
+        26147,
+        260,
+        2956,
+        2645,
+        411,
+        260,
+        1230,
+        282,
+        18345,
+        30,
+        216,
+        198,
+        1229,
+        216,
+        33,
+        37,
+        1792,
+        216,
+        34,
+        32,
+        446,
+        216,
+        35,
+        32,
+        32,
+        198,
+        1229,
+        216,
+        34,
+        37,
+        1792,
+        216,
+        33,
+        37,
+        446,
+        216,
+        35,
+        39,
+        37,
+        198,
+        1229,
+        216,
+        35,
+        32,
+        32,
+        1232,
+        216,
+        35,
+        39,
+        37,
+        446,
+        216,
+        38,
+        39,
+        37,
+        198,
+        1229,
+        216,
+        38,
+        39,
+        37,
+        216,
+        198,
+        1229,
+        216,
+        38,
+        39,
+        37,
+        216,
+        198,
+        29288,
+        2988,
+        42
+      ],
+      "completion": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms, and vegetables to keep them healthy. She gives the chickens their feed in three separate meals. In the morning, she gives her flock of chickens 15 cups of feed. In the afternoon, she gives the same amount of feed, 25 cups.\n\nTo find the final number of cups of feed for the final meal of the day, we need to consider the total amount of feed needed and the number of chickens. So we can calculate the total cups needed by multiplying the daily feed by the number of chickens. \n#### 15 x 20 = 300\n#### 25 x 15 = 375\n#### 300 + 375 = 675\n#### 675 \n#### 675 \nFinal answer:",
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0
+      },
+      "seed": 4,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.8588295999943512
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 2.3987870999990264
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 2.9709203999955207
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 3.4480405999929644
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 3.935788999995566
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 4.478423799999291
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 5.062535099990782
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 5.645002599994768
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 6.202726399991661
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 6.7764801000012085
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 7.323847299994668
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 7.829561799997464
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 8.419468699998106
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 9.01362070000323
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.592680100002326
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 10.1871056999953
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 10.744436699998914
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 11.343452200002503
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 11.940143300002092
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 12.532192200000281
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 13.077145399991423
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 13.604072199988877
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 14.158599199989112
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 14.753504899999825
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 15.302270899992436
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 15.868769599997904
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 16.363759999992908
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 17.06712079999852
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 17.63130719999026
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 18.126386399992043
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 18.677264799989644
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 19.24301469999773
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 19.79180130000168
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 20.315905600000406
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 20.848807199989096
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 21.399503799999366
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 22.009533499993267
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 22.551339700003155
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 23.074560900000506
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 23.576462600001832
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 24.095249899997725
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 24.604397899995092
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 25.108195900000283
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 25.662541700003203
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 26.168645799989463
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 26.737217399990186
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 27.449579899999662
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 27.98674709998886
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 28.521221599992714
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 29.092214099990088
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 29.596292799993535
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 30.182618499995442
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 30.864620499996818
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 31.524575000003097
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 32.08172839999315
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 32.60310039999604
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 33.10309239999333
+        },
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 33.58290979999583
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 34.10374749999028
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 34.39715520000027
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 35.80063739999605
+        }
+      ],
+      "seconds": 35.800740799997584,
+      "output_tokens_per_second": 5.363017516107179,
+      "index": 4,
+      "precision": "native_w4a4",
+      "mode": "exact",
+      "expected": "20",
+      "prediction": "675",
+      "correct": false
+    }
+  ],
+  "summary": [
+    {
+      "precision": "native_w4a4",
+      "mode": "exact",
+      "parsed": 1,
+      "correct": 0,
+      "questions": 5
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "shape": [
+    768,
+    768
+  ],
+  "tensor": "transformer.h.0.attn.attention.q_proj.weight",
+  "stimulus": "trained checkpoint",
+  "iterations": 200,
+  "l2_flush_bytes": 67108864,
+  "copy_read_write_gb_s": 313.35268843461205,
+  "rows": [
+    {
+      "m": 1,
+      "median_us": {
+        "cuda_core": 70.83199918270111,
+        "tensor_core_w4a16": 32.287999987602234,
+        "adaptive": 32.287999987602234,
+        "dense_fp16": 13.87199992313981,
+        "native_w4a4_prepacked": 55.00799976289272,
+        "native_w4a4_dynamic": 505.66399097442627
+      },
+      "cuda_function_attributes": {
+        "registers_per_thread": 37,
+        "local_bytes_per_thread": 0,
+        "static_shared_bytes": 0
+      },
+      "cosine_vs_dense": {
+        "cuda_core": 1.0,
+        "tensor_core_w4a16": 1.0,
+        "adaptive": 1.0,
+        "dense_fp16": 1.0
+      },
+      "native_w4a4_cosine_vs_dense": 0.9953058362007141,
+      "effective_gb_s": 4.727354922403179,
+      "fraction_of_copy_bandwidth": 0.015086371034565563
+    },
+    {
+      "m": 2,
+      "median_us": {
+        "cuda_core": 7.903999648988247,
+        "tensor_core_w4a16": 32.287999987602234,
+        "adaptive": 32.3840007185936,
+        "dense_fp16": 14.911999925971031,
+        "native_w4a4_prepacked": 33.05600117892027,
+        "native_w4a4_dynamic": 465.36000072956085
+      },
+      "cuda_function_attributes": {
+        "registers_per_thread": 40,
+        "local_bytes_per_thread": 0,
+        "static_shared_bytes": 0
+      },
+      "cosine_vs_dense": {
+        "cuda_core": 1.0,
+        "tensor_core_w4a16": 1.0,
+        "adaptive": 1.0,
+        "dense_fp16": 1.0
+      },
+      "native_w4a4_cosine_vs_dense": 0.9943609237670898,
+      "effective_gb_s": 42.75303833588296,
+      "fraction_of_copy_bandwidth": 0.13643743907052622
+    },
+    {
+      "m": 4,
+      "median_us": {
+        "cuda_core": 11.96799986064434,
+        "tensor_core_w4a16": 34.304000437259674,
+        "adaptive": 34.304000437259674,
+        "dense_fp16": 16.863999888300896,
+        "native_w4a4_prepacked": 92.46399998664856,
+        "native_w4a4_dynamic": 454.20800149440765
+      },
+      "cuda_function_attributes": {
+        "registers_per_thread": 60,
+        "local_bytes_per_thread": 0,
+        "static_shared_bytes": 0
+      },
+      "cosine_vs_dense": {
+        "cuda_core": 1.0,
+        "tensor_core_w4a16": 1.0,
+        "adaptive": 1.0,
+        "dense_fp16": 1.0
+      },
+      "native_w4a4_cosine_vs_dense": 0.9955131411552429,
+      "effective_gb_s": 28.748663436354356,
+      "fraction_of_copy_bandwidth": 0.09174538626099389
+    },
+    {
+      "m": 8,
+      "median_us": {
+        "cuda_core": 18.031999468803406,
+        "tensor_core_w4a16": 34.33600068092346,
+        "adaptive": 34.17599946260452,
+        "dense_fp16": 14.816000126302242,
+        "native_w4a4_prepacked": 50.68800039589405,
+        "native_w4a4_dynamic": 468.2080000638962
+      },
+      "cuda_function_attributes": {
+        "registers_per_thread": 84,
+        "local_bytes_per_thread": 0,
+        "static_shared_bytes": 0
+      },
+      "cosine_vs_dense": {
+        "cuda_core": 1.0,
+        "tensor_core_w4a16": 1.0,
+        "adaptive": 1.0,
+        "dense_fp16": 0.9999999403953552
+      },
+      "native_w4a4_cosine_vs_dense": 0.9954341053962708,
+      "effective_gb_s": 19.76220111455268,
+      "fraction_of_copy_bandwidth": 0.06306695887396703
+    },
+    {
+      "m": 16,
+      "median_us": {
+        "cuda_core": 45.52000015974045,
+        "tensor_core_w4a16": 34.17599946260452,
+        "adaptive": 34.272000193595886,
+        "dense_fp16": 14.816000126302242,
+        "native_w4a4_prepacked": 25.200000032782555,
+        "native_w4a4_dynamic": 407.48800337314606
+      },
+      "cosine_vs_dense": {
+        "cuda_core": 0.9999999403953552,
+        "tensor_core_w4a16": 1.0,
+        "adaptive": 1.0,
+        "dense_fp16": 1.0
+      },
+      "native_w4a4_cosine_vs_dense": 0.9957011342048645,
+      "effective_gb_s": 8.36836552423624,
+      "fraction_of_copy_bandwidth": 0.026705899879274478
+    },
+    {
+      "m": 32,
+      "median_us": {
+        "cuda_core": 154.92799878120422,
+        "tensor_core_w4a16": 69.60000097751617,
+        "adaptive": 69.66400146484375,
+        "dense_fp16": 19.872000440955162,
+        "native_w4a4_prepacked": 25.439999997615814,
+        "native_w4a4_dynamic": 397.5839912891388
+      },
+      "cosine_vs_dense": {
+        "cuda_core": 1.0,
+        "tensor_core_w4a16": 0.9999999403953552,
+        "adaptive": 0.9999999403953552,
+        "dense_fp16": 0.9999999403953552
+      },
+      "native_w4a4_cosine_vs_dense": 0.9953893423080444,
+      "effective_gb_s": 2.7759991956481467,
+      "fraction_of_copy_bandwidth": 0.00885902466487828
+    },
+    {
+      "m": 64,
+      "median_us": {
+        "cuda_core": 375.16799569129944,
+        "tensor_core_w4a16": 106.27199709415436,
+        "adaptive": 106.33599758148193,
+        "dense_fp16": 25.728000327944756,
+        "native_w4a4_prepacked": 24.351999163627625,
+        "native_w4a4_dynamic": 420.22399604320526
+      },
+      "cosine_vs_dense": {
+        "cuda_core": 0.9999999403953552,
+        "tensor_core_w4a16": 0.9999999403953552,
+        "adaptive": 0.9999999403953552,
+        "dense_fp16": 1.0
+      },
+      "native_w4a4_cosine_vs_dense": 0.9953910708427429,
+      "effective_gb_s": 1.4083930560931208,
+      "fraction_of_copy_bandwidth": 0.004494593817365678
+    },
+    {
+      "m": 128,
+      "median_us": {
+        "cuda_core": 1315.4399991035461,
+        "tensor_core_w4a16": 114.73600193858147,
+        "adaptive": 116.57600104808807,
+        "dense_fp16": 16.767999157309532,
+        "native_w4a4_prepacked": 53.58400009572506,
+        "native_w4a4_dynamic": 451.80799067020416
+      },
+      "cosine_vs_dense": {
+        "cuda_core": 1.0,
+        "tensor_core_w4a16": 1.0,
+        "adaptive": 1.0,
+        "dense_fp16": 1.0
+      },
+      "native_w4a4_cosine_vs_dense": 0.995556116104126,
+      "effective_gb_s": 0.5511403032400352,
+      "fraction_of_copy_bandwidth": 0.0017588497676318572
+    }
+  ]
+}

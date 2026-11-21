@@ -6,6 +6,7 @@
 #include <cuda_bf16.h>
 #endif
 #include <stdint.h>
+#include "nvfp4_format.cuh"
 
 namespace quanta_decode {
 
@@ -56,24 +57,7 @@ __device__ __forceinline__ float unpack_e2m1_to_fp32(uint8_t nibble) {
  * - Bits 2..0: Mantissa M (3 bits, fraction M / 8.0)
  */
 __device__ __forceinline__ float e4m3_to_fp32(uint8_t byte_val) {
-    uint32_t sign = (byte_val >> 7) & 1;
-    uint32_t exp  = (byte_val >> 3) & 0x0F;
-    uint32_t mant = byte_val & 0x07;
-
-    float val;
-    if (exp == 0) {
-        // Subnormal: (-1)^sign * 2^(-6) * (mant / 8.0)
-        val = (static_cast<float>(mant) / 8.0f) * 0.015625f; // 2^-6 = 1/64 = 0.015625
-    } else {
-        // Normal: (-1)^sign * 2^(exp - 7) * (1.0 + mant / 8.0)
-        // Fast float bit construction
-        uint32_t f_sign = sign << 31;
-        uint32_t f_exp  = ((exp - 7) + 127) << 23;
-        uint32_t f_mant = mant << 20; // 3 bits shifted to 23-bit position
-        uint32_t f_bits = f_sign | f_exp | f_mant;
-        val = __uint_as_float(f_bits);
-    }
-    return val;
+    return e4m3fn_float(byte_val);
 }
 
 /**
