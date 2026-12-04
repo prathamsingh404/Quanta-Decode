@@ -43,13 +43,14 @@ Omit `--draft` to load only the target on the CLI or server. For a paired model,
 
 Use `--reset --beta 0.1 --relaxation-budget 0.05` to cap the total extra acceptance allowance for one completion at 0.05. The HTTP parameter is `relaxation_budget` and the response reports `relaxation_spent`. Zero selects exact acceptance. The mathematical bound is relative to the same quantized target with the same temperature policy. [Derivation and assumptions](AUDIT.md#request-wide-bound-on-the-effect-of-ears-relaxation)
 
-The CLI and server accept four target precision settings.
+The CLI and server accept five target precision settings.
 
 | Precision | Projection executed |
 |---|---|
 | `dense` | Ordinary pretrained FP16 or BF16 linear layers. |
 | `nvfp4` (default) | Packed weights and full-precision FP16/BF16 activations. Runtime calibration selects tiled CUDA-core GEMV or tensor-core weight-only matmul. |
 | `native_w4a4` | Blackwell FP4 tensor-core multiplication. Every activation is dynamically quantized and its scales are swizzled on the GPU. Weights and their scales are packed once. |
+| `rowwise_w4a4` | Native FP4 multiplication with a separate FP32 global activation scale for each token. GPT-Neo eager attention can group projections during verification while evaluating each attention query over its own KV prefix. Other architectures use serial verification. |
 | `adaptive_fp4` | Times the entire native W4A4 projection, including activation preparation, against the W4A16 path and caches the faster route for that shape. Selecting this mode permits activation quantization to change output tokens. |
 
 Native FP4 uses a tensor-wide activation scale. In a real GPT-Neo run, scoring a five-position block in one native call changed eight of ten top-token choices relative to scoring the identical positions individually across two prompts. The generator now prefills the full prompt and scores subsequent target positions individually for `native_w4a4` and `adaptive_fp4`. This costs throughput and preserves the one-token target arithmetic through speculative cache rollback. The report includes per-position total variation distances, original logits differences and token IDs for the corrected route. [Native FP4 comparison](artifacts/draft_routing_native_w4a4.json) · [Adaptive precision comparison](artifacts/draft_routing_adaptive_fp4.json)
@@ -57,6 +58,25 @@ Native FP4 uses a tensor-wide activation scale. In a real GPT-Neo run, scoring a
 In a rotating-order FP16 pilot with three real GSM8K prompts and a 48-token cap, packed fixed-width speculation, adaptive drafting and direct decoding reached 13.0, 23.2 and 27.6 tokens/s at temperature 0.8. The routes emitted 144, 109 and 144 tokens respectively because EOS can occur at different times under stochastic sampling. In the paired greedy condition each route emitted the same 144 tokens, at 13.6, 24.2 and 26.3 tokens/s respectively. These measurements support turning off an expensive draft on this model pair. [Requests, seeds and timing traces](artifacts/draft_routing_nvfp4.json)
 
 The full Windows run also checks the ordinary Transformers generation API against the corrected native and adaptive precision decoders. Each precision matched all 48 greedy token IDs on two prompts. In the longer drafting experiment, all three routes produced identical greedy output on the tested prompts and the calibration chose direct decoding on all 12 requests. At temperature 0.8, six measured requests per route gave 10.81 tokens/s with fixed drafting, 22.41 with calibration and 26.12 with direct decoding. [Native parity](artifacts/native_w4a4_parity.json) · [Adaptive precision parity](artifacts/adaptive_fp4_parity.json) · [Repeated drafting measurements](artifacts/draft_routing.json)
+
+## Rowwise FP4 verification
+
+The new mode is opt-in. From the PowerShell setup above, use `quanta-generate --precision rowwise_w4a4` with the target, draft and prompt arguments. Add `--serial-verification` to measure the same quantized model with one target call per position. The HTTP server accepts `--precision rowwise_w4a4` at startup. On a serial backend, `adaptive_draft` immediately selects direct decoding because drafting cannot reduce the number of target evaluations.
+
+Changing four future tokens while holding the first position and tensor shape fixed moved the first-token distribution by 0.302 and 0.419 total variation on two real GPT-Neo prompts with tensor-wide scaling. The same intervention gave exactly zero change on both prompts with per-token scaling. Ordinary block decoding still diverged on one of the two greedy sequences. Preserving each attention prefix and calling the original output head on one row at a time resolved that failure. [Tensor-wide intervention](artifacts/heldout_native_w4a4.json) · [Ordinary-block ablation](artifacts/rowwise_raw_block_ablation.json) · [Corrected verification](artifacts/heldout_rowwise_w4a4.json)
+
+Across 12 boundary cases the grouped path exactly matched serial logits, all cached keys and values, and the next prediction after a partial rollback. The cases cover FP16 and BF16, prompt lengths 255 and 257 around GPT-Neo's local attention window, and proposal blocks of 4, 16 and 17. The specialized path relies on GPT-Neo eager attention in the recorded Transformers environment. [Boundary checks](artifacts/prefix_invariance.json)
+
+In a separate timing run, the rowwise GPT-Neo target and TinyStories draft generated up to 32 tokens per prompt on three further GSM8K questions, twice per route with rotated order after warmup. The target weights, per-token activation scales, prompt, seed and draft width were identical for the fixed grouped and fixed serial routes. Those routes emitted identical token IDs at both temperatures. [Paired timings and sequences](artifacts/rowwise_serial_comparison.json)
+
+| Temperature | Fixed serial | Fixed grouped | Adaptive | Direct target |
+|---|---:|---:|---:|---:|
+| Greedy | 2.78 tokens/s | 5.91 tokens/s | 12.59 tokens/s | 15.78 tokens/s |
+| 0.8 | 3.65 tokens/s | 6.04 tokens/s | 16.36 tokens/s | 19.56 tokens/s |
+
+SmolLM2-360M-Instruct assigned lower probability to the reference answers under rowwise scaling on a separate four-question check. Over 332 answer tokens, perplexity was 2.565 in dense BF16, 2.840 in tensor-wide native FP4 and 3.044 in rowwise FP4. Each comparison supplied the gold prefix and predicted one token at a time. This sample measures the effect of changing the quantized target, including its prompt prefill. It does not isolate the cause of the loss or estimate a change in free-generation math accuracy. [Held-out reference likelihoods](artifacts/rowwise_reference_likelihood.json) · [Real HTTP completion](artifacts/rowwise_http.json)
+
+Add `--rowwise-study` to the Windows reproduction command to run the held-out route comparisons, prefix checks, HTTP completion and teacher-forced quality comparison. The original default precision is `nvfp4` (weight-only).
 
 ## Measurements
 
@@ -94,7 +114,7 @@ To reproduce all reported instruction-model comparisons, add both `--quality` an
 
 Each stage is independently runnable. For example, the verifier latency and regressions can be checked without downloading model weights.
 
-The recorded test suite passed 53 tests with zero skips, including all 200 per-position entropy estimates compared with scalar history, exact-mode distribution checks, packed activation byte checks, shape dispatch and CUDA Graph replay. The built wheel was installed separately and its packaged kernel ran against the numerical oracle. [Regression report](artifacts/unit_tests.xml)
+The recorded test suite passed 56 tests with zero skips, including all 200 per-position entropy estimates compared with scalar history, exact-mode distribution checks, packed activation byte checks, shape dispatch and CUDA Graph replay. The built wheel was installed separately and its packaged kernel ran against the numerical oracle. [Regression report](artifacts/unit_tests.xml)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q -ra

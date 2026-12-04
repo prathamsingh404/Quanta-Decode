@@ -1,0 +1,134 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "target": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "dtype": "bfloat16",
+  "torch": "2.13.0+cu130",
+  "dataset_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "questions": 4,
+  "dataset_offset": 20,
+  "method": "single-token cached teacher forcing over complete worked answers including GSM8K calculator annotations",
+  "rows": [
+    {
+      "index": 0,
+      "precision": "dense",
+      "answer_tokens": 139,
+      "total_nll": 119.33909399688491,
+      "dense_top1_matches": 139,
+      "reference_top1_matches": 112
+    },
+    {
+      "index": 1,
+      "precision": "dense",
+      "answer_tokens": 67,
+      "total_nll": 74.71161475715053,
+      "dense_top1_matches": 67,
+      "reference_top1_matches": 54
+    },
+    {
+      "index": 2,
+      "precision": "dense",
+      "answer_tokens": 78,
+      "total_nll": 68.85735334752826,
+      "dense_top1_matches": 78,
+      "reference_top1_matches": 63
+    },
+    {
+      "index": 3,
+      "precision": "dense",
+      "answer_tokens": 48,
+      "total_nll": 49.886238499108,
+      "dense_top1_matches": 48,
+      "reference_top1_matches": 35
+    },
+    {
+      "index": 0,
+      "precision": "native_w4a4",
+      "answer_tokens": 139,
+      "total_nll": 131.75869823628454,
+      "dense_top1_matches": 121,
+      "reference_top1_matches": 101
+    },
+    {
+      "index": 1,
+      "precision": "native_w4a4",
+      "answer_tokens": 67,
+      "total_nll": 78.40067116293358,
+      "dense_top1_matches": 66,
+      "reference_top1_matches": 54
+    },
+    {
+      "index": 2,
+      "precision": "native_w4a4",
+      "answer_tokens": 78,
+      "total_nll": 82.0338494713651,
+      "dense_top1_matches": 73,
+      "reference_top1_matches": 61
+    },
+    {
+      "index": 3,
+      "precision": "native_w4a4",
+      "answer_tokens": 48,
+      "total_nll": 54.37598172854632,
+      "dense_top1_matches": 41,
+      "reference_top1_matches": 35
+    },
+    {
+      "index": 0,
+      "precision": "rowwise_w4a4",
+      "answer_tokens": 139,
+      "total_nll": 149.72767485125223,
+      "dense_top1_matches": 120,
+      "reference_top1_matches": 101
+    },
+    {
+      "index": 1,
+      "precision": "rowwise_w4a4",
+      "answer_tokens": 67,
+      "total_nll": 78.69490386309917,
+      "dense_top1_matches": 63,
+      "reference_top1_matches": 52
+    },
+    {
+      "index": 2,
+      "precision": "rowwise_w4a4",
+      "answer_tokens": 78,
+      "total_nll": 82.10522522509564,
+      "dense_top1_matches": 74,
+      "reference_top1_matches": 61
+    },
+    {
+      "index": 3,
+      "precision": "rowwise_w4a4",
+      "answer_tokens": 48,
+      "total_nll": 59.02530340501107,
+      "dense_top1_matches": 38,
+      "reference_top1_matches": 35
+    }
+  ],
+  "summary": [
+    {
+      "precision": "dense",
+      "answer_tokens": 332,
+      "mean_nll_nats": 0.9421515078333486,
+      "perplexity": 2.5654951677146083,
+      "dense_top1_agreement": 1.0,
+      "reference_top1_accuracy": 0.7951807228915663
+    },
+    {
+      "precision": "native_w4a4",
+      "answer_tokens": 332,
+      "mean_nll_nats": 1.0438831343347275,
+      "perplexity": 2.8402246022198776,
+      "dense_top1_agreement": 0.9066265060240963,
+      "reference_top1_accuracy": 0.7560240963855421
+    },
+    {
+      "precision": "rowwise_w4a4",
+      "answer_tokens": 332,
+      "mean_nll_nats": 1.1131117691098136,
+      "perplexity": 3.043815323414282,
+      "dense_top1_agreement": 0.8885542168674698,
+      "reference_top1_accuracy": 0.75
+    }
+  ]
+}
