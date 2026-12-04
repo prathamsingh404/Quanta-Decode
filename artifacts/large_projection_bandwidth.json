@@ -9,17 +9,17 @@
   "stimulus": "seeded kernel inputs",
   "iterations": 200,
   "l2_flush_bytes": 67108864,
-  "copy_read_write_gb_s": 333.39061543911936,
+  "copy_read_write_gb_s": 332.5381657184472,
   "rows": [
     {
       "m": 1,
       "median_us": {
-        "cuda_core": 120.7680031657219,
-        "tensor_core_w4a16": 1515.0240063667297,
-        "adaptive": 112.67200112342834,
-        "dense_fp16": 382.6719969511032,
-        "native_w4a4_prepacked": 159.59999710321426,
-        "native_w4a4_dynamic": 608.959972858429
+        "cuda_core": 120.83200365304947,
+        "tensor_core_w4a16": 1522.2560167312622,
+        "adaptive": 120.91199681162834,
+        "dense_fp16": 383.5200071334839,
+        "native_w4a4_prepacked": 275.04000067710876,
+        "native_w4a4_dynamic": 984.6239984035492
       },
       "cuda_function_attributes": {
         "registers_per_thread": 37,
@@ -33,18 +33,18 @@
         "dense_fp16": 1.0
       },
       "native_w4a4_cosine_vs_dense": 0.9954606890678406,
-      "effective_gb_s": 273.80603415810685,
-      "fraction_of_copy_bandwidth": 0.821276969051658
+      "effective_gb_s": 273.6610086757051,
+      "fraction_of_copy_bandwidth": 0.8229461664481781
     },
     {
       "m": 4,
       "median_us": {
-        "cuda_core": 290.94401001930237,
-        "tensor_core_w4a16": 1518.992006778717,
-        "adaptive": 282.9279899597168,
-        "dense_fp16": 379.60000336170197,
-        "native_w4a4_prepacked": 153.43999862670898,
-        "native_w4a4_dynamic": 501.5520006418228
+        "cuda_core": 290.44800996780396,
+        "tensor_core_w4a16": 1520.6720232963562,
+        "adaptive": 326.4160007238388,
+        "dense_fp16": 379.7120004892349,
+        "native_w4a4_prepacked": 355.1519960165024,
+        "native_w4a4_dynamic": 1055.247962474823
       },
       "cuda_function_attributes": {
         "registers_per_thread": 60,
@@ -58,8 +58,8 @@
         "dense_fp16": 0.9999998807907104
       },
       "native_w4a4_cosine_vs_dense": 0.9954712390899658,
-      "effective_gb_s": 114.03431195506953,
-      "fraction_of_copy_bandwidth": 0.34204415683648237
+      "effective_gb_s": 114.2290491288879,
+      "fraction_of_copy_bandwidth": 0.34350658331832845
     }
   ]
 }
