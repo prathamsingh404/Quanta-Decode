@@ -24,8 +24,9 @@ def measure_controller(logits, previous, policy, iterations):
     temp = torch.empty(1, device=logits.device)
     def step():
         _commit[(1,)](statistics, token, bounds, temp, temp, state.ring, state.counts, state.sums,
-                      state.delimiter_state, prefix, temp, 0, policy.window, logits.numel(), 1,
-                      policy.temperature, policy.low_temperature, policy.reference_entropy, policy.beta, True)
+                      state.delimiter_state, prefix, temp, state.relaxation_spent, 0, policy.window, logits.numel(), 1,
+                      policy.temperature, policy.low_temperature, policy.reference_entropy, policy.beta, True,
+                      False, state.relaxation_spent)
     step()
     torch.cuda.synchronize()
     begin = perf_counter()

@@ -15,6 +15,7 @@ class Policy:
     window: int = 16
     reset: bool = False
     beta: float = 0.0
+    relaxation_budget: float | None = None
 
     def __post_init__(self):
         if not all(math.isfinite(x) for x in (self.temperature, self.low_temperature,
@@ -24,6 +25,8 @@ class Policy:
             raise ValueError("invalid temperature, window or relaxation")
         if self.reset and 0 < self.temperature < self.low_temperature:
             raise ValueError("low temperature exceeds the exploration temperature")
+        if self.relaxation_budget is not None and not 0 <= self.relaxation_budget <= 1:
+            raise ValueError("relaxation_budget must be between zero and one")
 
 
 class ReSETState:
@@ -32,6 +35,9 @@ class ReSETState:
         self.counts = torch.zeros(batch, 2, dtype=torch.int32, device=device)
         self.sums = torch.zeros(batch, 2, device=device)
         self.delimiter_state = torch.zeros(batch, dtype=torch.int32, device=device)
+        self.relaxation_spent = torch.zeros(batch, dtype=torch.float64, device=device)
+        self.budget_value = None
+        self.budget_tensor = None
 
 
 @triton.jit
@@ -101,9 +107,9 @@ def _merge(L, IDS, PART, STATS, V: tl.constexpr, TILES: tl.constexpr,
 
 
 @triton.jit
-def _commit(STATS, PREV, BOUNDARY, Q, U, RING, COUNTS, SUMS, DFA, PREFIX, TEMP,
+def _commit(STATS, PREV, BOUNDARY, Q, U, RING, COUNTS, SUMS, DFA, PREFIX, TEMP, SPENT,
             K: tl.constexpr, W: tl.constexpr, V: tl.constexpr, STATES: tl.constexpr,
-            HIGH, LOW, REF, BETA, RESET: tl.constexpr):
+            HIGH, LOW, REF, BETA, RESET: tl.constexpr, BUDGETED: tl.constexpr, LIMIT):
     b = tl.program_id(0)
     seen = tl.load(COUNTS + 2*b)
     step = tl.load(COUNTS + 2*b + 1)
@@ -112,6 +118,9 @@ def _commit(STATS, PREV, BOUNDARY, Q, U, RING, COUNTS, SUMS, DFA, PREFIX, TEMP,
     delimiter = tl.load(DFA+b)
     length = tl.full((), 0, tl.int32)
     final_temp = HIGH
+    if BUDGETED:
+        spent = tl.load(SPENT+b)
+        cap = tl.load(LIMIT)
     for j in range(K+1):
         row = b*(K+1)+j
         if length == j:
@@ -141,7 +150,11 @@ def _commit(STATS, PREV, BOUNDARY, Q, U, RING, COUNTS, SUMS, DFA, PREFIX, TEMP,
                 q = tl.load(Q + b*K+j)
                 u = tl.load(U + b*K+j)
                 # Multiplication avoids division by tiny sampled draft probabilities.
-                length += (u*q < p + BETA*(1.-peak)*q).to(tl.int32)
+                allowance = BETA * (1.-peak)
+                if BUDGETED:
+                    allowance = tl.minimum(allowance.to(tl.float64), tl.maximum(cap-spent, 0.))
+                    spent += allowance
+                length += (u*q < p + allowance*q).to(tl.int32)
     tl.store(COUNTS + 2*b, seen)
     tl.store(COUNTS + 2*b + 1, step)
     tl.store(SUMS + 2*b, rolling)
@@ -149,6 +162,8 @@ def _commit(STATS, PREV, BOUNDARY, Q, U, RING, COUNTS, SUMS, DFA, PREFIX, TEMP,
     tl.store(DFA+b, delimiter)
     tl.store(PREFIX + b, length)
     tl.store(TEMP + b, final_temp)
+    if BUDGETED:
+        tl.store(SPENT+b, spent)
 
 
 def draw(probabilities, generator):
@@ -182,6 +197,11 @@ def verify(logits, prev, proposals, draft_probs, state, boundaries, policy, gene
     if not logits.is_floating_point() or not draft_probs.is_floating_point():
         raise TypeError("expected floating point logits and draft probabilities")
     boundaries = boundaries.contiguous()
+    if k == 0 and not policy.reset:
+        scores = logits[:, 0]
+        next_token = (scores.argmax(-1) if policy.temperature == 0 else
+                      draw((scores.float() / policy.temperature).softmax(-1), generator))
+        return torch.zeros_like(next_token), next_token
     batch = torch.arange(b, device=logits.device)
     if policy.temperature == 0:
         winners = logits.argmax(-1)
@@ -194,6 +214,10 @@ def verify(logits, prev, proposals, draft_probs, state, boundaries, policy, gene
         uniforms = torch.rand((b, k), device=logits.device, generator=generator)
     length = torch.empty(b, device=logits.device, dtype=torch.int32)
     temp = torch.empty(b, device=logits.device)
+    budgeted = policy.relaxation_budget is not None and policy.relaxation_budget > 0
+    if budgeted and state.budget_value != policy.relaxation_budget:
+        state.budget_tensor = state.relaxation_spent.new_tensor(policy.relaxation_budget)
+        state.budget_value = policy.relaxation_budget
     with torch.cuda.device(logits.device):
         logits = logits.contiguous()
         block = 2048
@@ -208,9 +232,12 @@ def verify(logits, prev, proposals, draft_probs, state, boundaries, policy, gene
             _merge[(b*rows,)](logits, ids, part, stats, v, tiles, policy.temperature,
                               policy.low_temperature, policy.reset, triton.next_power_of_2(tiles))
         _commit[(b,)](stats, prev.contiguous(), boundaries, q, uniforms.contiguous(), state.ring,
-                      state.counts, state.sums, state.delimiter_state, length, temp, k, policy.window, v,
+                      state.counts, state.sums, state.delimiter_state, length, temp, state.relaxation_spent,
+                      k, policy.window, v,
                       boundaries.numel()//v, policy.temperature,
-                      policy.low_temperature, policy.reference_entropy, policy.beta, policy.reset)
+                      policy.low_temperature, policy.reference_entropy,
+                      0. if policy.relaxation_budget == 0 else policy.beta, policy.reset,
+                      budgeted, state.budget_tensor if budgeted else state.relaxation_spent)
     target = (logits[batch, length.long()].float() / temp[:, None]).softmax(-1)
     if k:
         draft = draft_probs[batch, length.long().clamp_max(k-1)]
