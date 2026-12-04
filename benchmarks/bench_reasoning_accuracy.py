@@ -25,7 +25,7 @@ def main():
     p.add_argument("--relaxation-budget", type=float, help="request-wide cap for EARS and coupled modes")
     p.add_argument("--draft-length", type=int, default=4)
     p.add_argument("--output", type=Path, required=True)
-    p.add_argument("--modes", nargs="+", choices=("target_only", "exact", "adaptive", "ears", "coupled"),
+    p.add_argument("--modes", nargs="+", choices=("target_only", "exact", "adaptive", "reset", "ears", "coupled"),
                    help="override the default policy grid for each requested precision")
     p.add_argument("--precisions", nargs="+", choices=("dense", "nvfp4", "native_w4a4", "adaptive_fp4"),
                    default=["dense", "nvfp4", "native_w4a4"])
@@ -72,7 +72,7 @@ def main():
             secondary_correct = 0
             outcomes = Counter()
             relaxed = mode in ("ears", "coupled")
-            policy = Policy(temperature=args.temperature, reset=mode == "coupled",
+            policy = Policy(temperature=args.temperature, reset=mode in ("reset", "coupled"),
                             beta=args.beta if relaxed else 0., relaxation_budget=args.relaxation_budget if relaxed else None)
             for i, prompt in enumerate(prompts):
                 width = 0 if mode == "target_only" else args.draft_length
