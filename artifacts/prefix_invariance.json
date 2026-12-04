@@ -1,0 +1,129 @@
+{
+  "target": "21def0189f5705e2521767faed922f1f15e7d7db",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "dataset_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "cases": [
+    {
+      "dtype": "torch.float16",
+      "prefix_length": 255,
+      "width": 4,
+      "kept": 2,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "prefix_length": 255,
+      "width": 16,
+      "kept": 8,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "prefix_length": 255,
+      "width": 17,
+      "kept": 8,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "prefix_length": 257,
+      "width": 4,
+      "kept": 2,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "prefix_length": 257,
+      "width": 16,
+      "kept": 8,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.float16",
+      "prefix_length": 257,
+      "width": 17,
+      "kept": 8,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "prefix_length": 255,
+      "width": 4,
+      "kept": 2,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "prefix_length": 255,
+      "width": 16,
+      "kept": 8,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "prefix_length": 255,
+      "width": 17,
+      "kept": 8,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "prefix_length": 257,
+      "width": 4,
+      "kept": 2,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "prefix_length": 257,
+      "width": 16,
+      "kept": 8,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "prefix_length": 257,
+      "width": 17,
+      "kept": 8,
+      "logits_equal": true,
+      "cache_equal": true,
+      "max_logit_difference": 0.0,
+      "rollback_logits_equal": true
+    }
+  ],
+  "passed": true
+}
