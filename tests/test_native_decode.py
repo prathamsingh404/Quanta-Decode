@@ -66,3 +66,46 @@ def test_w4a4_activation_layout_and_projection(dtype):
     out = adaptive(x)
     allowed = (adaptive._w4a16(x) + dense.bias, adaptive._w4a4(x) + dense.bias)
     assert any(torch.equal(out, candidate) for candidate in allowed)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available() or torch.cuda.get_device_capability()[0] < 10,
+                    reason="requires Blackwell native FP4 matrix multiplication")
+@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16])
+def test_per_token_fp4_scales_ignore_other_rows(dtype):
+    from quanta_decode.ops.native_fp4 import NativeFP4Linear, blocked_scales, pack_activations
+    from quanta_decode.quant import dequantize_nvfp4_ref
+
+    rng = torch.Generator(device="cuda").manual_seed(43)
+    x = torch.randn(17, 96, generator=rng, dtype=dtype, device="cuda")
+    x[1] = 0
+    x[-1] *= 128
+    packed, scales, global_scales = pack_activations(x, per_row=True)
+    rows = [quantize_to_nvfp4(row[None]) for row in x]
+    expected_scales = torch.cat([s.view(torch.uint8) for _, s, _ in rows])
+    torch.testing.assert_close(scales, blocked_scales(expected_scales), rtol=0, atol=0)
+    torch.testing.assert_close(packed[:len(x)], torch.cat([w for w, _, _ in rows]), rtol=0, atol=0)
+    torch.testing.assert_close(global_scales, torch.stack([g for _, _, g in rows]), rtol=0, atol=0)
+    layer = torch.nn.Linear(96, 80, dtype=dtype, device="cuda")
+    native = NativeFP4Linear(layer, "min_error_neighbors", per_row=True)
+    w = dequantize_nvfp4_ref(*quantize_to_nvfp4(layer.weight.detach(), scale_policy="min_error_neighbors"))
+    a = torch.cat([dequantize_nvfp4_ref(*row) for row in rows])
+    torch.testing.assert_close(native(x), (a @ w.T).to(dtype) + layer.bias,
+                               rtol=2*torch.finfo(dtype).eps, atol=.001)
+    before = native(x)[:1]
+    x[1:] *= -3
+    torch.testing.assert_close(native(x)[:1], before, rtol=0, atol=0)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available() or torch.cuda.get_device_capability()[0] < 10,
+                    reason="requires Blackwell")
+def test_wide_row_fp4_packing_matches_single_row_oracle():
+    from quanta_decode.ops.native_fp4 import pack_activations, blocked_scales
+
+    rng = torch.Generator(device="cuda").manual_seed(23)
+    x = torch.randn(2, 8224, dtype=torch.bfloat16, device="cuda", generator=rng)
+    x[0] = -0.
+    packed, scales, global_scales = pack_activations(x, per_row=True)
+    rows = [quantize_to_nvfp4(row[None]) for row in x]
+    assert torch.equal(packed[:2], torch.cat([w for w, _, _ in rows]))
+    assert torch.equal(global_scales, torch.stack([g for _, _, g in rows]))
+    assert torch.equal(scales, blocked_scales(torch.cat([s.view(torch.uint8) for _, s, _ in rows])))

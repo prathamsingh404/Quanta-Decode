@@ -18,14 +18,28 @@ def blocked_scales(scales):
 
 
 @triton.jit
-def _pack(X, GLOBAL, W, S, M, K: tl.constexpr, GROUPS: tl.constexpr):
-    group = tl.program_id(0)*GROUPS + tl.arange(0, GROUPS)
-    row = group // (K//16)
-    col = group % (K//16)
+def _pack(X, GLOBAL, W, S, M, K: tl.constexpr, GROUPS: tl.constexpr, PER_ROW: tl.constexpr,
+          FUSED_ROW: tl.constexpr = False):
+    if FUSED_ROW:
+        row = tl.full((GROUPS,), tl.program_id(0), tl.int32)
+        col = tl.arange(0, GROUPS)
+        group = row * (K//16) + col
+    else:
+        group = tl.program_id(0)*GROUPS + tl.arange(0, GROUPS)
+        row = group // (K//16)
+        col = group % (K//16)
     element = tl.arange(0, 16)
-    x = tl.load(X + group[:, None]*16 + element[None, :], row[:, None] < M, 0.).to(tl.float32)
+    x = tl.load(X + group[:, None]*16 + element[None, :], ((row < M) & (col < K//16))[:, None], 0.).to(tl.float32)
     peak = tl.max(tl.abs(x), 1)
-    global_value = tl.load(GLOBAL).to(tl.float64)
+    if FUSED_ROW:
+        row_peak = tl.max(peak, 0).to(tl.float64)
+        scalar = tl.where(row_peak == 0, 1., tl.maximum(row_peak/(448.*6.), 2.**-149)).to(tl.float32)
+        tl.store(GLOBAL + tl.program_id(0), scalar, tl.program_id(0) < M)
+        global_value = scalar.to(tl.float64)
+    elif PER_ROW:
+        global_value = tl.load(GLOBAL + row, row < M, 1.).to(tl.float64)
+    else:
+        global_value = tl.load(GLOBAL).to(tl.float64)
     scale = tl.minimum(448., peak.to(tl.float64)/(6.*global_value)).to(tl.float32).to(tl.float8e4nv)
     divisor = scale.to(tl.float32).to(tl.float64) * global_value
     z = tl.abs(x).to(tl.float64) / tl.where(divisor > 0, divisor, float("inf"))[:, None]
@@ -35,19 +49,26 @@ def _pack(X, GLOBAL, W, S, M, K: tl.constexpr, GROUPS: tl.constexpr):
     sign = ((x.to(tl.uint32, bitcast=True) >> 28) & 8).to(tl.uint8)
     even, odd = tl.split(tl.reshape(mag | sign, (GROUPS, 8, 2)))
     padded = tl.cdiv(M, 16)*16
-    tl.store(W + group[:, None]*8 + tl.arange(0, 8)[None, :], even | (odd << 4), row[:, None] < padded)
+    valid = (row < padded) & (col < K//16)
+    tl.store(W + group[:, None]*8 + tl.arange(0, 8)[None, :], even | (odd << 4), valid[:, None])
     scale_index = ((((row//128*tl.cdiv(K//16, 4) + col//4)*32 + row%32)*4 + row%128//32)*4 + col%4)
-    tl.store(S + scale_index, scale.to(tl.uint8, bitcast=True), row < padded)
+    tl.store(S + scale_index, scale.to(tl.uint8, bitcast=True), valid)
 
 
-def pack_activations(x):
+def pack_activations(x, *, per_row=False):
     m, k = x.shape
     padded = triton.cdiv(m, 16)*16
-    peak = x.abs().amax().double()
-    global_scale = torch.where(peak == 0, 1., (peak / (448*6)).clamp_min(2.**-149)).float()
     weights = torch.empty((padded, k//2), dtype=torch.uint8, device=x.device)
     scales = torch.zeros(triton.cdiv(m, 128)*128*triton.cdiv(k//16, 4)*4, dtype=torch.uint8, device=x.device)
-    _pack[(triton.cdiv(padded*(k//16), 32),)](x.contiguous(), global_scale, weights, scales, m, k, 32)
+    # Limit live values per program; wider projections use a separate row reduction.
+    if per_row and k <= 8192:
+        global_scale = torch.empty(m, dtype=torch.float32, device=x.device)
+        _pack[(padded,)](x.contiguous(), global_scale, weights, scales, m, k,
+                         triton.next_power_of_2(k//16), True, True)
+    else:
+        peak = x.abs().amax(dim=1 if per_row else None).double()
+        global_scale = torch.where(peak == 0, 1., (peak / (448*6)).clamp_min(2.**-149)).float()
+        _pack[(triton.cdiv(padded*(k//16), 32),)](x.contiguous(), global_scale, weights, scales, m, k, 32, per_row)
     return weights, scales, global_scale
 
 
@@ -59,9 +80,16 @@ def product(xw, xs, gx, w, sw, gw, dtype):
                        modes, layout, layout, output_dtype=dtype)
 
 
+@triton.jit
+def _apply_row_scales(ACC, GX, GW, Y, SIZE, N: tl.constexpr, BLOCK: tl.constexpr):
+    i = tl.program_id(0)*BLOCK + tl.arange(0, BLOCK)
+    alpha = tl.load(GX + i//N, i < SIZE, 0.) * tl.load(GW)
+    tl.store(Y + i, tl.load(ACC + i, i < SIZE, 0.) * alpha, i < SIZE)
+
+
 class NativeFP4Linear(torch.nn.Module):
     """Store packed weights and hardware-layout scales. Accept ordinary half activations."""
-    def __init__(self, layer, scale_policy, adaptive_precision=False):
+    def __init__(self, layer, scale_policy, adaptive_precision=False, per_row=False):
         super().__init__()
         if layer.weight.device.type != "cuda" or torch.cuda.get_device_capability(layer.weight.device)[0] < 10:
             raise ValueError("native W4A4 requires a Blackwell CUDA GPU")
@@ -74,6 +102,9 @@ class NativeFP4Linear(torch.nn.Module):
         self.register_buffer("scale_codes", blocked_scales(scales))
         self.register_buffer("global_scale_bits", scalar.view(torch.int32))
         self.adaptive_precision = adaptive_precision
+        self.per_row = per_row
+        if per_row:
+            self.register_buffer("unit_scale_bits", torch.ones_like(scalar).view(torch.int32), persistent=False)
         if adaptive_precision:
             self.register_buffer("row_scales", scales.view(torch.uint8))
             self.global_value = scalar.item()
@@ -85,7 +116,14 @@ class NativeFP4Linear(torch.nn.Module):
         self.global_value = self.global_scale_bits.view(torch.float32).item()
 
     def _w4a4(self, x):
-        xw, xs, gx = pack_activations(x)
+        xw, xs, gx = pack_activations(x, per_row=self.per_row)
+        if self.per_row:
+            unit = self.unit_scale_bits.view(torch.float32)
+            acc = product(xw, xs, unit, self.weight_codes, self.scale_codes, unit, torch.float32)
+            out = x.new_empty((x.shape[0], self.out_features))
+            _apply_row_scales[(triton.cdiv(out.numel(), 256),)](
+                acc, gx, self.global_scale_bits.view(torch.float32), out, out.numel(), self.out_features, 256)
+            return out
         return product(xw, xs, gx, self.weight_codes, self.scale_codes,
                        self.global_scale_bits.view(torch.float32), x.dtype)[:x.shape[0]]
 
