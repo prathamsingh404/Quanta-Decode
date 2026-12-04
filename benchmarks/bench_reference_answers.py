@@ -6,9 +6,24 @@ import math
 from pathlib import Path
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 
 from quanta_decode.generate import pack_projections
+
+
+def score_answer(model, ids, start, vocab):
+    # Match generation's prefill boundary. A native FP4 activation scale is
+    # shared across rows, so passing the entire gold answer leaks future tokens
+    # into scores for earlier positions, even under a causal attention mask.
+    cache = DynamicCache()
+    if start > 1:
+        model(ids[:, :start-1], past_key_values=cache, use_cache=True)
+    predictions, losses = [], []
+    for pos in range(start, ids.size(1)):
+        scores = model(ids[:, pos-1:pos], past_key_values=cache, use_cache=True).logits[:, 0, :vocab].float()
+        losses.append(torch.nn.functional.cross_entropy(scores, ids[:, pos]))
+        predictions.append(scores.argmax(-1))
+    return torch.cat(predictions), torch.stack(losses).double().sum().item()
 
 
 @torch.inference_mode()
@@ -26,7 +41,7 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(args.target)
     report = dict(gpu=torch.cuda.get_device_name(), target=Path(args.target).name, dtype="bfloat16",
                   torch=str(torch.__version__), dataset_sha256=hashlib.sha256(data).hexdigest(),
-                  questions=len(cases), method="teacher-forced complete worked answers including GSM8K calculator annotations",
+                  questions=len(cases), method="single-token cached teacher forcing over complete worked answers including GSM8K calculator annotations",
                   rows=[], summary=[])
     examples = []
     for c in cases:
@@ -45,9 +60,7 @@ def main():
         total_nll = 0.
         for i, (ids, start) in enumerate(examples):
             target = ids[0, start:]
-            logits = model(ids, use_cache=False).logits[0, start-1:-1].float()
-            nll = torch.nn.functional.cross_entropy(logits, target, reduction="sum").item()
-            top = logits.argmax(-1)
+            top, nll = score_answer(model, ids, start, len(tokenizer))
             if precision == "dense":
                 reference.append(top.clone())
             same = (reference[i] == top).sum().item()
