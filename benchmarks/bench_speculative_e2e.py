@@ -13,9 +13,25 @@ from quanta_decode.generate import load_decoder, pack_projections
 from quanta_decode.speculative.coupled import Policy
 
 
+NUMBER = r"[-+]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
+
+
 def answer(text):
-    matches = re.findall(r"(?m)^\s*####\s*([-+]?(?:\d[\d,]*(?:\.\d+)?|\.\d+))\s*$", text)
+    matches = re.findall(rf"(?m)^[ \t]*####[ \t]*({NUMBER})[ \t]*\r?$", text)
     return Decimal(matches[-1].replace(",", "")) if matches else None
+
+
+def explicit_final(text):
+    """Secondary extraction for an explicitly labelled or boxed terminal number."""
+    lines = text.strip().splitlines()
+    if not lines:
+        return None
+    line = lines[-1].strip()
+    match = re.fullmatch(rf"(?:final answer\s*:\s*\$?({NUMBER})\.?|"
+                         rf"\\boxed\{{({NUMBER})\}}\.?)", line, re.IGNORECASE)
+    if match:
+        return Decimal(next(value for value in match.groups() if value is not None).replace(",", ""))
+    return None
 
 
 def main():
