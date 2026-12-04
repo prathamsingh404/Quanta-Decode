@@ -34,8 +34,12 @@ def main():
         if args.modes and set(args.modes) != {"target_only"}:
             p.error("a speculative mode requires --draft")
         args.modes = ["target_only"]
-    if min(args.limit, args.tokens, args.draft_length) < 1:
-        p.error("provide a positive sample, token budget and speculation width")
+    if args.modes and set(args.modes) == {"target_only"}:
+        args.draft_length = 0
+    elif args.draft_length <= 0:
+        p.error("a speculative mode requires positive --draft-length")
+    if min(args.limit, args.tokens) < 1:
+        p.error("provide a positive sample and token budget")
     data = args.dataset.read_bytes()
     cases = [json.loads(line) for line in data.splitlines() if line.strip()][:args.limit]
     if not cases or any(answer(case["answer"]) is None for case in cases):
@@ -80,7 +84,7 @@ def main():
                           else "missing_at_" + run["finish_reason"])
                 outcomes[status] += 1
                 secondary_correct += int(secondary == expected)
-                run.update(index=i, precision=precision, mode=mode, expected=str(expected),
+                run.update(index=i, precision=precision, mode=mode, draft_length=width, expected=str(expected),
                            prediction=None if prediction is None else str(prediction), correct=prediction == expected,
                            strict_outcome=status, secondary_prediction=None if secondary is None else str(secondary))
                 parsed += int(prediction is not None)
