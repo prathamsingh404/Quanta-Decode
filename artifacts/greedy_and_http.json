@@ -5729,7 +5729,7 @@
     "status": "ready"
   },
   "http_completion": {
-    "id": "cmpl-47d9c335422749e0a1beb92ccfd91ac1",
+    "id": "cmpl-5c6d252fc3f345e9bba0930aa4ca2ae6",
     "object": "text_completion",
     "model": "target",
     "choices": [
@@ -5739,12 +5739,31 @@
         "finish_reason": "length"
       }
     ],
+    "relaxation_spent": 0.1,
     "usage": {
       "prompt_tokens": 65,
       "completion_tokens": 8,
       "total_tokens": 73
     }
   },
+  "adaptive_http_completion": {
+    "id": "cmpl-5074b8202dd540778598222709733f02",
+    "object": "text_completion",
+    "model": "target",
+    "choices": [
+      {
+        "index": 0,
+        "text": "\n\nShe buys eggs from farmers\u2019 markets every week. She buys eggs from farmers\u2019 markets every week. She buys eggs from farmers\u2019 markets every week. She buys eggs from farmers\u2019 markets every week. She buys eggs from farmers\u2019 markets every week. She buys eggs from farmers\u2019 markets every week. She buys eggs from farmers\u2019 markets every week. She buys eggs from farmers\u2019 markets every week. She buys eggs from farmers\u2019 markets every week. She buys eggs from farmers\u2019 markets every week. She buys eggs from farmers\u2019 markets every week. She buys eggs from farmers",
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 65,
+      "completion_tokens": 128,
+      "total_tokens": 193
+    }
+  },
+  "zero_budget_identical": true,
   "aligned_agreement": 1.0,
   "identical_sequences": 20,
   "transformers_aligned_agreement": 1.0,
