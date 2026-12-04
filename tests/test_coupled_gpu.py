@@ -6,6 +6,25 @@ from quanta_decode.speculative.coupled import Policy, ReSETState, verify
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="requires NVIDIA GPU")
 
 
+def test_relaxation_budget_is_per_request_and_survives_rollback():
+    policy = Policy(temperature=1., beta=1., relaxation_budget=.3)
+    rng = torch.Generator(device="cuda").manual_seed(23)
+    state = ReSETState(2, policy.window, "cuda")
+    logits = torch.tensor([.8, .2], device="cuda").log().expand(2, 3, 2).contiguous()
+    prev = torch.ones(2, 3, device="cuda", dtype=torch.long)
+    q = torch.tensor([.25, .75], device="cuda").expand(2, 2, 2)
+    bounds = torch.zeros(2, device="cuda", dtype=torch.bool)
+    def step(uniforms):
+        return verify(logits, prev, prev[:, 1:], q, state, bounds, policy, rng,
+                      torch.tensor(uniforms, device="cuda"))[0].tolist()
+    # Exact threshold is 0.2/0.75. First request spends 0.2 before rejecting.
+    # Second request spends 0.2 + 0.1 across two attempts.
+    assert step([[.9, .0], [.4, .35]]) == [0, 2]
+    assert state.relaxation_spent.tolist() == pytest.approx([.2, .3])
+    assert step([[.32, .32], [.32, .32]]) == [1, 0]
+    assert state.relaxation_spent.tolist() == [.3, .3]
+
+
 def test_exact_sampling_distribution_and_prefix():
     b = 50000
     rng = torch.Generator(device="cuda").manual_seed(120)
