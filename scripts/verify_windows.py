@@ -82,6 +82,7 @@ def main():
         run("-m", "benchmarks.bench_reference_answers", "--target", itarget.resolve(), "--dataset", dataset.resolve(),
             "--output", out / "reference_answer_likelihood.json")
     run("-m", "benchmarks.plot_quanta_results", "--artifacts", out)
+    run("-m", "benchmarks.summarize_run", "--artifacts", out, *(["--quality"] if args.quality else []))
 
 
 if __name__ == "__main__":
