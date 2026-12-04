@@ -17,6 +17,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--target", required=True)
     p.add_argument("--draft", required=True)
+    p.add_argument("--precision", choices=("nvfp4", "native_w4a4", "rowwise_w4a4", "adaptive_fp4", "dense"),
+                   default="nvfp4")
     p.add_argument("--dataset", type=Path, required=True)
     p.add_argument("--prompts", type=int, default=20)
     p.add_argument("--stock-prompts", type=int, default=3, help="also compare this many prompts to Transformers generate")
@@ -26,8 +28,8 @@ def main():
     questions = [json.loads(row)["question"] for row in args.dataset.read_text(encoding="utf-8").splitlines()][:args.prompts]
     if not questions or args.tokens <= 0 or args.stock_prompts < 0:
         p.error("positive budget and at least one prompt required")
-    engine, layers = load_decoder(args.target, args.draft)
-    report = dict(gpu=torch.cuda.get_device_name(), torch=str(torch.__version__), dtype="float16",
+    engine, layers = load_decoder(args.target, args.draft, precision=args.precision)
+    report = dict(gpu=torch.cuda.get_device_name(), torch=str(torch.__version__), dtype="float16", precision=args.precision,
                   target_revision=Path(args.target).name, draft_revision=Path(args.draft).name,
                   max_new_tokens=args.tokens, packed_projections=len(layers), cases=[])
     with ThreadingHTTPServer(("127.0.0.1", 0), handler_for(engine, "target", max(16, args.tokens))) as server:

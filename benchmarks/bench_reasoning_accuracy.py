@@ -27,7 +27,7 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--modes", nargs="+", choices=("target_only", "exact", "adaptive", "reset", "ears", "coupled"),
                    help="override the default policy grid for each requested precision")
-    p.add_argument("--precisions", nargs="+", choices=("dense", "nvfp4", "native_w4a4", "adaptive_fp4"),
+    p.add_argument("--precisions", nargs="+", choices=("dense", "nvfp4", "native_w4a4", "rowwise_w4a4", "adaptive_fp4"),
                    default=["dense", "nvfp4", "native_w4a4"])
     args = p.parse_args()
     if args.draft is None:

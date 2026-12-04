@@ -38,16 +38,19 @@ def main():
     p.add_argument("--target", required=True)
     p.add_argument("--dataset", required=True, type=Path)
     p.add_argument("--limit", default=20, type=int)
+    p.add_argument("--offset", default=0, type=int)
+    p.add_argument("--compare", nargs="+", choices=("nvfp4", "native_w4a4", "rowwise_w4a4"),
+                   default=("nvfp4", "native_w4a4"), help="precisions to compare with the dense reference")
     p.add_argument("--output", required=True, type=Path)
     args = p.parse_args()
     data = args.dataset.read_bytes()
-    cases = [json.loads(row) for row in data.splitlines() if row.strip()][:args.limit]
-    if not cases or args.limit < 1:
+    cases = [json.loads(row) for row in data.splitlines() if row.strip()][args.offset:args.offset+args.limit]
+    if not cases or args.limit < 1 or args.offset < 0:
         p.error("provide at least one question")
     tokenizer = AutoTokenizer.from_pretrained(args.target)
     report = dict(gpu=torch.cuda.get_device_name(), target=Path(args.target).name, dtype="bfloat16",
                   torch=str(torch.__version__), dataset_sha256=hashlib.sha256(data).hexdigest(),
-                  questions=len(cases), method="single-token cached teacher forcing over complete worked answers including GSM8K calculator annotations",
+                  questions=len(cases), dataset_offset=args.offset, method="single-token cached teacher forcing over complete worked answers including GSM8K calculator annotations",
                   rows=[], summary=[])
     examples = []
     for c in cases:
@@ -58,7 +61,7 @@ def main():
             raise ValueError("model tokenizer produced an empty prefix or answer")
         examples.append((torch.tensor([prefix + expected], device="cuda"), len(prefix)))
     reference = []
-    for precision in ("dense", "nvfp4", "native_w4a4"):
+    for precision in ("dense", *dict.fromkeys(args.compare)):
         model = AutoModelForCausalLM.from_pretrained(args.target, dtype=torch.bfloat16).eval().cuda()
         if precision != "dense":
             pack_projections(model, "min_error_neighbors", precision)
@@ -66,7 +69,7 @@ def main():
         total_nll = 0.
         for i, (ids, start) in enumerate(examples):
             target = ids[0, start:]
-            top, nll = score_answer(model, ids, start, len(tokenizer), precision == "native_w4a4")
+            top, nll = score_answer(model, ids, start, len(tokenizer), precision in ("native_w4a4", "rowwise_w4a4"))
             if precision == "dense":
                 reference.append(top.clone())
             same = (reference[i] == top).sum().item()

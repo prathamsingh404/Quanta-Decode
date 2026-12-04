@@ -26,6 +26,8 @@ def main():
     parser.add_argument("--qwen-quality", action="store_true", help="also measure Qwen2.5-1.5B with its 0.5B draft")
     parser.add_argument("--qwen-target", type=Path)
     parser.add_argument("--qwen-draft", type=Path)
+    parser.add_argument("--rowwise-study", action="store_true",
+                        help="check rowwise native FP4 verification, paired latency, and held-out likelihood")
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts")
     args = parser.parse_args()
     out = args.output.resolve()
@@ -74,6 +76,21 @@ def main():
         return Path(snapshot_download(repo, revision=revision,
                     allow_patterns=["*.safetensors", "*.json", "merges.txt"]))
 
+    if args.rowwise_study:
+        run("scripts/verify_generation.py", *models, "--precision", "rowwise_w4a4", "--prompts", 1,
+            "--stock-prompts", 1, "--tokens", 24, "--output", out / "rowwise_http.json")
+        run("-m", "benchmarks.bench_prefix_invariance", "--target", target.resolve(), "--dataset", dataset.resolve(),
+            "--output", out / "prefix_invariance.json")
+        for precision in ("native_w4a4", "rowwise_w4a4"):
+            run("-m", "benchmarks.bench_draft_routing", *models, "--precision", precision, "--offset", 5,
+                "--limit", 2, "--tokens", 24, "--repeat", 1, "--output", out / f"heldout_{precision}.json")
+        run("-m", "benchmarks.bench_draft_routing", *models, "--precision", "rowwise_w4a4", "--compare-serial",
+            "--offset", 7, "--limit", 3, "--tokens", 32, "--repeat", 2, "--output", out / "rowwise_serial_comparison.json")
+        reference = args.instruction_target or instruction("HuggingFaceTB/SmolLM2-360M-Instruct",
+                                                          "a10cc1512eabd3dde888204e902eca88bddb4951")
+        run("-m", "benchmarks.bench_reference_answers", "--target", reference.resolve(), "--dataset", dataset.resolve(),
+            "--offset", 20, "--limit", 4, "--compare", "native_w4a4", "rowwise_w4a4",
+            "--output", out / "rowwise_reference_likelihood.json")
     if args.quality:
         itarget = args.instruction_target or instruction("HuggingFaceTB/SmolLM2-360M-Instruct", "a10cc1512eabd3dde888204e902eca88bddb4951")
         idraft = args.instruction_draft or instruction("HuggingFaceTB/SmolLM2-135M-Instruct", "12fd25f77366fa6b3b4b768ec3050bf629380bac")
