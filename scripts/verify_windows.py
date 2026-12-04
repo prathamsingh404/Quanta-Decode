@@ -60,6 +60,10 @@ def main():
     run("-m", "benchmarks.bench_verifier", "--output", out / "verifier_latency.json")
     run("-m", "benchmarks.bench_speculative_e2e", *models, "--temperatures", 0, .4, .6, .8, 1,
         "--limit", 3, "--tokens", 32, "--output", out / "serving_ablation.json")
+    run("-m", "benchmarks.bench_draft_routing", *models, "--output", out / "draft_routing.json")
+    for precision in ("adaptive_fp4", "native_w4a4"):
+        run("-m", "benchmarks.bench_draft_routing", *models, "--temperatures", 0, "--tokens", 24,
+            "--limit", 2, "--repeat", 1, "--precision", precision, "--output", out / f"{precision}_parity.json")
     run("-m", "quanta_decode.generate", "--target", target.resolve(), "--draft", draft.resolve(),
         "--precision", "adaptive_fp4", "--temperature", 0, "--prompt", "A little bird sat on a branch",
         "--max-new-tokens", 16, "--output", out / "adaptive_generation.json")
