@@ -11,16 +11,22 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 from quanta_decode.generate import pack_projections
 
 
-def score_answer(model, ids, start, vocab):
+def score_answer(model, ids, start, vocab, full_prefill):
     # Match generation's prefill boundary. A native FP4 activation scale is
     # shared across rows, so passing the entire gold answer leaks future tokens
     # into scores for earlier positions, even under a causal attention mask.
     cache = DynamicCache()
-    if start > 1:
+    first = None
+    if full_prefill:
+        first = model(ids[:, :start], past_key_values=cache, use_cache=True).logits[:, -1, :vocab].float()
+    elif start > 1:
         model(ids[:, :start-1], past_key_values=cache, use_cache=True)
     predictions, losses = [], []
     for pos in range(start, ids.size(1)):
-        scores = model(ids[:, pos-1:pos], past_key_values=cache, use_cache=True).logits[:, 0, :vocab].float()
+        if first is not None:
+            scores, first = first, None
+        else:
+            scores = model(ids[:, pos-1:pos], past_key_values=cache, use_cache=True).logits[:, 0, :vocab].float()
         losses.append(torch.nn.functional.cross_entropy(scores, ids[:, pos]))
         predictions.append(scores.argmax(-1))
     return torch.cat(predictions), torch.stack(losses).double().sum().item()
@@ -60,7 +66,7 @@ def main():
         total_nll = 0.
         for i, (ids, start) in enumerate(examples):
             target = ids[0, start:]
-            top, nll = score_answer(model, ids, start, len(tokenizer))
+            top, nll = score_answer(model, ids, start, len(tokenizer), precision == "native_w4a4")
             if precision == "dense":
                 reference.append(top.clone())
             same = (reference[i] == top).sum().item()

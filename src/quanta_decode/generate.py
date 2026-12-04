@@ -90,12 +90,16 @@ class Decoder:
                        "selected_width": None}
         torch.cuda.synchronize(self.device)
         start = time.perf_counter()
-        # Prefill the shared prompt once, independently of the speculation width.
-        # Keep its last token pending to predict the first generated token.
-        if prompt_len > 1:
+        # Match ordinary full-prompt prefill for shape-dependent activation
+        # precision. Recomputing the final prompt token as a single row changes
+        # its activation scales and the KV state for every later decode step.
+        first_scores = None
+        if serial_target:
+            first_scores = self.target(ids, past_key_values=target_cache, use_cache=True).logits[:, -1:, :self.vocab].contiguous()
+        elif prompt_len > 1:
             self.target(ids[:, :-1], past_key_values=target_cache, use_cache=True)
-            if draft_length and not adaptive_draft and max_new_tokens > 1:
-                self.draft(ids[:, :-1], past_key_values=draft_cache, use_cache=True)
+        if prompt_len > 1 and draft_length and not adaptive_draft and max_new_tokens > 1:
+            self.draft(ids[:, :-1], past_key_values=draft_cache, use_cache=True)
         while len(generated) < max_new_tokens:
             # Probe each route for four rounds. Exclude its first observation
             # (prompt prefill or draft KV catch-up) from steady-state estimation.
@@ -127,9 +131,13 @@ class Decoder:
             candidates = torch.cat(proposed, dim=1) if proposed else ids[:, :0]
             history = torch.cat((ids, candidates), dim=1)
             pending = history[:, target_cache.get_seq_length():]
-            if k and serial_target:
-                logits = torch.cat([self.target(token, past_key_values=target_cache, use_cache=True)
-                                    .logits[:, :, :self.vocab] for token in pending.split(1, dim=1)], dim=1)
+            if serial_target:
+                rows = [first_scores] if first_scores is not None else []
+                first_scores = None
+                for pos in range(pending.size(1)):
+                    row = self.target(pending[:, pos:pos+1], past_key_values=target_cache, use_cache=True)
+                    rows.append(row.logits[:, :, :self.vocab])
+                logits = rows[0] if len(rows) == 1 else torch.cat(rows, dim=1)
             else:
                 logits = self.target(pending, past_key_values=target_cache, use_cache=True).logits[:, -k-1:, :self.vocab]
             # Greedy verification needs only argmax. An expanded empty-stride view
