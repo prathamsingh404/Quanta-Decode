@@ -79,7 +79,15 @@ def main():
                     mismatch = True
             if temperature == 0 and args.precision in ("native_w4a4", "adaptive_fp4"):
                 comparison = compare_native_logits(engine, prompt, greedy["direct"][:args.width])
-                report.setdefault("block_vs_single_row", []).append(dict(prompt_index=index, **comparison))
+                inputs = engine.tokenizer(prompt, return_tensors="pt").to(engine.device)
+                with torch.inference_mode():
+                    stock = engine.target.generate(**inputs, max_new_tokens=args.tokens, do_sample=False,
+                                                   pad_token_id=engine.tokenizer.eos_token_id)
+                stock_ids = stock[0, inputs.input_ids.size(1):].tolist()
+                stock_match = stock_ids == greedy["direct"]
+                mismatch |= not stock_match
+                report.setdefault("block_vs_single_row", []).append(dict(prompt_index=index, **comparison,
+                    transformers_greedy_ids=stock_ids, matches_transformers=stock_match))
             print(f"finished {index+1}/{len(prompts)} at T={temperature}", flush=True)
         for route in routes:
             group = [r for r in report["runs"] if r["route"] == route and r["policy"]["temperature"] == temperature]
