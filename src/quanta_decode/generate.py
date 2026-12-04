@@ -9,6 +9,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 
 from quanta_decode.ops.gemv_cuda import NVFP4Linear
+from quanta_decode.ops.native_fp4 import NativeFP4Linear
 from quanta_decode.speculative.coupled import Policy, ReSETState, draw, verify
 
 
@@ -32,8 +33,6 @@ def delimiter_transitions(pieces, markers, device):
 def pack_projections(model, policy, precision="nvfp4"):
     if precision not in ("nvfp4", "native_w4a4", "adaptive_fp4"):
         raise ValueError("unsupported packed projection precision")
-    if precision != "nvfp4":
-        from quanta_decode.ops.native_fp4 import NativeFP4Linear
     output_head = model.get_output_embeddings()
     names = []
     for name, layer in list(model.named_modules()):
@@ -59,9 +58,14 @@ class Decoder:
         self.eos = set(eos if isinstance(eos, list) else [] if eos is None else [eos])
 
     @torch.inference_mode()
-    def generate(self, prompt, max_new_tokens, draft_length, policy, seed, *, add_special_tokens=True):
+    def generate(self, prompt, max_new_tokens, draft_length, policy, seed, *, add_special_tokens=True,
+                 adaptive_draft=False):
         if max_new_tokens < 1 or draft_length < 0:
             raise ValueError("positive generation budget and nonnegative draft length required")
+        if draft_length and self.draft is None:
+            raise ValueError("a draft checkpoint is required for positive draft_length")
+        if adaptive_draft and (not draft_length or (policy.beta != 0 and policy.relaxation_budget != 0)):
+            raise ValueError("adaptive drafting requires a positive width and exact acceptance (beta=0)")
         ids = self.tokenizer(prompt, return_tensors="pt", add_special_tokens=add_special_tokens).input_ids.to(self.device)
         prompt_len = ids.shape[1]
         if prompt_len == 0:
@@ -74,16 +78,40 @@ class Decoder:
         target_cache, draft_cache = DynamicCache(), DynamicCache()
         steps = []
         generated = []
+        # A native projection uses a tensor-wide activation scale. Scoring future
+        # proposals in that tensor can change earlier logits. Adaptive precision
+        # can also choose different arithmetic for its multi-row route.
+        serial_target = any(isinstance(layer, NativeFP4Linear) for layer in self.target.modules())
+        selected_width = draft_length
+        routing = None
+        if adaptive_draft:
+            selected_width = 0
+            routing = {"direct_seconds_per_token": None, "draft_seconds_per_token": None,
+                       "selected_width": None}
         torch.cuda.synchronize(self.device)
         start = time.perf_counter()
         # Prefill the shared prompt once, independently of the speculation width.
         # Keep its last token pending to predict the first generated token.
         if prompt_len > 1:
             self.target(ids[:, :-1], past_key_values=target_cache, use_cache=True)
-            if draft_length:
+            if draft_length and not adaptive_draft and max_new_tokens > 1:
                 self.draft(ids[:, :-1], past_key_values=draft_cache, use_cache=True)
         while len(generated) < max_new_tokens:
-            k = min(draft_length, max_new_tokens - len(generated) - 1)
+            # Probe each route for four rounds. Exclude its first observation
+            # (prompt prefill or draft KV catch-up) from steady-state estimation.
+            # The caller still pays for both in the reported request time.
+            if adaptive_draft and len(steps) in (4, 8):
+                probe = steps[-3:]
+                elapsed = probe[-1]["ready_seconds"] - steps[-4]["ready_seconds"]
+                cost = elapsed / sum(step["emitted"] for step in probe)
+                if len(steps) == 4:
+                    routing["direct_seconds_per_token"] = cost
+                    selected_width = draft_length
+                elif all(step["proposed"] == draft_length for step in probe):
+                    routing["draft_seconds_per_token"] = cost
+                    selected_width = draft_length if cost < routing["direct_seconds_per_token"] else 0
+                    routing["selected_width"] = selected_width
+            k = min(selected_width, max_new_tokens - len(generated) - 1)
             proposed, distributions = [], []
             next_input = ids[:, draft_cache.get_seq_length():]
             for _ in range(k):
@@ -99,7 +127,11 @@ class Decoder:
             candidates = torch.cat(proposed, dim=1) if proposed else ids[:, :0]
             history = torch.cat((ids, candidates), dim=1)
             pending = history[:, target_cache.get_seq_length():]
-            logits = self.target(pending, past_key_values=target_cache, use_cache=True).logits[:, -k-1:, :self.vocab]
+            if k and serial_target:
+                logits = torch.cat([self.target(token, past_key_values=target_cache, use_cache=True)
+                                    .logits[:, :, :self.vocab] for token in pending.split(1, dim=1)], dim=1)
+            else:
+                logits = self.target(pending, past_key_values=target_cache, use_cache=True).logits[:, -k-1:, :self.vocab]
             # Greedy verification needs only argmax. An expanded empty-stride view
             # supplies the shared shape contract without allocating draft distributions.
             q = (torch.stack(distributions, dim=1) if distributions else
@@ -127,24 +159,28 @@ class Decoder:
         seconds = time.perf_counter() - start
         return dict(prompt=prompt, prompt_tokens=prompt_len, token_ids=generated,
                     completion=self.tokenizer.decode(generated, skip_special_tokens=True),
+                    finish_reason="stop" if generated[-1] in self.eos else "length",
+                    target_verification="single_row" if serial_target else "block", draft_routing=routing,
+                    relaxation_spent=state.relaxation_spent.item() if policy.relaxation_budget is not None else None,
                     policy=asdict(policy), seed=seed, steps=steps, seconds=seconds,
                     output_tokens_per_second=len(generated)/seconds)
 
 
-def load_decoder(target_id, draft_id, target_revision=None, draft_revision=None, precision="nvfp4",
+def load_decoder(target_id, draft_id=None, target_revision=None, draft_revision=None, precision="nvfp4",
                  scale_policy="min_error_neighbors", dtype=torch.float16):
     if precision not in ("dense", "nvfp4", "native_w4a4", "adaptive_fp4"):
         raise ValueError("unknown target precision")
     tokenizer = AutoTokenizer.from_pretrained(target_id, revision=target_revision)
-    draft_tokens = AutoTokenizer.from_pretrained(draft_id, revision=draft_revision)
-    if tokenizer.get_vocab() != draft_tokens.get_vocab():
-        raise ValueError("draft and target require the same token-to-ID mapping")
+    if draft_id is not None:
+        draft_tokens = AutoTokenizer.from_pretrained(draft_id, revision=draft_revision)
+        if tokenizer.get_vocab() != draft_tokens.get_vocab():
+            raise ValueError("draft and target require the same token-to-ID mapping")
     def load(name, revision):
         return AutoModelForCausalLM.from_pretrained(name, revision=revision, dtype=dtype).eval().cuda()
     target = load(target_id, target_revision)
     names = pack_projections(target, scale_policy, precision) if precision != "dense" else []
-    draft = load(draft_id, draft_revision)
-    if min(target.config.vocab_size, draft.config.vocab_size) < len(tokenizer):
+    draft = load(draft_id, draft_revision) if draft_id is not None else None
+    if any(model.config.vocab_size < len(tokenizer) for model in (target, draft) if model is not None):
         raise ValueError("checkpoint cannot score the tokenizer vocabulary")
     return Decoder(target, draft, tokenizer), names
 
@@ -152,28 +188,35 @@ def load_decoder(target_id, draft_id, target_revision=None, draft_revision=None,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", required=True)
-    parser.add_argument("--draft", required=True)
+    parser.add_argument("--draft", help="optional assistant checkpoint for speculation")
     parser.add_argument("--target-revision")
     parser.add_argument("--draft-revision")
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--max-new-tokens", type=int, default=64)
-    parser.add_argument("--draft-length", type=int, default=4)
+    parser.add_argument("--draft-length", type=int, help="defaults to 4 with a draft or 0 with only a target")
+    parser.add_argument("--adaptive-draft", action="store_true", help="compare measured exact decoding costs per request")
     parser.add_argument("--temperature", type=float, default=0.8)
     parser.add_argument("--low-temperature", type=float, default=0.2)
     parser.add_argument("--reference-entropy", type=float, default=0.)
     parser.add_argument("--window", type=int, default=16)
     parser.add_argument("--reset", action="store_true")
     parser.add_argument("--beta", type=float, default=0.)
+    parser.add_argument("--relaxation-budget", type=float, help="cap total added acceptance allowance for this request")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--precision", choices=("nvfp4", "native_w4a4", "adaptive_fp4", "dense"), default="nvfp4")
     parser.add_argument("--dtype", choices=("float16", "bfloat16"), default="float16")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.draft_length is None:
+        args.draft_length = 4 if args.draft else 0
+    if args.draft_length and not args.draft:
+        parser.error("positive draft length requires --draft")
     engine, projections = load_decoder(args.target, args.draft, args.target_revision,
                                       args.draft_revision, args.precision, dtype=getattr(torch, args.dtype))
     policy = Policy(args.temperature, args.low_temperature, args.reference_entropy,
-                    args.window, args.reset, args.beta)
-    result = engine.generate(args.prompt, args.max_new_tokens, args.draft_length, policy, args.seed)
+                    args.window, args.reset, args.beta, args.relaxation_budget)
+    result = engine.generate(args.prompt, args.max_new_tokens, args.draft_length, policy, args.seed,
+                             adaptive_draft=args.adaptive_draft)
     result.update(target=args.target, draft=args.draft, precision=args.precision, dtype=args.dtype,
                   packed_projection_count=len(projections), gpu=torch.cuda.get_device_name())
     output = json.dumps(result, indent=2, ensure_ascii=True)
