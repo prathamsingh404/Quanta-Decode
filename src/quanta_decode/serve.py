@@ -86,7 +86,7 @@ def main():
     parser.add_argument("--draft", help="optional assistant checkpoint for speculation")
     parser.add_argument("--target-revision")
     parser.add_argument("--draft-revision")
-    parser.add_argument("--precision", choices=("nvfp4", "native_w4a4", "adaptive_fp4", "dense"), default="nvfp4")
+    parser.add_argument("--precision", choices=("nvfp4", "native_w4a4", "rowwise_w4a4", "adaptive_fp4", "dense"), default="nvfp4")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--token-limit", type=int, default=512)
     args = parser.parse_args()
