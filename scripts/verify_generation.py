@@ -38,15 +38,36 @@ def main():
             with urlopen(base + "/health", timeout=30) as res:
                 report["health"] = json.load(res)
             req = Request(base + "/v1/completions", data=json.dumps(dict(model="target", prompt=questions[0],
-                          max_tokens=min(8, args.tokens), temperature=.8, reset=True, beta=.1)).encode(),
+                          max_tokens=min(8, args.tokens), temperature=.8, reset=True, beta=.1,
+                          relaxation_budget=.1)).encode(),
                           headers={"Content-Type": "application/json"})
             with urlopen(req, timeout=600) as response:
                 report["http_completion"] = json.load(response)
+            if not 0 <= report["http_completion"]["relaxation_spent"] <= .1:
+                raise RuntimeError("completion exceeded its relaxation budget")
+            req = Request(base + "/v1/completions", data=json.dumps(dict(model="target", prompt=questions[0],
+                          max_tokens=args.tokens, temperature=0., adaptive_draft=True)).encode(),
+                          headers={"Content-Type": "application/json"})
+            with urlopen(req, timeout=600) as response:
+                report["adaptive_http_completion"] = json.load(response)
         finally:
             server.shutdown()
             worker.join()
     for index, prompt in enumerate(questions):
+        if index == 0:
+            ids = []
+            for policy in (Policy(reset=True), Policy(reset=True, beta=.1, relaxation_budget=0)):
+                run = engine.generate(prompt, min(args.tokens, 24), 4, policy, 0)
+                ids.append(run["token_ids"])
+            report["zero_budget_identical"] = ids[0] == ids[1]
+            if not report["zero_budget_identical"]:
+                raise RuntimeError("zero budget changed stochastic output at the same seed")
         direct = engine.generate(prompt, args.tokens, 0, Policy(temperature=0.), 0)["token_ids"]
+        if index == 0:
+            http = report["adaptive_http_completion"]
+            if (http["choices"][0]["text"] != engine.tokenizer.decode(direct, skip_special_tokens=True)
+                    or http["usage"]["completion_tokens"] != len(direct)):
+                raise RuntimeError("adaptive HTTP completion differs from target-only greedy output")
         block = engine.generate(prompt, args.tokens, 4, Policy(temperature=0.), 0)["token_ids"]
         matches = sum(a == b for a,b in zip(direct, block))
         report["cases"].append(dict(index=index, prompt=prompt, direct=direct, speculative=block,
