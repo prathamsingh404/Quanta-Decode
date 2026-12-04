@@ -1,0 +1,225 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "format_checkpoint": "PASS",
+  "greedy_token_agreement": 1.0,
+  "greedy_sample_complete": true,
+  "zero_budget_identical": true,
+  "native_greedy_identical": true,
+  "adaptive_precision_greedy_identical": true,
+  "routing_greedy_identical": true,
+  "routing_throughput": [
+    {
+      "temperature": 0.0,
+      "route": "direct",
+      "requests": 6,
+      "tokens_per_second": 28.285682982062873,
+      "seconds": 13.575772599993797,
+      "tokens": 384
+    },
+    {
+      "temperature": 0.0,
+      "route": "fixed",
+      "requests": 6,
+      "tokens_per_second": 12.263437609862926,
+      "seconds": 31.31259050000517,
+      "tokens": 384
+    },
+    {
+      "temperature": 0.0,
+      "route": "adaptive",
+      "requests": 6,
+      "tokens_per_second": 24.8238622530499,
+      "seconds": 15.468986900006712,
+      "tokens": 384
+    },
+    {
+      "temperature": 0.8,
+      "route": "direct",
+      "requests": 6,
+      "tokens_per_second": 26.118505973599525,
+      "seconds": 14.702219199985848,
+      "tokens": 384
+    },
+    {
+      "temperature": 0.8,
+      "route": "fixed",
+      "requests": 6,
+      "tokens_per_second": 10.807466155616236,
+      "seconds": 35.53099260000454,
+      "tokens": 384
+    },
+    {
+      "temperature": 0.8,
+      "route": "adaptive",
+      "requests": 6,
+      "tokens_per_second": 22.412762138302543,
+      "seconds": 12.582117200006905,
+      "tokens": 282
+    }
+  ],
+  "m4_fraction_of_measured_copy": 0.34350658331832845,
+  "reaches_70_percent_of_copy": false,
+  "verifier_speedup": 13.96611581317929,
+  "verifier_scratch_reduction": 0.7135757258697358,
+  "reaches_verifier_targets": true,
+  "high_temperature": [
+    {
+      "temperature": 0.8,
+      "coupled_over_exact_gain": -0.10331919107021748,
+      "reaches_15_percent": false
+    },
+    {
+      "temperature": 1.0,
+      "coupled_over_exact_gain": -0.058793613405444534,
+      "reaches_15_percent": false
+    }
+  ],
+  "reaches_15_percent_in_both_conditions": false,
+  "unverified": [
+    "vLLM-CUTLASS comparison",
+    "B200 and pre-Blackwell hardware",
+    "AIME-120 and MATH-500 accuracy",
+    "full GSM8K accuracy preservation"
+  ],
+  "gsm8k_subset": [
+    {
+      "precision": "dense",
+      "mode": "exact",
+      "parsed": 0,
+      "correct": 0,
+      "strict_outcomes": {
+        "missing_at_length": 3,
+        "missing_at_stop": 2
+      },
+      "secondary_correct": 0,
+      "questions": 5
+    },
+    {
+      "precision": "nvfp4",
+      "mode": "exact",
+      "parsed": 1,
+      "correct": 1,
+      "strict_outcomes": {
+        "missing_at_length": 2,
+        "correct": 1,
+        "missing_at_stop": 2
+      },
+      "secondary_correct": 1,
+      "questions": 5
+    },
+    {
+      "precision": "nvfp4",
+      "mode": "ears",
+      "parsed": 0,
+      "correct": 0,
+      "strict_outcomes": {
+        "missing_at_length": 3,
+        "missing_at_stop": 2
+      },
+      "secondary_correct": 0,
+      "questions": 5
+    },
+    {
+      "precision": "nvfp4",
+      "mode": "coupled",
+      "parsed": 0,
+      "correct": 0,
+      "strict_outcomes": {
+        "missing_at_length": 3,
+        "missing_at_stop": 2
+      },
+      "secondary_correct": 0,
+      "questions": 5
+    },
+    {
+      "precision": "native_w4a4",
+      "mode": "exact",
+      "parsed": 0,
+      "correct": 0,
+      "strict_outcomes": {
+        "missing_at_length": 1,
+        "missing_at_stop": 4
+      },
+      "secondary_correct": 0,
+      "questions": 5
+    }
+  ],
+  "reference_likelihood": [
+    {
+      "precision": "dense",
+      "answer_tokens": 2925,
+      "mean_nll_nats": 0.8946122584597301,
+      "perplexity": 2.4463870396604888,
+      "dense_top1_agreement": 1.0,
+      "reference_top1_accuracy": 0.7829059829059829
+    },
+    {
+      "precision": "nvfp4",
+      "answer_tokens": 2925,
+      "mean_nll_nats": 0.9339429514806539,
+      "perplexity": 2.544522352090243,
+      "dense_top1_agreement": 0.9186324786324787,
+      "reference_top1_accuracy": 0.7658119658119659
+    },
+    {
+      "precision": "native_w4a4",
+      "answer_tokens": 2925,
+      "mean_nll_nats": 1.0097798270356069,
+      "perplexity": 2.7449965744455773,
+      "dense_top1_agreement": 0.8793162393162394,
+      "reference_top1_accuracy": 0.744957264957265
+    }
+  ],
+  "qwen_greedy_subset": [
+    {
+      "precision": "dense",
+      "mode": "target_only",
+      "parsed": 0,
+      "correct": 0,
+      "strict_outcomes": {
+        "missing_at_length": 3,
+        "missing_at_stop": 2
+      },
+      "secondary_correct": 0,
+      "questions": 5
+    },
+    {
+      "precision": "nvfp4",
+      "mode": "target_only",
+      "parsed": 0,
+      "correct": 0,
+      "strict_outcomes": {
+        "missing_at_stop": 4,
+        "missing_at_length": 1
+      },
+      "secondary_correct": 0,
+      "questions": 5
+    }
+  ],
+  "qwen_stochastic_subset": [
+    {
+      "precision": "nvfp4",
+      "mode": "reset",
+      "parsed": 1,
+      "correct": 0,
+      "strict_outcomes": {
+        "missing_at_stop": 4,
+        "wrong_number": 1
+      },
+      "secondary_correct": 0,
+      "questions": 5
+    },
+    {
+      "precision": "nvfp4",
+      "mode": "coupled",
+      "parsed": 1,
+      "correct": 0,
+      "strict_outcomes": {
+        "missing_at_stop": 4,
+        "wrong_number": 1
+      },
+      "secondary_correct": 0,
+      "questions": 5
+    }
+  ]
+}
