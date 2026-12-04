@@ -20,13 +20,18 @@
     366
   ],
   "completion": " and watched the sky.\n\n\"I'm sorry,\" she said. \"",
+  "finish_reason": "length",
+  "target_verification": "single_row",
+  "draft_routing": null,
+  "relaxation_spent": null,
   "policy": {
     "temperature": 0.0,
     "low_temperature": 0.2,
     "reference_entropy": 0.0,
     "window": 16,
     "reset": false,
-    "beta": 0.0
+    "beta": 0.0,
+    "relaxation_budget": null
   },
   "seed": 0,
   "steps": [
@@ -34,65 +39,65 @@
       "proposed": 4,
       "accepted": 1,
       "emitted": 2,
-      "ready_seconds": 3.3435243999992963
+      "ready_seconds": 2.4838261999975657
     },
     {
       "proposed": 4,
       "accepted": 1,
       "emitted": 2,
-      "ready_seconds": 3.4653399999951944
+      "ready_seconds": 2.703821199997037
     },
     {
       "proposed": 4,
       "accepted": 0,
       "emitted": 1,
-      "ready_seconds": 3.565116700003273
+      "ready_seconds": 2.930598699997063
     },
     {
       "proposed": 4,
       "accepted": 0,
       "emitted": 1,
-      "ready_seconds": 3.645332900006906
+      "ready_seconds": 3.161326499997813
     },
     {
       "proposed": 4,
       "accepted": 1,
       "emitted": 2,
-      "ready_seconds": 3.739814700005809
+      "ready_seconds": 3.393860299998778
     },
     {
       "proposed": 4,
       "accepted": 0,
       "emitted": 1,
-      "ready_seconds": 3.871971999993548
+      "ready_seconds": 3.634221100001014
     },
     {
       "proposed": 4,
       "accepted": 1,
       "emitted": 2,
-      "ready_seconds": 3.9725384000048507
+      "ready_seconds": 3.833278699996299
     },
     {
       "proposed": 4,
       "accepted": 0,
       "emitted": 1,
-      "ready_seconds": 4.053846099996008
+      "ready_seconds": 4.071989299998677
     },
     {
       "proposed": 3,
       "accepted": 0,
       "emitted": 1,
-      "ready_seconds": 4.253475699995761
+      "ready_seconds": 4.237159700001939
     },
     {
       "proposed": 2,
       "accepted": 2,
       "emitted": 3,
-      "ready_seconds": 4.415313599994988
+      "ready_seconds": 4.365517099999124
     }
   ],
-  "seconds": 4.415345700006583,
-  "output_tokens_per_second": 3.6237253178105955,
+  "seconds": 4.365562300001329,
+  "output_tokens_per_second": 3.6650490590857285,
   "target": "C:\\Users\\prath\\.cache\\huggingface\\hub\\models--EleutherAI--gpt-neo-125m\\snapshots\\21def0189f5705e2521767faed922f1f15e7d7db",
   "draft": "C:\\Users\\prath\\AppData\\Local\\quanta-decode\\models\\TinyStories-1M\\77f1b168e219585646439073245fe87e56b3023e",
   "precision": "adaptive_fp4",
