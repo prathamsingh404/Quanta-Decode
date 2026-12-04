@@ -23,6 +23,9 @@ def main():
     parser.add_argument("--quality", action="store_true", help="also run both SmolLM2 instruction checkpoints")
     parser.add_argument("--instruction-target", type=Path)
     parser.add_argument("--instruction-draft", type=Path)
+    parser.add_argument("--qwen-quality", action="store_true", help="also measure Qwen2.5-1.5B with its 0.5B draft")
+    parser.add_argument("--qwen-target", type=Path)
+    parser.add_argument("--qwen-draft", type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "artifacts")
     args = parser.parse_args()
     out = args.output.resolve()
@@ -67,13 +70,13 @@ def main():
     run("-m", "quanta_decode.generate", "--target", target.resolve(), "--draft", draft.resolve(),
         "--precision", "adaptive_fp4", "--temperature", 0, "--prompt", "A little bird sat on a branch",
         "--max-new-tokens", 16, "--output", out / "adaptive_generation.json")
+    def instruction(repo, revision):
+        return Path(snapshot_download(repo, revision=revision,
+                    allow_patterns=["*.safetensors", "*.json", "merges.txt"]))
+
     if args.quality:
-        def instruction(name, rev):
-            return Path(snapshot_download("HuggingFaceTB/" + name, revision=rev,
-                        allow_patterns=["model.safetensors", "*config.json", "special_tokens_map.json",
-                                        "tokenizer.json", "vocab.json", "merges.txt"]))
-        itarget = args.instruction_target or instruction("SmolLM2-360M-Instruct", "a10cc1512eabd3dde888204e902eca88bddb4951")
-        idraft = args.instruction_draft or instruction("SmolLM2-135M-Instruct", "12fd25f77366fa6b3b4b768ec3050bf629380bac")
+        itarget = args.instruction_target or instruction("HuggingFaceTB/SmolLM2-360M-Instruct", "a10cc1512eabd3dde888204e902eca88bddb4951")
+        idraft = args.instruction_draft or instruction("HuggingFaceTB/SmolLM2-135M-Instruct", "12fd25f77366fa6b3b4b768ec3050bf629380bac")
         args_shared = ["--target", itarget.resolve(), "--draft", idraft.resolve(), "--dataset", dataset.resolve()]
         for precisions, filename in ((["dense", "nvfp4"], "instruction_model_accuracy.json"),
                                      (["native_w4a4"], "native_instruction_accuracy.json")):
@@ -81,8 +84,18 @@ def main():
                 "--output", out / filename)
         run("-m", "benchmarks.bench_reference_answers", "--target", itarget.resolve(), "--dataset", dataset.resolve(),
             "--output", out / "reference_answer_likelihood.json")
+    if args.qwen_quality:
+        qtarget = args.qwen_target or instruction("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b1adb7bc71aa306")
+        qdraft = args.qwen_draft or instruction("Qwen/Qwen2.5-0.5B-Instruct", "7ae557604adf67be50417f59c2c2f167def9a775")
+        common = ["-m", "benchmarks.bench_reasoning_accuracy", "--target", qtarget.resolve(),
+                  "--dataset", dataset.resolve(), "--tokens", 256]
+        run(*common, "--temperature", 0, "--modes", "target_only", "--precisions", "dense", "nvfp4",
+            "--output", out / "qwen_greedy_accuracy.json")
+        run(*common, "--draft", qdraft.resolve(), "--temperature", .8, "--relaxation-budget", .05,
+            "--modes", "reset", "coupled", "--precisions", "nvfp4", "--output", out / "qwen_budget_accuracy.json")
     run("-m", "benchmarks.plot_quanta_results", "--artifacts", out)
-    run("-m", "benchmarks.summarize_run", "--artifacts", out, *(["--quality"] if args.quality else []))
+    flags = [flag for flag, enabled in (("--quality", args.quality), ("--qwen-quality", args.qwen_quality)) if enabled]
+    run("-m", "benchmarks.summarize_run", "--artifacts", out, *flags)
 
 
 if __name__ == "__main__":

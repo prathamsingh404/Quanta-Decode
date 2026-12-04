@@ -8,6 +8,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", required=True, type=Path)
     parser.add_argument("--quality", action="store_true")
+    parser.add_argument("--qwen-quality", action="store_true")
     args = parser.parse_args()
     root = args.artifacts
 
@@ -47,6 +48,9 @@ def main():
     if args.quality:
         result["gsm8k_subset"] = read("instruction_model_accuracy.json")["summary"] + read("native_instruction_accuracy.json")["summary"]
         result["reference_likelihood"] = read("reference_answer_likelihood.json")["summary"]
+    if args.qwen_quality:
+        result["qwen_greedy_subset"] = read("qwen_greedy_accuracy.json")["summary"]
+        result["qwen_stochastic_subset"] = read("qwen_budget_accuracy.json")["summary"]
     output = json.dumps(result, indent=2) + "\n"
     (root / "run_summary.json").write_text(output, encoding="utf-8")
     print(output)
