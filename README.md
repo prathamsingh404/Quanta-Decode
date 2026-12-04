@@ -56,6 +56,8 @@ Native FP4 uses a tensor-wide activation scale. In a real GPT-Neo run, scoring a
 
 In a rotating-order FP16 pilot with three real GSM8K prompts and a 48-token cap, packed fixed-width speculation, adaptive drafting and direct decoding reached 13.0, 23.2 and 27.6 tokens/s at temperature 0.8. The routes emitted 144, 109 and 144 tokens respectively because EOS can occur at different times under stochastic sampling. In the paired greedy condition each route emitted the same 144 tokens, at 13.6, 24.2 and 26.3 tokens/s respectively. These measurements support turning off an expensive draft on this model pair. [Requests, seeds and timing traces](artifacts/draft_routing_nvfp4.json)
 
+The full Windows run also checks the ordinary Transformers generation API against the corrected native and adaptive precision decoders. Each precision matched all 48 greedy token IDs on two prompts. In the longer drafting experiment, all three routes produced identical greedy output on the tested prompts and the calibration chose direct decoding on all 12 requests. At temperature 0.8, six measured requests per route gave 10.81 tokens/s with fixed drafting, 22.41 with calibration and 26.12 with direct decoding. [Native parity](artifacts/native_w4a4_parity.json) · [Adaptive precision parity](artifacts/adaptive_fp4_parity.json) · [Repeated drafting measurements](artifacts/draft_routing.json)
+
 ## Measurements
 
 | Question | Windows result |
