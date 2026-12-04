@@ -39,11 +39,11 @@ def handler_for(decoder, model_name, token_limit):
                 if request.get("model", model_name) != model_name:
                     raise ValueError("unknown model")
                 allowed = {"model", "prompt", "temperature", "low_temperature", "reference_entropy", "window",
-                           "reset", "beta", "max_tokens", "draft_length", "seed"}
+                           "reset", "beta", "max_tokens", "draft_length", "seed", "adaptive_draft", "relaxation_budget"}
                 unknown = request.keys() - allowed
                 if unknown:
                     raise ValueError("unknown parameters: " + ", ".join(sorted(unknown)))
-                integers = {"max_tokens": min(token_limit, 64), "draft_length": min(token_limit, 4),
+                integers = {"max_tokens": min(token_limit, 64), "draft_length": min(token_limit, 4) if decoder.draft is not None else 0,
                             "seed": 0, "window": min(token_limit, 16)}
                 integers.update({k: request[k] for k in integers.keys() & request.keys()})
                 if any(type(v) is not int for v in integers.values()):
@@ -53,13 +53,18 @@ def handler_for(decoder, model_name, token_limit):
                     raise ValueError("generation length exceeds the configured limit")
                 if not 1 <= integers["window"] <= token_limit or type(request.get("reset", False)) is not bool:
                     raise ValueError("invalid entropy window or reset flag")
+                adaptive = request.get("adaptive_draft", False)
+                if type(adaptive) is not bool:
+                    raise ValueError("adaptive_draft must be a boolean")
                 if not -(2**63) <= integers["seed"] < 2**64:
                     raise ValueError("seed is outside the PyTorch generator range")
                 policy = Policy(float(request.get("temperature", .8)), float(request.get("low_temperature", .2)),
                                 float(request.get("reference_entropy", 0)), integers["window"],
-                                request.get("reset", False), float(request.get("beta", 0)))
+                                request.get("reset", False), float(request.get("beta", 0)),
+                                float(request["relaxation_budget"]) if "relaxation_budget" in request else None)
                 with gpu:
-                    result = decoder.generate(request["prompt"], budget, integers["draft_length"], policy, integers["seed"])
+                    result = decoder.generate(request["prompt"], budget, integers["draft_length"], policy, integers["seed"],
+                                              adaptive_draft=adaptive)
             except (TypeError, ValueError, OverflowError) as exc:
                 return self.send_json(400, {"error": str(exc)})
             except RuntimeError as exc:
@@ -68,7 +73,8 @@ def handler_for(decoder, model_name, token_limit):
             count = len(result["token_ids"])
             self.send_json(200, {"id": "cmpl-" + uuid4().hex, "object": "text_completion", "model": model_name,
                                  "choices": [{"index": 0, "text": result["completion"],
-                                              "finish_reason": "stop" if result["token_ids"][-1] in decoder.eos else "length"}],
+                                              "finish_reason": result["finish_reason"]}],
+                                 **({"relaxation_spent": result["relaxation_spent"]} if policy.relaxation_budget is not None else {}),
                                  "usage": {"prompt_tokens": result["prompt_tokens"], "completion_tokens": count,
                                            "total_tokens": result["prompt_tokens"]+count}})
     return Handler
@@ -77,7 +83,7 @@ def handler_for(decoder, model_name, token_limit):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", required=True)
-    parser.add_argument("--draft", required=True)
+    parser.add_argument("--draft", help="optional assistant checkpoint for speculation")
     parser.add_argument("--target-revision")
     parser.add_argument("--draft-revision")
     parser.add_argument("--precision", choices=("nvfp4", "native_w4a4", "adaptive_fp4", "dense"), default="nvfp4")
