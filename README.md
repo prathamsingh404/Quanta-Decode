@@ -1,6 +1,6 @@
 # Quanta-Decode
 
-Quanta-Decode runs text generation on a Windows NVIDIA GPU using a trained target model, a trained draft model, packed NVFP4 decoder weights and speculative verification. It includes a command line, a local HTTP service and reproducible GPU and model benchmarks. The verified device is an 8 GB GeForce RTX 5050 Laptop GPU (SM120), driver 621.24. The inference engine uses Transformers and PyTorch.
+Quanta-Decode runs text generation on a Windows NVIDIA GPU using a trained target model, a trained draft model, packed NVFP4 decoder weights and speculative verification. It includes a command line, a local HTTP service and reproducible GPU and model benchmarks. The verified device is an 8 GB GeForce RTX 5050 Laptop GPU (SM120), driver 621.40. The inference engine uses Transformers and PyTorch.
 
 ## Run a model
 
@@ -62,9 +62,9 @@ In a rotating-order FP16 pilot with three real GSM8K prompts and a 48-token cap,
 |---|---|
 | Does the format work? | Device decoding matched the FP64 oracle's expected half bits for the finite codebook. Neighboring-scale search achieved 21.268 dB on the fixed Gaussian matrix and 21.249–21.294 dB on 12 trained GPT-Neo query projections. The brief's absmax recipe gives 20.426 dB on the same Gaussian matrix. |
 | Does greedy speculation preserve the output? | All 2,560 token positions across 20 GSM8K prompts matched packed target-only generation in FP16. Three prompts also matched the independent Transformers greedy entry point on all 384 positions. The report captures a real stochastic HTTP completion. |
-| Is the packed kernel faster? | At 14,336 × 4,096 and one activation row, CUDA-core W4A16 took 120.8 µs and dense FP16 took 382.7 µs. Native W4A4 took 159.6 µs with prepacked activations and 609.0 µs including dynamic packing. At four rows the respective times were 290.9, 379.6, 153.4 and 501.6 µs. The four-row CUDA-core kernel reached 34.2% of measured device-copy bandwidth. |
+| Is the packed kernel faster? | At 14,336 × 4,096 and one activation row, CUDA-core W4A16 took 120.8 µs and dense FP16 took 383.5 µs. Native W4A4 took 275.0 µs with prepacked activations and 984.6 µs including dynamic packing. At four rows the respective times were 290.4, 379.7, 355.2 and 1,055.2 µs. The four-row CUDA-core kernel reached 34.4% of measured device-copy bandwidth. |
 | Is generation faster? | At temperature 0.8, dense BF16 target-only generation reached 43.19 tokens/s, packed exact speculation 12.27, and packed coupled speculation 13.38. At temperature 1.0, packed exact reached 13.36 and coupled reached 13.01. The requested consistent 15% gain remains unmet. |
-| Is verification faster? | At batch 8, five proposals and a vocabulary of 151,936, the complete GPU verifier took 1.205 ms versus 9.927 ms in eager PyTorch. Peak additional allocation fell 71.4%. With distribution statistics already computed, a single controller step averaged 54.6 µs through eager launches or 18.4 µs through isolated static-buffer CUDA Graph replay. The standalone generator uses eager launches. |
+| Is verification faster? | At batch 8, five proposals and a vocabulary of 151,936, the complete GPU verifier took 1.127 ms versus 15.742 ms in eager PyTorch. Peak additional allocation fell 71.4%. With distribution statistics already computed, a single controller step averaged 49.9 µs through eager launches or 18.2 µs through isolated static-buffer CUDA Graph replay. The standalone generator uses eager launches. |
 | Does generation solve the math questions? | GPT-Neo scored zero on the three-question, 32-token smoke test. On the first five GSM8K questions, SmolLM2-360M-Instruct with a 135M draft scored 0/5 under each of five configurations at a 192-token cap. Only two of the 25 completions emitted a parseable final number, and both numbers were wrong. This sample cannot establish accuracy preservation. |
 | What is established about novelty? | Prior work describes small-M NVFP4 CUDA-core decoding, entropy-based temperature control and uncertainty-based relaxed verification. The engineering contribution here is their runnable integration, correctness checks and measured trade-offs. A quality-preserving serving advantage remains an open research question. |
 
@@ -88,7 +88,7 @@ Add `--quality` to run the paired instruction-model answer evaluation and teache
 
 Each stage is independently runnable. For example, the verifier latency and regressions can be checked without downloading model weights.
 
-The recorded test suite passed 48 tests with zero skips, including all 200 per-position entropy estimates compared with scalar history, exact-mode distribution checks, packed activation byte checks, shape dispatch and CUDA Graph replay. The built wheel was installed separately and its packaged kernel ran against the numerical oracle. [Regression report](artifacts/unit_tests.xml)
+The recorded test suite passed 53 tests with zero skips, including all 200 per-position entropy estimates compared with scalar history, exact-mode distribution checks, packed activation byte checks, shape dispatch and CUDA Graph replay. The built wheel was installed separately and its packaged kernel ran against the numerical oracle. [Regression report](artifacts/unit_tests.xml)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q -ra
