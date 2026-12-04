@@ -39,6 +39,10 @@ Invoke-RestMethod -Uri http://127.0.0.1:8080/v1/completions -Method Post -Conten
 
 Use `--draft-length 0` for target-only generation. The default stochastic policy uses exact rejection sampling with a residual or bonus draw. At temperature zero the verifier checks the target's greedy choices. `--reset` enables the step-aware temperature policy. Positive `--beta` relaxes acceptance and changes the output distribution. Both are explicit options. Every run records generated token IDs, accepted counts and actual elapsed time.
 
+Omit `--draft` to load only the target on the CLI or server. For a paired model, `--adaptive-draft` compares elapsed seconds per emitted token with drafting disabled and enabled. It probes four rounds on each route, discards the first timing on each route, and selects the lower measured cost for the rest of the request. Calibration is included in request latency. The generation JSON records both measurements and the selected width. A short completion can finish before calibration completes. This option requires exact acceptance. In HTTP use `"adaptive_draft": true`.
+
+Use `--reset --beta 0.1 --relaxation-budget 0.05` to cap the total extra acceptance allowance for one completion at 0.05. The HTTP parameter is `relaxation_budget` and the response reports `relaxation_spent`. Zero selects exact acceptance. The mathematical bound is relative to the same quantized target with the same temperature policy. [Derivation and assumptions](AUDIT.md#request-wide-bound-on-the-effect-of-ears-relaxation)
+
 The CLI and server accept four target precision settings.
 
 | Precision | Projection executed |
@@ -47,6 +51,10 @@ The CLI and server accept four target precision settings.
 | `nvfp4` (default) | Packed weights and full-precision FP16/BF16 activations. Runtime calibration selects tiled CUDA-core GEMV or tensor-core weight-only matmul. |
 | `native_w4a4` | Blackwell FP4 tensor-core multiplication. Every activation is dynamically quantized and its scales are swizzled on the GPU. Weights and their scales are packed once. |
 | `adaptive_fp4` | Times the entire native W4A4 projection, including activation preparation, against the W4A16 path and caches the faster route for that shape. Selecting this mode permits activation quantization to change output tokens. |
+
+Native FP4 uses a tensor-wide activation scale. In a real GPT-Neo run, scoring a five-position block in one native call changed eight of ten top-token choices relative to scoring the identical positions individually across two prompts. The generator now scores speculative target positions individually for `native_w4a4` and `adaptive_fp4`. This costs throughput and preserves the one-token target arithmetic through speculative cache rollback. The report includes per-position total variation distances, original logits differences and token IDs for the corrected route. [Native FP4 comparison](artifacts/draft_routing_native_w4a4.json) · [Adaptive precision comparison](artifacts/draft_routing_adaptive_fp4.json)
+
+In a rotating-order FP16 pilot with three real GSM8K prompts and a 48-token cap, packed fixed-width speculation, adaptive drafting and direct decoding reached 13.0, 23.2 and 27.6 tokens/s at temperature 0.8. The routes emitted 144, 109 and 144 tokens respectively because EOS can occur at different times under stochastic sampling. In the paired greedy condition each route emitted the same 144 tokens, at 13.6, 24.2 and 26.3 tokens/s respectively. These measurements support turning off an expensive draft on this model pair. [Requests, seeds and timing traces](artifacts/draft_routing_nvfp4.json)
 
 ## Measurements
 
