@@ -9,17 +9,17 @@
   "stimulus": "trained checkpoint",
   "iterations": 200,
   "l2_flush_bytes": 67108864,
-  "copy_read_write_gb_s": 313.35268843461205,
+  "copy_read_write_gb_s": 313.96841139614907,
   "rows": [
     {
       "m": 1,
       "median_us": {
-        "cuda_core": 70.83199918270111,
-        "tensor_core_w4a16": 32.287999987602234,
-        "adaptive": 32.287999987602234,
-        "dense_fp16": 13.87199992313981,
-        "native_w4a4_prepacked": 55.00799976289272,
-        "native_w4a4_dynamic": 505.66399097442627
+        "cuda_core": 26.064000092446804,
+        "tensor_core_w4a16": 31.10400028526783,
+        "adaptive": 85.29600128531456,
+        "dense_fp16": 13.728000223636627,
+        "native_w4a4_prepacked": 121.92000076174736,
+        "native_w4a4_dynamic": 544.2879796028137
       },
       "cuda_function_attributes": {
         "registers_per_thread": 37,
@@ -33,18 +33,18 @@
         "dense_fp16": 1.0
       },
       "native_w4a4_cosine_vs_dense": 0.9953058362007141,
-      "effective_gb_s": 4.727354922403179,
-      "fraction_of_copy_bandwidth": 0.015086371034565563
+      "effective_gb_s": 12.847145442461727,
+      "fraction_of_copy_bandwidth": 0.04091859236836366
     },
     {
       "m": 2,
       "median_us": {
-        "cuda_core": 7.903999648988247,
-        "tensor_core_w4a16": 32.287999987602234,
-        "adaptive": 32.3840007185936,
-        "dense_fp16": 14.911999925971031,
-        "native_w4a4_prepacked": 33.05600117892027,
-        "native_w4a4_dynamic": 465.36000072956085
+        "cuda_core": 7.2639998979866505,
+        "tensor_core_w4a16": 31.488001346588135,
+        "adaptive": 56.991999968886375,
+        "dense_fp16": 13.887999579310417,
+        "native_w4a4_prepacked": 201.00799947977066,
+        "native_w4a4_dynamic": 946.2240040302277
       },
       "cuda_function_attributes": {
         "registers_per_thread": 40,
@@ -58,18 +58,18 @@
         "dense_fp16": 1.0
       },
       "native_w4a4_cosine_vs_dense": 0.9943609237670898,
-      "effective_gb_s": 42.75303833588296,
-      "fraction_of_copy_bandwidth": 0.13643743907052622
+      "effective_gb_s": 46.51982444185615,
+      "fraction_of_copy_bandwidth": 0.1481672128574739
     },
     {
       "m": 4,
       "median_us": {
-        "cuda_core": 11.96799986064434,
-        "tensor_core_w4a16": 34.304000437259674,
-        "adaptive": 34.304000437259674,
-        "dense_fp16": 16.863999888300896,
-        "native_w4a4_prepacked": 92.46399998664856,
-        "native_w4a4_dynamic": 454.20800149440765
+        "cuda_core": 14.095999766141176,
+        "tensor_core_w4a16": 33.47200155258179,
+        "adaptive": 33.31200033426285,
+        "dense_fp16": 13.60000018030405,
+        "native_w4a4_prepacked": 197.4239945411682,
+        "native_w4a4_dynamic": 542.5600111484528
       },
       "cuda_function_attributes": {
         "registers_per_thread": 60,
@@ -83,18 +83,18 @@
         "dense_fp16": 1.0
       },
       "native_w4a4_cosine_vs_dense": 0.9955131411552429,
-      "effective_gb_s": 28.748663436354356,
-      "fraction_of_copy_bandwidth": 0.09174538626099389
+      "effective_gb_s": 24.408626965676277,
+      "fraction_of_copy_bandwidth": 0.07774230170843123
     },
     {
       "m": 8,
       "median_us": {
-        "cuda_core": 18.031999468803406,
-        "tensor_core_w4a16": 34.33600068092346,
-        "adaptive": 34.17599946260452,
-        "dense_fp16": 14.816000126302242,
-        "native_w4a4_prepacked": 50.68800039589405,
-        "native_w4a4_dynamic": 468.2080000638962
+        "cuda_core": 14.560000039637089,
+        "tensor_core_w4a16": 32.896000891923904,
+        "adaptive": 32.48000144958496,
+        "dense_fp16": 13.824000023305416,
+        "native_w4a4_prepacked": 74.14399832487106,
+        "native_w4a4_dynamic": 610.0479960441589
       },
       "cuda_function_attributes": {
         "registers_per_thread": 84,
@@ -108,18 +108,18 @@
         "dense_fp16": 0.9999999403953552
       },
       "native_w4a4_cosine_vs_dense": 0.9954341053962708,
-      "effective_gb_s": 19.76220111455268,
-      "fraction_of_copy_bandwidth": 0.06306695887396703
+      "effective_gb_s": 24.47472520809706,
+      "fraction_of_copy_bandwidth": 0.07795282684415064
     },
     {
       "m": 16,
       "median_us": {
-        "cuda_core": 45.52000015974045,
-        "tensor_core_w4a16": 34.17599946260452,
-        "adaptive": 34.272000193595886,
-        "dense_fp16": 14.816000126302242,
-        "native_w4a4_prepacked": 25.200000032782555,
-        "native_w4a4_dynamic": 407.48800337314606
+        "cuda_core": 78.92799749970436,
+        "tensor_core_w4a16": 32.976001501083374,
+        "adaptive": 32.88000077009201,
+        "dense_fp16": 13.887999579310417,
+        "native_w4a4_prepacked": 25.58399923145771,
+        "native_w4a4_dynamic": 529.4880270957947
       },
       "cosine_vs_dense": {
         "cuda_core": 0.9999999403953552,
@@ -128,18 +128,18 @@
         "dense_fp16": 1.0
       },
       "native_w4a4_cosine_vs_dense": 0.9957011342048645,
-      "effective_gb_s": 8.36836552423624,
-      "fraction_of_copy_bandwidth": 0.026705899879274478
+      "effective_gb_s": 4.826272198296008,
+      "fraction_of_copy_bandwidth": 0.015371840042234275
     },
     {
       "m": 32,
       "median_us": {
-        "cuda_core": 154.92799878120422,
-        "tensor_core_w4a16": 69.60000097751617,
-        "adaptive": 69.66400146484375,
-        "dense_fp16": 19.872000440955162,
-        "native_w4a4_prepacked": 25.439999997615814,
-        "native_w4a4_dynamic": 397.5839912891388
+        "cuda_core": 206.56000077724457,
+        "tensor_core_w4a16": 68.81600245833397,
+        "adaptive": 68.9919963479042,
+        "dense_fp16": 18.60800012946129,
+        "native_w4a4_prepacked": 23.455999791622162,
+        "native_w4a4_dynamic": 512.14399933815
       },
       "cosine_vs_dense": {
         "cuda_core": 1.0,
@@ -148,18 +148,18 @@
         "dense_fp16": 0.9999999403953552
       },
       "native_w4a4_cosine_vs_dense": 0.9953893423080444,
-      "effective_gb_s": 2.7759991956481467,
-      "fraction_of_copy_bandwidth": 0.00885902466487828
+      "effective_gb_s": 2.0821068860461547,
+      "fraction_of_copy_bandwidth": 0.006631580791161377
     },
     {
       "m": 64,
       "median_us": {
-        "cuda_core": 375.16799569129944,
-        "tensor_core_w4a16": 106.27199709415436,
-        "adaptive": 106.33599758148193,
-        "dense_fp16": 25.728000327944756,
-        "native_w4a4_prepacked": 24.351999163627625,
-        "native_w4a4_dynamic": 420.22399604320526
+        "cuda_core": 547.2639799118042,
+        "tensor_core_w4a16": 62.30400130152702,
+        "adaptive": 62.463998794555664,
+        "dense_fp16": 18.400000408291817,
+        "native_w4a4_prepacked": 83.18400010466576,
+        "native_w4a4_dynamic": 645.4879939556122
       },
       "cosine_vs_dense": {
         "cuda_core": 0.9999999403953552,
@@ -168,18 +168,18 @@
         "dense_fp16": 1.0
       },
       "native_w4a4_cosine_vs_dense": 0.9953910708427429,
-      "effective_gb_s": 1.4083930560931208,
-      "fraction_of_copy_bandwidth": 0.004494593817365678
+      "effective_gb_s": 0.9655011464214275,
+      "fraction_of_copy_bandwidth": 0.003075153777821324
     },
     {
       "m": 128,
       "median_us": {
-        "cuda_core": 1315.4399991035461,
-        "tensor_core_w4a16": 114.73600193858147,
-        "adaptive": 116.57600104808807,
-        "dense_fp16": 16.767999157309532,
-        "native_w4a4_prepacked": 53.58400009572506,
-        "native_w4a4_dynamic": 451.80799067020416
+        "cuda_core": 1196.832001209259,
+        "tensor_core_w4a16": 116.67200177907944,
+        "adaptive": 116.09599739313126,
+        "dense_fp16": 15.807999297976494,
+        "native_w4a4_prepacked": 92.92799979448318,
+        "native_w4a4_dynamic": 552.4480044841766
       },
       "cosine_vs_dense": {
         "cuda_core": 1.0,
@@ -188,8 +188,8 @@
         "dense_fp16": 1.0
       },
       "native_w4a4_cosine_vs_dense": 0.995556116104126,
-      "effective_gb_s": 0.5511403032400352,
-      "fraction_of_copy_bandwidth": 0.0017588497676318572
+      "effective_gb_s": 0.6057592036873014,
+      "fraction_of_copy_bandwidth": 0.0019293635337186384
     }
   ]
 }
