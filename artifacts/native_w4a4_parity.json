@@ -1,0 +1,1287 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "precision": "native_w4a4",
+  "dtype": "float16",
+  "target": "21def0189f5705e2521767faed922f1f15e7d7db",
+  "draft": "77f1b168e219585646439073245fe87e56b3023e",
+  "dataset_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "projections": 72,
+  "max_new_tokens": 24,
+  "width": 4,
+  "runs": [
+    {
+      "prompt": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+      "prompt_tokens": 65,
+      "token_ids": [
+        1375,
+        16015,
+        262,
+        18201,
+        9653,
+        379,
+        262,
+        9818,
+        6,
+        1910,
+        790,
+        1285,
+        13,
+        1375,
+        16015,
+        18201,
+        9653,
+        790,
+        1285,
+        13,
+        1375,
+        16015,
+        18201,
+        9653
+      ],
+      "completion": " She sells the surplus eggs at the farmers' market every week. She sells surplus eggs every week. She sells surplus eggs",
+      "finish_reason": "length",
+      "target_verification": "single_row",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.07358209999802057
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1504036999976961
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.24779649999982212
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.33383779999712715
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.40890029999718536
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5981458000023849
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7037854000009247
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.778898600001412
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8543958000009297
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9304074000028777
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.005677499997546
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0918674999993527
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1757510000024922
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2540478000009898
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3323797999983071
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.413403600003221
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.499918000001344
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5841576000020723
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.689743399998406
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.7601429999995162
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.832291599996097
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.9239157999982126
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.029561900002591
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.142794799998228
+        }
+      ],
+      "seconds": 2.1428412000022945,
+      "output_tokens_per_second": 11.200083328607972,
+      "route": "direct",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+      "prompt_tokens": 65,
+      "token_ids": [
+        1375,
+        16015,
+        262,
+        18201,
+        9653,
+        379,
+        262,
+        9818,
+        6,
+        1910,
+        790,
+        1285,
+        13,
+        1375,
+        16015,
+        18201,
+        9653,
+        790,
+        1285,
+        13,
+        1375,
+        16015,
+        18201,
+        9653
+      ],
+      "completion": " She sells the surplus eggs at the farmers' market every week. She sells surplus eggs every week. She sells surplus eggs",
+      "finish_reason": "length",
+      "target_verification": "single_row",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5618332000012742
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0816006999957608
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.5778738999943016
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.0721841999984463
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.577745299997332
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 3.0754960999984178
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.5912917999958154
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 4.075542999999016
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 4.700765699999465
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 5.298019399997429
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 5.842203000000154
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 6.360303000001295
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 6.815613599996141
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 7.266554499998165
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 7.757963099997141
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 8.386893999995664
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 8.902999999998428
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.282775399995444
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.591088399996806
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.779694699995161
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.871921799996926
+        }
+      ],
+      "seconds": 9.872181699996872,
+      "output_tokens_per_second": 2.4310735690782113,
+      "route": "fixed",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+      "prompt_tokens": 65,
+      "token_ids": [
+        1375,
+        16015,
+        262,
+        18201,
+        9653,
+        379,
+        262,
+        9818,
+        6,
+        1910,
+        790,
+        1285,
+        13,
+        1375,
+        16015,
+        18201,
+        9653,
+        790,
+        1285,
+        13,
+        1375,
+        16015,
+        18201,
+        9653
+      ],
+      "completion": " She sells the surplus eggs at the farmers' market every week. She sells surplus eggs every week. She sells surplus eggs",
+      "finish_reason": "length",
+      "target_verification": "single_row",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.0956850666674048,
+        "draft_seconds_per_token": 0.38637075000042387,
+        "selected_width": 0
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.09336619999521645
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.19258759999502217
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2894372999944608
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.38042139999743085
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9755146999959834
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5010173999980907
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 2.029109299997799
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.520997699997679
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.6202902999939397
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.712794799997937
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.8050068999946234
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.890111099994101
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.980712199998379
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.0765971999935573
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.1557042999993428
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.2354097999996156
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.319197599994368
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.413722199999029
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.4924455999935162
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.5833208999974886
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.6793497999969986
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.756716599993524
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.8307082999963313
+        }
+      ],
+      "seconds": 3.8307916999983718,
+      "output_tokens_per_second": 6.265023493710243,
+      "route": "adaptive",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+      "prompt_tokens": 25,
+      "token_ids": [
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30,
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30,
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30
+      ],
+      "completion": "  How many bolts do it take?  How many bolts do it take?  How many bolts do it take?",
+      "finish_reason": "length",
+      "target_verification": "single_row",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5423778999975184
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.040992299997015
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5753643999996711
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.025751900000614
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.483167099999264
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.983286099995894
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.4353659999978845
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.8832877000022563
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 4.412009699997725
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 4.875507999997353
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 5.360469100000046
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 5.829054299996642
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 6.34579389999999
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 6.826460600001155
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 7.315450900001451
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 7.813822500000242
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 8.25489319999906
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 8.708045799998217
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.18105690000084
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.538150100001076
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.813053500001843
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 9.98317870000028
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 10.06123700000171
+        }
+      ],
+      "seconds": 10.061299200002395,
+      "output_tokens_per_second": 2.3853778247638524,
+      "route": "fixed",
+      "prompt_index": 1,
+      "repeat": 0
+    },
+    {
+      "prompt": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+      "prompt_tokens": 25,
+      "token_ids": [
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30,
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30,
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30
+      ],
+      "completion": "  How many bolts do it take?  How many bolts do it take?  How many bolts do it take?",
+      "finish_reason": "length",
+      "target_verification": "single_row",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.0929751666650797,
+        "draft_seconds_per_token": 0.470632733333332,
+        "selected_width": 0
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.08425520000309916
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1631176000009873
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.28510929999902146
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.36318069999833824
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8644590000039898
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3504710999986855
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.7998014000040712
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.276357200003986
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.3538712000008672
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.4472386999987066
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.5303131000036956
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.6120220000011614
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.6967118000029586
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.781173299998045
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.8635991999981343
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.943983199998911
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.0300021000002744
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.1028769000040484
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.1777932999975746
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.2565500999990036
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.336690500000259
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.412424900001497
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.487827000004472
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 3.576698299999407
+        }
+      ],
+      "seconds": 3.5767450999992434,
+      "output_tokens_per_second": 6.71001128931583,
+      "route": "adaptive",
+      "prompt_index": 1,
+      "repeat": 0
+    },
+    {
+      "prompt": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+      "prompt_tokens": 25,
+      "token_ids": [
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30,
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30,
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30
+      ],
+      "completion": "  How many bolts do it take?  How many bolts do it take?  How many bolts do it take?",
+      "finish_reason": "length",
+      "target_verification": "single_row",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.09349030000157654
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.18495660000189673
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.272569000000658
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3611092999999528
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4531187000029604
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5292802000039956
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6164572999987286
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6943160000009811
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7778453999999329
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8519040000028326
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9343236999993678
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0120392000026186
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0987376000048243
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1763391999993473
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2633672000010847
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3448257999989437
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.4257208999988507
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5048653000048944
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5890031000017188
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.6711658999993233
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.7467698000036762
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.821219800003746
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.9218258000037167
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.0047525000045425
+        }
+      ],
+      "seconds": 2.004837400003453,
+      "output_tokens_per_second": 11.971045631909433,
+      "route": "direct",
+      "prompt_index": 1,
+      "repeat": 0
+    }
+  ],
+  "summary": [
+    {
+      "temperature": 0.0,
+      "route": "direct",
+      "requests": 2,
+      "tokens_per_second": 11.572738543418838,
+      "seconds": 4.147678600005747,
+      "tokens": 48
+    },
+    {
+      "temperature": 0.0,
+      "route": "fixed",
+      "requests": 2,
+      "tokens_per_second": 2.4080089293386666,
+      "seconds": 19.933480899999267,
+      "tokens": 48
+    },
+    {
+      "temperature": 0.0,
+      "route": "adaptive",
+      "requests": 2,
+      "tokens_per_second": 6.479886809339301,
+      "seconds": 7.407536799997615,
+      "tokens": 48
+    }
+  ],
+  "block_vs_single_row": [
+    {
+      "prompt_index": 0,
+      "proposal_ids": [
+        1375,
+        16015,
+        262,
+        18201
+      ],
+      "max_abs_logit_difference": 10.2421875,
+      "total_variation_per_position": [
+        0.3144603371620178,
+        0.3853805363178253,
+        0.46573665738105774,
+        0.32714635133743286,
+        0.30455535650253296
+      ],
+      "greedy_disagreements": 3,
+      "transformers_greedy_ids": [
+        1375,
+        16015,
+        262,
+        18201,
+        9653,
+        379,
+        262,
+        9818,
+        6,
+        1910,
+        790,
+        1285,
+        13,
+        1375,
+        16015,
+        18201,
+        9653,
+        790,
+        1285,
+        13,
+        1375,
+        16015,
+        18201,
+        9653
+      ],
+      "matches_transformers": true
+    },
+    {
+      "prompt_index": 1,
+      "proposal_ids": [
+        220,
+        1374,
+        867,
+        24667
+      ],
+      "max_abs_logit_difference": 10.6328125,
+      "total_variation_per_position": [
+        0.2026977837085724,
+        0.28458860516548157,
+        0.1551121026277542,
+        0.31648823618888855,
+        0.3414878249168396
+      ],
+      "greedy_disagreements": 1,
+      "transformers_greedy_ids": [
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30,
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30,
+        220,
+        1374,
+        867,
+        24667,
+        466,
+        340,
+        1011,
+        30
+      ],
+      "matches_transformers": true
+    }
+  ],
+  "greedy_identical": true
+}
