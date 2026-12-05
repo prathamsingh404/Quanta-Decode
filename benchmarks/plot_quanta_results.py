@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, default=Path("artifacts"))
+    parser.add_argument("--verification-study", action="store_true", help="plot suffix interventions and serving ratios")
     args = parser.parse_args()
     root = args.artifacts
     out = root / "plots"
@@ -21,6 +22,37 @@ def main():
     def save(fig, name):
         fig.savefig(out / name, dpi=180, bbox_inches="tight")
         plt.close(fig)
+    if args.verification_study:
+        leakage = read("future_token_scale_replay.json")
+        serving = read("distilled_objective_comparison.json")["summary"]
+        fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4.3), layout="constrained")
+        for run in leakage["runs"]:
+            if run["precision"] == "native_w4a4":
+                rows = [r for r in run["cases"] if "tv" in r]
+                label = {"gpt_neo": "GPT-Neo", "llama": "SmolLM2"}.get(run["architecture"], run["architecture"])
+                a.scatter([r["source_row"] for r in rows], [r["tv"] for r in rows], s=22, label=label)
+                a.plot([r["source_row"] for r in rows], [r["fixed_scale"]["tv"] for r in rows],
+                       color="black", linewidth=1)
+        a.plot([], [], color="black", linewidth=1, label="Original scales held fixed")
+        a.set(title="Effect of changing four future tokens", xlabel="GSM8K test row",
+              ylabel="Earlier prediction change (TV distance)")
+        fig.legend(*a.get_legend_handles_labels(), loc="outside lower left", ncols=3, fontsize=8)
+        routes = [("base", "Original draft"), ("trained", "KL draft"), ("alternative", "TV draft"),
+                  ("direct", "FP4 direct"), ("dense_direct", "FP16 direct")]
+        for i, (route, label) in enumerate(routes):
+            row = serving[route]
+            ratio = row["ratio_to_direct"]
+            lo, hi = row["paired_prompt_bootstrap_95"]
+            b.hlines(i, lo, hi, color="#335e80", linewidth=2)
+            b.scatter(ratio, i, s=36, color="#335e80")
+        b.set_yticks(range(len(routes)), [label for _, label in routes])
+        b.axvline(1, color="gray", linestyle="--", linewidth=1)
+        b.set(title="Throughput on 12 separate questions", xlabel="Tokens/s relative to rowwise FP4 direct",
+              xlim=(0, max(r["paired_prompt_bootstrap_95"][1] for r in serving.values()) * 1.05))
+        b.invert_yaxis()
+        fig.suptitle("RTX 5050 Laptop GPU · Native FP4 verification", fontsize=14)
+        save(fig, "fp4_verification_study.png")
+        return
     projections = read("projection_crossover.json")
     rows = projections["rows"]
     fig, ax = plt.subplots(layout="constrained")
