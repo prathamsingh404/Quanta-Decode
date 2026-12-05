@@ -1,4 +1,5 @@
 recursive-include csrc *.cpp *.cu *.cuh
 recursive-include scripts *.py *.ps1 *.bat
 recursive-include benchmarks *.py
-include README.md AUDIT.md requirements.txt
+recursive-include tests *.py
+include README.md AUDIT.md RESEARCH.md requirements.txt

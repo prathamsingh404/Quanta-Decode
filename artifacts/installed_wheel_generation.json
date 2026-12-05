@@ -1,0 +1,90 @@
+{
+  "prompt": "A scientist repeated the measurement because",
+  "prompt_tokens": 6,
+  "token_ids": [
+    340,
+    373,
+    1165,
+    3105,
+    13,
+    198,
+    198,
+    464
+  ],
+  "completion": " it was too slow.\n\nThe",
+  "finish_reason": "length",
+  "target_verification": "block",
+  "draft_routing": null,
+  "relaxation_spent": null,
+  "policy": {
+    "temperature": 0.0,
+    "low_temperature": 0.2,
+    "reference_entropy": 0.0,
+    "window": 16,
+    "reset": false,
+    "beta": 0.0,
+    "relaxation_budget": null
+  },
+  "seed": 0,
+  "steps": [
+    {
+      "proposed": 0,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 5.071599300004891
+    },
+    {
+      "proposed": 0,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 5.107925499993144
+    },
+    {
+      "proposed": 0,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 5.137205399994855
+    },
+    {
+      "proposed": 0,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 5.168892600006075
+    },
+    {
+      "proposed": 0,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 5.1922462999937125
+    },
+    {
+      "proposed": 0,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 5.230358400003752
+    },
+    {
+      "proposed": 0,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 5.266563199998927
+    },
+    {
+      "proposed": 0,
+      "accepted": 0,
+      "emitted": 1,
+      "ready_seconds": 5.298939400003292
+    }
+  ],
+  "seconds": 5.2989820999937365,
+  "output_tokens_per_second": 1.5097239147136308,
+  "target": "EleutherAI/gpt-neo-125m",
+  "draft": null,
+  "precision": "nvfp4",
+  "dtype": "float16",
+  "packed_projection_count": 72,
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "target_revision": "21def0189f5705e2521767faed922f1f15e7d7db",
+  "wheel": "quanta_decode-1.0.0-py3-none-any.whl",
+  "wheel_sha256": "9b238be936e58125d0fa499af0300780696c94d2012d28d455174b5deb1e3315"
+}
