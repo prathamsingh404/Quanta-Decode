@@ -1,8 +1,7 @@
 """
-Quanta-Decode: Production EARS (Efficient Adaptive Rejection Sampling) Module.
+Standalone EARS acceptance-mask helper.
 
-Bypasses the high-temperature speculative rejection collapse by modulating
-acceptance thresholds with target model step-level predictive uncertainty:
+Modulates acceptance thresholds using the target model's predictive uncertainty:
     Accept if: P_target / P_draft >= U - beta * (1 - max(P_target))
 """
 
@@ -43,7 +42,7 @@ class EARSSpeculativeSampler:
         Verify candidate draft tokens using EARS or standard rejection sampling.
 
         Args:
-            target_probs: [B, K, V] or [B, K] target model probabilities
+            target_probs: [B, K, V] target model probabilities
             draft_probs: [B, K] draft model probabilities
             draft_token_ids: [B, K] token indices
             generator: PyTorch random generator

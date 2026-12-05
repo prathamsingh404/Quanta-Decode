@@ -66,7 +66,7 @@ class VLLMEARSSpeculativeVerifier:
         decoded_token_str: Optional[str] = None
     ) -> float:
         """
-        ReSET hook called by vLLM engine at generation step completion.
+        Update this standalone controller for one completed generation step.
         """
         if self.drift_controller is not None:
             return self.drift_controller.step(

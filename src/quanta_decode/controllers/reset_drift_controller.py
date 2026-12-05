@@ -2,8 +2,7 @@
 Quanta-Decode: Step-Aware ReSET Drift Controller.
 
 Maintains constant-time scalar temperature scaling tailored for 4-bit inference.
-Tracks rolling deliberation-step entropy and resets at structural boundaries
-(newlines, reasoning tokens) to prevent cumulative NVFP4 quantization drift.
+Tracks deliberation-step entropy and updates temperature at structural boundaries.
 """
 
 from typing import Set, Optional, List, Dict, Any
@@ -16,8 +15,7 @@ class ReSETDriftController:
     """
     Reasoning-Step Entropy Tracking (ReSET) Drift Controller.
 
-    Modulates temperature at macro-step boundaries rather than per-token,
-    preventing continuous accumulation of FP4 rounding errors across long reasoning chains.
+    Modulates temperature at configured macro-step boundaries.
     """
     def __init__(
         self,
@@ -40,7 +38,7 @@ class ReSETDriftController:
 
         # Boundary triggers
         self.boundary_token_ids = boundary_token_ids or set()
-        self.boundary_strings = boundary_strings or [
+        self.boundary_strings = list(boundary_strings) if boundary_strings is not None else [
             "\n", "\n\n", "</think>", "<think>", "Step ", "## ", "Therefore", "\\boxed{"
         ]
 

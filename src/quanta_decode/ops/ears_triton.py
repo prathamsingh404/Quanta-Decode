@@ -7,7 +7,6 @@ Implements the dynamic confidence-modulated acceptance criteria:
 Where:
     - (1 - max(P_target)) tracks predictive step uncertainty.
     - beta is the tolerance scaling factor (typically 0.10).
-    - Prevents high-temperature rejection collapse in speculative decoding.
 """
 
 from typing import Tuple, Optional, Dict, Any

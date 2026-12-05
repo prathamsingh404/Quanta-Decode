@@ -9,6 +9,11 @@ from quanta_decode.controllers.reset_drift_controller import ReSETDriftControlle
 
 
 class TestReSETController(unittest.TestCase):
+    def test_token_ids_can_be_the_only_boundaries(self):
+        controller = ReSETDriftController(boundary_token_ids={19}, boundary_strings=[])
+        self.assertFalse(controller.is_boundary(token_id=8, token_str="\n"))
+        self.assertTrue(controller.is_boundary(token_id=19, token_str="word"))
+
     def test_entropy_tracker_constant_time(self):
         """Verify entropy calculation and reset."""
         tracker = DeliberationEntropyTracker()
