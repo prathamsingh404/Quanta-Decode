@@ -2,7 +2,7 @@
 import torch
 from transformers.models.gpt_neo.modeling_gpt_neo import GPTNeoForCausalLM, GPTNeoSelfAttention
 
-from quanta_decode.ops.native_fp4 import NativeFP4Linear
+from quanta_decode.ops.native_fp4 import NativeFP4Linear, pack_activations
 
 
 def supports_prefix_verification(model):
@@ -14,7 +14,8 @@ def supports_prefix_verification(model):
             return False
         projections = (attention.q_proj, attention.k_proj, attention.v_proj,
                        attention.out_proj, block.mlp.c_fc, block.mlp.c_proj)
-        if not all(isinstance(layer, NativeFP4Linear) and layer.per_row for layer in projections):
+        if not all(type(layer) is NativeFP4Linear and layer.per_row and not layer.adaptive_precision
+                   for layer in projections):
             return False
     return True
 
@@ -36,14 +37,23 @@ def prefix_scores(model, ids, cache, vocab):
         for block in body.h:
             attn = block.attn.attention
             x = _one_row_at_a_time(block.ln_1, hidden)
-            q, k, v = [attn._split_heads(proj(x), attn.num_heads, attn.head_dim)
-                       for proj in (attn.q_proj, attn.k_proj, attn.v_proj)]
+            packed = pack_activations(x.reshape(-1, x.shape[-1]), per_row=True)
+            heads = []
+            for proj in (attn.q_proj, attn.k_proj, attn.v_proj):
+                y = proj.rowwise_product(*packed, x.dtype)
+                if proj.bias is not None:
+                    y = y + proj.bias
+                heads.append(attn._split_heads(y.reshape(*x.shape[:-1], proj.out_features),
+                                               attn.num_heads, attn.head_dim))
+            q, k, v = heads
+            keys, values = cache.update(k.contiguous(), v.contiguous(), attn.layer_id,
+                                        {"cache_position": positions})
             contexts = []
             for j in range(tokens.size(1)):
-                keys, values = cache.update(k[:, :, j:j+1].contiguous(), v[:, :, j:j+1].contiguous(),
-                                            attn.layer_id, {"cache_position": positions[j:j+1]})
+                end = start + j + 1
                 # _attn also implements GPT-Neo's alternating local attention mask.
-                context, _ = attn._attn(q[:, :, j:j+1].contiguous(), keys, values)
+                context, _ = attn._attn(q[:, :, j:j+1].contiguous(), keys[:, :, :end].contiguous(),
+                                        values[:, :, :end].contiguous())
                 contexts.append(attn._merge_heads(context, attn.num_heads, attn.head_dim))
             hidden = hidden + attn.out_proj(torch.cat(contexts, dim=1))
             x = block.mlp.c_fc(_one_row_at_a_time(block.ln_2, hidden))

@@ -55,8 +55,18 @@ def _pack(X, GLOBAL, W, S, M, K: tl.constexpr, GROUPS: tl.constexpr, PER_ROW: tl
     tl.store(S + scale_index, scale.to(tl.uint8, bitcast=True), valid)
 
 
-def pack_activations(x, *, per_row=False):
+def activation_global_scale(x, *, per_row=False):
+    peak = x.abs().amax(dim=1 if per_row else None).double()
+    return torch.where(peak == 0, 1., (peak / (448*6)).clamp_min(2.**-149)).float()
+
+
+def pack_activations(x, *, per_row=False, tensor_scale=None):
     m, k = x.shape
+    if tensor_scale is not None and (per_row or tensor_scale.ndim != 0 or
+                                     tensor_scale.dtype != torch.float32 or tensor_scale.device != x.device):
+        raise ValueError("a fixed tensor scale requires one float32 scalar on the input device")
+    if tensor_scale is not None and not (torch.isfinite(tensor_scale) & (tensor_scale > 0)).item():
+        raise ValueError("the supplied tensor scale must be positive and finite")
     padded = triton.cdiv(m, 16)*16
     weights = torch.empty((padded, k//2), dtype=torch.uint8, device=x.device)
     scales = torch.zeros(triton.cdiv(m, 128)*128*triton.cdiv(k//16, 4)*4, dtype=torch.uint8, device=x.device)
@@ -66,8 +76,7 @@ def pack_activations(x, *, per_row=False):
         _pack[(padded,)](x.contiguous(), global_scale, weights, scales, m, k,
                          triton.next_power_of_2(k//16), True, True)
     else:
-        peak = x.abs().amax(dim=1 if per_row else None).double()
-        global_scale = torch.where(peak == 0, 1., (peak / (448*6)).clamp_min(2.**-149)).float()
+        global_scale = activation_global_scale(x, per_row=per_row) if tensor_scale is None else tensor_scale
         _pack[(triton.cdiv(padded*(k//16), 32),)](x.contiguous(), global_scale, weights, scales, m, k, 32, per_row)
     return weights, scales, global_scale
 
@@ -118,14 +127,18 @@ class NativeFP4Linear(torch.nn.Module):
     def _w4a4(self, x):
         xw, xs, gx = pack_activations(x, per_row=self.per_row)
         if self.per_row:
-            unit = self.unit_scale_bits.view(torch.float32)
-            acc = product(xw, xs, unit, self.weight_codes, self.scale_codes, unit, torch.float32)
-            out = x.new_empty((x.shape[0], self.out_features))
-            _apply_row_scales[(triton.cdiv(out.numel(), 256),)](
-                acc, gx, self.global_scale_bits.view(torch.float32), out, out.numel(), self.out_features, 256)
-            return out
+            return self.rowwise_product(xw, xs, gx, x.dtype)
         return product(xw, xs, gx, self.weight_codes, self.scale_codes,
                        self.global_scale_bits.view(torch.float32), x.dtype)[:x.shape[0]]
+
+    def rowwise_product(self, codes, scales, row_scales, dtype):
+        """Apply this layer's packed weight to an already packed rowwise input, before bias."""
+        unit = self.unit_scale_bits.view(torch.float32)
+        acc = product(codes, scales, unit, self.weight_codes, self.scale_codes, unit, torch.float32)
+        out = torch.empty((row_scales.numel(), self.out_features), device=codes.device, dtype=dtype)
+        _apply_row_scales[(triton.cdiv(out.numel(), 256),)](
+            acc, row_scales, self.global_scale_bits.view(torch.float32), out, out.numel(), self.out_features, 256)
+        return out
 
     def _w4a16(self, x):
         from quanta_decode.ops.gemv_cuda import nvfp4_gemv_small_m

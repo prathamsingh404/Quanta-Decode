@@ -109,3 +109,19 @@ def test_wide_row_fp4_packing_matches_single_row_oracle():
     assert torch.equal(packed[:2], torch.cat([w for w, _, _ in rows]))
     assert torch.equal(global_scales, torch.stack([g for _, _, g in rows]))
     assert torch.equal(scales, blocked_scales(torch.cat([s.view(torch.uint8) for _, s, _ in rows])))
+
+
+@pytest.mark.skipif(not torch.cuda.is_available() or torch.cuda.get_device_capability()[0] < 10,
+                    reason="requires Blackwell")
+def test_tensor_scale_replay_preserves_first_row():
+    from quanta_decode.ops.native_fp4 import pack_activations
+
+    rng = torch.Generator(device="cuda").manual_seed(19)
+    x = torch.randn(4, 128, generator=rng, device="cuda", dtype=torch.float16)
+    codes, scales, global_scale = pack_activations(x)
+    replay = pack_activations(x, tensor_scale=global_scale)
+    assert torch.equal(codes, replay[0]) and torch.equal(scales, replay[1])
+    x[1:] *= 32
+    assert torch.equal(pack_activations(x, tensor_scale=global_scale)[0][0], codes[0])
+    with pytest.raises(ValueError, match="positive and finite"):
+        pack_activations(x, tensor_scale=-global_scale)
