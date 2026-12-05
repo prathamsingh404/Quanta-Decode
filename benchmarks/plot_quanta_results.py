@@ -24,7 +24,9 @@ def main():
         plt.close(fig)
     if args.verification_study:
         leakage = read("future_token_scale_replay.json")
-        serving = read("distilled_objective_comparison.json")["summary"]
+        serving_report = read("distilled_objective_comparison.json")
+        serving = serving_report["summary"]
+        prompt_count = len({r["source_row"] for r in serving_report["runs"]})
         fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4.3), layout="constrained")
         for run in leakage["runs"]:
             if run["precision"] == "native_w4a4":
@@ -34,7 +36,7 @@ def main():
                 a.plot([r["source_row"] for r in rows], [r["fixed_scale"]["tv"] for r in rows],
                        color="black", linewidth=1)
         a.plot([], [], color="black", linewidth=1, label="Original scales held fixed")
-        a.set(title="Effect of changing four future tokens", xlabel="GSM8K test row",
+        a.set(title=f"Effect of changing {leakage['future']} future tokens", xlabel="GSM8K test row",
               ylabel="Earlier prediction change (TV distance)")
         fig.legend(*a.get_legend_handles_labels(), loc="outside lower left", ncols=3, fontsize=8)
         routes = [("base", "Original draft"), ("trained", "KL draft"), ("alternative", "TV draft"),
@@ -47,10 +49,10 @@ def main():
             b.scatter(ratio, i, s=36, color="#335e80")
         b.set_yticks(range(len(routes)), [label for _, label in routes])
         b.axvline(1, color="gray", linestyle="--", linewidth=1)
-        b.set(title="Throughput on 12 separate questions", xlabel="Tokens/s relative to rowwise FP4 direct",
+        b.set(title=f"Throughput on {prompt_count} separate questions", xlabel="Tokens/s relative to rowwise FP4 direct",
               xlim=(0, max(r["paired_prompt_bootstrap_95"][1] for r in serving.values()) * 1.05))
         b.invert_yaxis()
-        fig.suptitle("RTX 5050 Laptop GPU · Native FP4 verification", fontsize=14)
+        fig.suptitle(f"{leakage['gpu']} · Native FP4 verification", fontsize=14)
         save(fig, "fp4_verification_study.png")
         return
     projections = read("projection_crossover.json")
