@@ -32,6 +32,9 @@ def main():
         high_temp.append(dict(temperature=temperature, coupled_over_exact_gain=gain,
                               reaches_15_percent=gain >= .15))
     result = dict(gpu=gemv["gpu"], format_checkpoint=checkpoint["status"],
+                  format_checkpoint_policy=checkpoint["scale_policy"],
+                  original_absmax_gaussian_sqnr_db=checkpoint["absmax_reference"]["gaussian"]["sqnr_db"],
+                  original_absmax_reaches_sqnr_target=checkpoint["absmax_reference"]["gaussian"]["sqnr_db"] > 21,
                   greedy_token_agreement=greedy["aligned_agreement"],
                   greedy_sample_complete=greedy["finished"], zero_budget_identical=greedy["zero_budget_identical"],
                   native_greedy_identical=native["greedy_identical"],

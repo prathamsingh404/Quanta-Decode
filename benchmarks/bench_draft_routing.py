@@ -16,12 +16,12 @@ from quanta_decode.speculative.coupled import Policy
 def compare_native_logits(engine, prompt, continuation):
     """Measure the effect of evaluating the identical continuation in one target call."""
     inputs = engine.tokenizer(prompt, return_tensors="pt").input_ids.to(engine.device)
-    suffix = inputs.new_tensor([continuation])
-    pending = torch.cat((inputs[:, -1:], suffix), dim=1)
+    pending = inputs.new_tensor([continuation])
+    if not pending.size(1):
+        raise ValueError("the decode intervention requires at least one generated token")
     def score(chunks, grouped=False):
         cache = DynamicCache()
-        if inputs.shape[1] > 1:
-            engine.target(inputs[:, :-1], past_key_values=cache, use_cache=True)
+        engine.target(inputs, past_key_values=cache, use_cache=True)
         scores = [prefix_scores(engine.target, tokens, cache, engine.vocab) if grouped else
                   engine.target(tokens, past_key_values=cache, use_cache=True).logits[..., :engine.vocab] for tokens in chunks]
         return torch.cat(scores, dim=1).float(), cache
@@ -30,6 +30,7 @@ def compare_native_logits(engine, prompt, continuation):
     delta = (block.softmax(-1) - direct.softmax(-1)).abs().sum(-1) / 2
     # Same tensor shape and identical context for the first prediction. Only
     # the later tokens change, using tokens already present in the real prompt.
+    suffix = pending[:, 1:]
     other = inputs[:, :suffix.size(1)]
     intervention = None
     if other.shape == suffix.shape and not torch.equal(other, suffix):
@@ -45,7 +46,8 @@ def compare_native_logits(engine, prompt, continuation):
                              max_abs_logit_difference=(verified-direct).abs().max().item(),
                              cache_identical=all(torch.equal(a.keys, b.keys) and torch.equal(a.values, b.values)
                                                  for a,b in zip(reference_cache.layers, grouped_cache.layers)))
-    return dict(proposal_ids=continuation, max_abs_logit_difference=(block-direct).abs().max().item(),
+    return dict(proposal_ids=continuation, prefill_tokens=inputs.size(1), first_decode_input=continuation[0],
+                max_abs_logit_difference=(block-direct).abs().max().item(),
                 total_variation_per_position=delta[0].tolist(),
                 greedy_disagreements=(block.argmax(-1) != direct.argmax(-1)).sum().item(),
                 changed_suffix=intervention, prefix_verification=grouped_check)

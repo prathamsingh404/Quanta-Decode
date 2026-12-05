@@ -1,0 +1,634 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "precision": "rowwise_w4a4",
+  "dtype": "float16",
+  "target": "21def0189f5705e2521767faed922f1f15e7d7db",
+  "draft": "77f1b168e219585646439073245fe87e56b3023e",
+  "dataset_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "projections": 72,
+  "max_new_tokens": 8,
+  "width": 4,
+  "dataset_offset": 192,
+  "runs": [
+    {
+      "prompt": "Tom plants 10 trees a year.  Every year he also chops down 2 trees a year.  He starts with 50 trees.  After 10 years 30% of the trees die.  How many trees does he have left?",
+      "prompt_tokens": 46,
+      "token_ids": [
+        220,
+        1374,
+        867,
+        7150,
+        466,
+        339,
+        423,
+        1364
+      ],
+      "completion": "  How many trees do he have left",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.0492342999932589
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.10754189999715891
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1594652999920072
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2118517999915639
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.26229529999545775
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3255337000009604
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.38932679999561515
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4462359000026481
+        }
+      ],
+      "seconds": 0.446311899999273,
+      "output_tokens_per_second": 17.924684508777453,
+      "route": "direct",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Tom plants 10 trees a year.  Every year he also chops down 2 trees a year.  He starts with 50 trees.  After 10 years 30% of the trees die.  How many trees does he have left?",
+      "prompt_tokens": 46,
+      "token_ids": [
+        220,
+        1374,
+        867,
+        7150,
+        466,
+        339,
+        423,
+        1364
+      ],
+      "completion": "  How many trees do he have left",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.23032119999697898
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.37663769999926444
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5456349000014598
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.686753799993312
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7864253000007011
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8582602999958908
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9107034999906318
+        }
+      ],
+      "seconds": 0.9107478999940213,
+      "output_tokens_per_second": 8.78398951021739,
+      "route": "fixed",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Tom plants 10 trees a year.  Every year he also chops down 2 trees a year.  He starts with 50 trees.  After 10 years 30% of the trees die.  How many trees does he have left?",
+      "prompt_tokens": 46,
+      "token_ids": [
+        220,
+        1374,
+        867,
+        7150,
+        466,
+        339,
+        423,
+        1364
+      ],
+      "completion": "  How many trees do he have left",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.05596540000018043,
+        "draft_seconds_per_token": null,
+        "selected_width": null
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.05638049999834038
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.09989610000047833
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.15203070000279695
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.22427669999888167
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.36588329999358393
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4552675000013551
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5321282999939285
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.587188999998034
+        }
+      ],
+      "seconds": 0.5872327999968547,
+      "output_tokens_per_second": 13.62321723180798,
+      "route": "adaptive",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Sue lives in a fun neighborhood.  One weekend, the neighbors decided to play a prank on Sue.  On Friday morning, the neighbors placed 18 pink plastic flamingos out on Sue's front yard.  On Saturday morning, the neighbors took back one third of the flamingos, painted them white, and put these newly painted white flamingos back out on Sue's front yard.  Then, on Sunday morning, they added another 18 pink plastic flamingos to the collection. At noon on Sunday, how many more pink plastic flamingos were out than white plastic flamingos?",
+      "prompt_tokens": 117,
+      "token_ids": [
+        220,
+        1550,
+        3321,
+        11,
+        26089,
+        338,
+        12020,
+        1718
+      ],
+      "completion": "  On Monday, Sue's neighbors took",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.23074119999364484
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3827287000021897
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5214165999932447
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.7063395000004675
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8633383999986108
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9845342000044184
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0573887999926228
+        }
+      ],
+      "seconds": 1.057434899994405,
+      "output_tokens_per_second": 7.5654775533154135,
+      "route": "fixed",
+      "prompt_index": 1,
+      "repeat": 0
+    },
+    {
+      "prompt": "Sue lives in a fun neighborhood.  One weekend, the neighbors decided to play a prank on Sue.  On Friday morning, the neighbors placed 18 pink plastic flamingos out on Sue's front yard.  On Saturday morning, the neighbors took back one third of the flamingos, painted them white, and put these newly painted white flamingos back out on Sue's front yard.  Then, on Sunday morning, they added another 18 pink plastic flamingos to the collection. At noon on Sunday, how many more pink plastic flamingos were out than white plastic flamingos?",
+      "prompt_tokens": 117,
+      "token_ids": [
+        220,
+        1550,
+        3321,
+        11,
+        26089,
+        338,
+        12020,
+        1718
+      ],
+      "completion": "  On Monday, Sue's neighbors took",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.07933129999825421,
+        "draft_seconds_per_token": null,
+        "selected_width": null
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.09673879999900237
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.19020009999803733
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2691287000052398
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.334732699993765
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5023900999949547
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6070403000048827
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.68199349999486
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.735789600003045
+        }
+      ],
+      "seconds": 0.7358883999986574,
+      "output_tokens_per_second": 10.871213624259596,
+      "route": "adaptive",
+      "prompt_index": 1,
+      "repeat": 0
+    },
+    {
+      "prompt": "Sue lives in a fun neighborhood.  One weekend, the neighbors decided to play a prank on Sue.  On Friday morning, the neighbors placed 18 pink plastic flamingos out on Sue's front yard.  On Saturday morning, the neighbors took back one third of the flamingos, painted them white, and put these newly painted white flamingos back out on Sue's front yard.  Then, on Sunday morning, they added another 18 pink plastic flamingos to the collection. At noon on Sunday, how many more pink plastic flamingos were out than white plastic flamingos?",
+      "prompt_tokens": 117,
+      "token_ids": [
+        220,
+        1550,
+        3321,
+        11,
+        26089,
+        338,
+        12020,
+        1718
+      ],
+      "completion": "  On Monday, Sue's neighbors took",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.062382000003708526
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.11515430000144988
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.17558589999680407
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2247712000098545
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2773855999985244
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.331195699996897
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3784150999999838
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.43282810000528116
+        }
+      ],
+      "seconds": 0.4328788999991957,
+      "output_tokens_per_second": 18.48091925943922,
+      "route": "direct",
+      "prompt_index": 1,
+      "repeat": 0
+    }
+  ],
+  "summary": [
+    {
+      "temperature": 0.0,
+      "route": "direct",
+      "requests": 2,
+      "tokens_per_second": 18.198552578152395,
+      "seconds": 0.8791907999984687,
+      "tokens": 16
+    },
+    {
+      "temperature": 0.0,
+      "route": "fixed",
+      "requests": 2,
+      "tokens_per_second": 8.129326198813487,
+      "seconds": 1.9681827999884263,
+      "tokens": 16
+    },
+    {
+      "temperature": 0.0,
+      "route": "adaptive",
+      "requests": 2,
+      "tokens_per_second": 12.092618574968242,
+      "seconds": 1.3231211999955121,
+      "tokens": 16
+    }
+  ],
+  "block_vs_single_row": [
+    {
+      "prompt_index": 0,
+      "proposal_ids": [
+        220,
+        1374,
+        867,
+        7150
+      ],
+      "prefill_tokens": 46,
+      "first_decode_input": 220,
+      "max_abs_logit_difference": 9.53125,
+      "total_variation_per_position": [
+        1.770902963471599e-05,
+        1.4851705145701999e-06,
+        0.22324755787849426,
+        0.16738015413284302
+      ],
+      "greedy_disagreements": 0,
+      "changed_suffix": {
+        "alternative_ids": [
+          13787,
+          6134,
+          838
+        ],
+        "first_logits_identical": true,
+        "first_max_abs_delta": 0.0,
+        "first_total_variation": 0.0
+      },
+      "prefix_verification": {
+        "logits_identical": true,
+        "max_abs_logit_difference": 0.0,
+        "cache_identical": true
+      },
+      "transformers_greedy_ids": [
+        220,
+        1374,
+        867,
+        7150,
+        466,
+        339,
+        423,
+        1364
+      ],
+      "matches_transformers": true
+    },
+    {
+      "prompt_index": 1,
+      "proposal_ids": [
+        220,
+        1550,
+        3321,
+        11
+      ],
+      "prefill_tokens": 117,
+      "first_decode_input": 220,
+      "max_abs_logit_difference": 0.015625,
+      "total_variation_per_position": [
+        1.496767708886182e-05,
+        1.100359258998651e-05,
+        3.0771166166232433e-06,
+        6.488864073617151e-06
+      ],
+      "greedy_disagreements": 0,
+      "changed_suffix": {
+        "alternative_ids": [
+          50,
+          518,
+          3160
+        ],
+        "first_logits_identical": true,
+        "first_max_abs_delta": 0.0,
+        "first_total_variation": 0.0
+      },
+      "prefix_verification": {
+        "logits_identical": true,
+        "max_abs_logit_difference": 0.0,
+        "cache_identical": true
+      },
+      "transformers_greedy_ids": [
+        220,
+        1550,
+        3321,
+        11,
+        26089,
+        338,
+        12020,
+        1718
+      ],
+      "matches_transformers": true
+    }
+  ],
+  "greedy_identical": true
+}

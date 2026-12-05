@@ -1,0 +1,3465 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "precision": "rowwise_w4a4",
+  "dtype": "float16",
+  "target": "21def0189f5705e2521767faed922f1f15e7d7db",
+  "draft": "77f1b168e219585646439073245fe87e56b3023e",
+  "dataset_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "projections": 72,
+  "max_new_tokens": 16,
+  "width": 4,
+  "dataset_offset": 64,
+  "runs": [
+    {
+      "prompt": "Sophia is thinking of taking a road trip in her car, and would like to know how far she can drive on a single tank of gas. She has traveled 100 miles since last filling her tank, and she needed to put in 4 gallons of gas to fill it up again. The owner's manual for her car says that her tank holds 12 gallons of gas. How many miles can Sophia drive on a single tank of gas?",
+      "prompt_tokens": 88,
+      "token_ids": [
+        198,
+        198,
+        50,
+        2522,
+        544,
+        318,
+        3612,
+        326,
+        673,
+        460,
+        3708,
+        319,
+        21408,
+        13,
+        39953,
+        6834
+      ],
+      "completion": "\n\nSophia is thinking that she can drive on gasoline. Sophia thinks",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.060456799998064525
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.11156730000220705
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.17239430000336142
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.23924410000472562
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.298839200004295
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3579745000024559
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.41612610000447603
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.48511790000338806
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5410891999999876
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5945056999989902
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6464292000018759
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7043617000017548
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7603644999981043
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8070202000017161
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8588339999987511
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.909255899998243
+        }
+      ],
+      "seconds": 0.9094458000035957,
+      "output_tokens_per_second": 17.593131993062965,
+      "route": "direct",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Sophia is thinking of taking a road trip in her car, and would like to know how far she can drive on a single tank of gas. She has traveled 100 miles since last filling her tank, and she needed to put in 4 gallons of gas to fill it up again. The owner's manual for her car says that her tank holds 12 gallons of gas. How many miles can Sophia drive on a single tank of gas?",
+      "prompt_tokens": 88,
+      "token_ids": [
+        198,
+        198,
+        50,
+        2522,
+        544,
+        318,
+        3612,
+        326,
+        673,
+        460,
+        3708,
+        319,
+        21408,
+        13,
+        39953,
+        6834
+      ],
+      "completion": "\n\nSophia is thinking that she can drive on gasoline. Sophia thinks",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 4,
+          "emitted": 5,
+          "ready_seconds": 0.21246509999764385
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3951133000009577
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5688902999972925
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7287988999960362
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.8938720999940415
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0582206999970367
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2370277000009082
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.363333999994211
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.4821651999955066
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5697699000011198
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.6177160000006552
+        }
+      ],
+      "seconds": 1.6177637000000686,
+      "output_tokens_per_second": 9.890195953833876,
+      "route": "fixed",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Sophia is thinking of taking a road trip in her car, and would like to know how far she can drive on a single tank of gas. She has traveled 100 miles since last filling her tank, and she needed to put in 4 gallons of gas to fill it up again. The owner's manual for her car says that her tank holds 12 gallons of gas. How many miles can Sophia drive on a single tank of gas?",
+      "prompt_tokens": 88,
+      "token_ids": [
+        198,
+        198,
+        50,
+        2522,
+        544,
+        318,
+        3612,
+        326,
+        673,
+        460,
+        3708,
+        319,
+        21408,
+        13,
+        39953,
+        6834
+      ],
+      "completion": "\n\nSophia is thinking that she can drive on gasoline. Sophia thinks",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.05697086666623363,
+        "draft_seconds_per_token": 0.1593416249997972,
+        "selected_width": 0
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.05691300000034971
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.11392260000138776
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.17035960000066552
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2278255999990506
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.40696150000439957
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5733978999996907
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7329142000016873
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.0443280000035884
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1131164000034914
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1845223999989685
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2474785000013071
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3119491000034031
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3847028000018327
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.4514542000033543
+        }
+      ],
+      "seconds": 1.4515170000013313,
+      "output_tokens_per_second": 11.022950471806617,
+      "route": "adaptive",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Jim spends 2 hours watching TV and then decides to go to bed and reads for half as long.  He does this 3 times a week.  How many hours does he spend on TV and reading in 4 weeks?",
+      "prompt_tokens": 44,
+      "token_ids": [
+        220,
+        1374,
+        867,
+        2250,
+        857,
+        339,
+        4341,
+        3555,
+        31557,
+        13,
+        220,
+        8314,
+        339,
+        4341,
+        319,
+        3195
+      ],
+      "completion": "  How many hours does he spend reading tv.  Does he spend on TV",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.24244159999943804
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3921956999984104
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5552881999974488
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7216935999967973
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8865952999985893
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0454475000005914
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2049912000002223
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.388356899995415
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 1.5525452000001678
+        },
+        {
+          "proposed": 3,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.6850665000019944
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.7728386000017053
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.8398881999964942
+        }
+      ],
+      "seconds": 1.8399322999975993,
+      "output_tokens_per_second": 8.695972128985874,
+      "route": "fixed",
+      "prompt_index": 1,
+      "repeat": 0
+    },
+    {
+      "prompt": "Jim spends 2 hours watching TV and then decides to go to bed and reads for half as long.  He does this 3 times a week.  How many hours does he spend on TV and reading in 4 weeks?",
+      "prompt_tokens": 44,
+      "token_ids": [
+        220,
+        1374,
+        867,
+        2250,
+        857,
+        339,
+        4341,
+        3555,
+        31557,
+        13,
+        220,
+        8314,
+        339,
+        4341,
+        319,
+        3195
+      ],
+      "completion": "  How many hours does he spend reading tv.  Does he spend on TV",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.05880770000173167,
+        "draft_seconds_per_token": 0.16568403333318807,
+        "selected_width": 0
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.0524712999977055
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.10552759999700356
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1696338999972795
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2288944000029005
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.39398200000141514
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.554975099999865
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7259121999959461
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8910341000009794
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9570739999981015
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0154971000010846
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0693966999970144
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1217003999990993
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1852717000001576
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2404177999997046
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2863699000008637
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3508741999976337
+        }
+      ],
+      "seconds": 1.3509474000020418,
+      "output_tokens_per_second": 11.84354031842825,
+      "route": "adaptive",
+      "prompt_index": 1,
+      "repeat": 0
+    },
+    {
+      "prompt": "Jim spends 2 hours watching TV and then decides to go to bed and reads for half as long.  He does this 3 times a week.  How many hours does he spend on TV and reading in 4 weeks?",
+      "prompt_tokens": 44,
+      "token_ids": [
+        220,
+        1374,
+        867,
+        2250,
+        857,
+        339,
+        4341,
+        3555,
+        31557,
+        13,
+        220,
+        8314,
+        339,
+        4341,
+        319,
+        3195
+      ],
+      "completion": "  How many hours does he spend reading tv.  Does he spend on TV",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.05971760000102222
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.11610259999724803
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1730561000003945
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.22693720000097528
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.28378199999860954
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3453674999982468
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.40336190000380157
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.45652220000192756
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5070810000033816
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5719328999985009
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6324395999981789
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7048942000037641
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7555025000037858
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8110346000030404
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.889031899998372
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9435252999974182
+        }
+      ],
+      "seconds": 0.9435714999999618,
+      "output_tokens_per_second": 16.956849586915933,
+      "route": "direct",
+      "prompt_index": 1,
+      "repeat": 0
+    },
+    {
+      "prompt": "There are four schools competing at a basketball tournament. Each school has sent a girls\u2019 basketball team and a boys\u2019 basketball team and each team has 5 players each. Each school has also sent a coach for each team. In total, how many people have all of the schools sent?",
+      "prompt_tokens": 59,
+      "token_ids": [
+        198,
+        198,
+        464,
+        1271,
+        286,
+        4266,
+        1908,
+        318,
+        604,
+        4266,
+        13,
+        5501,
+        1524,
+        468,
+        1908,
+        257
+      ],
+      "completion": "\n\nThe number of schools sent is 4 schools. Each school has sent a",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.058082766665999465,
+        "draft_seconds_per_token": 0.17027593333235322,
+        "selected_width": 0
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 2,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.048598500005027745
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.09880490000068676
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.16582259999995586
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.22284680000302615
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3728333000035491
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5541612000015448
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7234919000038644
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8836611000006087
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9406754000010551
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9866825999997673
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0434393000032287
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.098189000003913
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1670632000023033
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2179735000026994
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2790025000067544
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3400218000024324
+        }
+      ],
+      "seconds": 1.3400667000023532,
+      "output_tokens_per_second": 11.939704195300058,
+      "route": "adaptive",
+      "prompt_index": 2,
+      "repeat": 0
+    },
+    {
+      "prompt": "There are four schools competing at a basketball tournament. Each school has sent a girls\u2019 basketball team and a boys\u2019 basketball team and each team has 5 players each. Each school has also sent a coach for each team. In total, how many people have all of the schools sent?",
+      "prompt_tokens": 59,
+      "token_ids": [
+        198,
+        198,
+        464,
+        1271,
+        286,
+        4266,
+        1908,
+        318,
+        604,
+        4266,
+        13,
+        5501,
+        1524,
+        468,
+        1908,
+        257
+      ],
+      "completion": "\n\nThe number of schools sent is 4 schools. Each school has sent a",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 2,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.062068100000033155
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.11069750000024214
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.16621939999458846
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.23043540000071516
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.28818199999659555
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.34436160000041127
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.39659019999817247
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4526745999974082
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5045486999952118
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5632469999982277
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6188130999944406
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6736477999947965
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7281973999997717
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7819068999961019
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8446459999977378
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9205213999957778
+        }
+      ],
+      "seconds": 0.9205622999943444,
+      "output_tokens_per_second": 17.380681351059344,
+      "route": "direct",
+      "prompt_index": 2,
+      "repeat": 0
+    },
+    {
+      "prompt": "There are four schools competing at a basketball tournament. Each school has sent a girls\u2019 basketball team and a boys\u2019 basketball team and each team has 5 players each. Each school has also sent a coach for each team. In total, how many people have all of the schools sent?",
+      "prompt_tokens": 59,
+      "token_ids": [
+        198,
+        198,
+        464,
+        1271,
+        286,
+        4266,
+        1908,
+        318,
+        604,
+        4266,
+        13,
+        5501,
+        1524,
+        468,
+        1908,
+        257
+      ],
+      "completion": "\n\nThe number of schools sent is 4 schools. Each school has sent a",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 2,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 0.2096566000036546
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.37388780000037514
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5436146000065492
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6968800000031479
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8789103000017349
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.024855200004822
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1867866000029608
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.33806480000203
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5035852000000887
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.681112000005669
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.8341942000042764
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.9659622000035597
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.067367900002864
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.1507987000004505
+        }
+      ],
+      "seconds": 2.150841400005447,
+      "output_tokens_per_second": 7.4389492409619224,
+      "route": "fixed",
+      "prompt_index": 2,
+      "repeat": 0
+    },
+    {
+      "prompt": "A treasure hunter found a buried treasure chest filled with gems. There were 175 diamonds, 35 fewer rubies than diamonds, and twice the number of emeralds than the rubies.   How many of the gems were there in the chest?",
+      "prompt_tokens": 50,
+      "token_ids": [
+        220,
+        220,
+        220,
+        1374,
+        867,
+        23685,
+        547,
+        612,
+        30,
+        220,
+        220,
+        220,
+        1374,
+        867,
+        23685,
+        547
+      ],
+      "completion": "    How many gems were there?    How many gems were",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 3,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.07680170000094222
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1297130000020843
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.22083950000524055
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.28683980000641895
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3603084000060335
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.42998150000494206
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5221457000006922
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5924435000051744
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6718088000052376
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7425239000003785
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.828091499999573
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.897336300004099
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9554981000037515
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.033277900001849
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.128608200000599
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1921537000016542
+        }
+      ],
+      "seconds": 1.1921957000013208,
+      "output_tokens_per_second": 13.420615424113905,
+      "route": "direct",
+      "prompt_index": 3,
+      "repeat": 0
+    },
+    {
+      "prompt": "A treasure hunter found a buried treasure chest filled with gems. There were 175 diamonds, 35 fewer rubies than diamonds, and twice the number of emeralds than the rubies.   How many of the gems were there in the chest?",
+      "prompt_tokens": 50,
+      "token_ids": [
+        220,
+        220,
+        220,
+        1374,
+        867,
+        23685,
+        547,
+        612,
+        30,
+        220,
+        220,
+        220,
+        1374,
+        867,
+        23685,
+        547
+      ],
+      "completion": "    How many gems were there?    How many gems were",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 3,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.3151496000064071
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5307868000018061
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7086278000060702
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8786486000026343
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0577197000020533
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.260688400005165
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.4632804000066244
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.6275639000014053
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.7774500000014086
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.9385478000040166
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.0612632000047597
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.188076900005399
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.3058091000057175
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.3536866000067675
+        }
+      ],
+      "seconds": 2.353728800000681,
+      "output_tokens_per_second": 6.797724529688964,
+      "route": "fixed",
+      "prompt_index": 3,
+      "repeat": 0
+    },
+    {
+      "prompt": "A treasure hunter found a buried treasure chest filled with gems. There were 175 diamonds, 35 fewer rubies than diamonds, and twice the number of emeralds than the rubies.   How many of the gems were there in the chest?",
+      "prompt_tokens": 50,
+      "token_ids": [
+        220,
+        220,
+        220,
+        1374,
+        867,
+        23685,
+        547,
+        612,
+        30,
+        220,
+        220,
+        220,
+        1374,
+        867,
+        23685,
+        547
+      ],
+      "completion": "    How many gems were there?    How many gems were",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.052312933335391186,
+        "draft_seconds_per_token": 0.16449916666654948,
+        "selected_width": 0
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 3,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.06133629999385448
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.11747339999419637
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1645000999997137
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.21827510000002803
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3716786999939359
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5192037999950117
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6834302999995998
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8651761999935843
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9194870999999694
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9724171999987448
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0245755999931134
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0878165999965859
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1446593000000576
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2004316999955336
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2523060999956215
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.305676999996649
+        }
+      ],
+      "seconds": 1.305719500000123,
+      "output_tokens_per_second": 12.253780386980889,
+      "route": "adaptive",
+      "prompt_index": 3,
+      "repeat": 0
+    },
+    {
+      "prompt": "Sophia is thinking of taking a road trip in her car, and would like to know how far she can drive on a single tank of gas. She has traveled 100 miles since last filling her tank, and she needed to put in 4 gallons of gas to fill it up again. The owner's manual for her car says that her tank holds 12 gallons of gas. How many miles can Sophia drive on a single tank of gas?",
+      "prompt_tokens": 88,
+      "token_ids": [
+        1374,
+        14351,
+        815,
+        673,
+        3708,
+        319,
+        257,
+        2060,
+        6873,
+        286,
+        3623,
+        351,
+        13957,
+        30,
+        843,
+        422
+      ],
+      "completion": " How accurately should she drive on a single tank of gas with regards? And from",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.05542789999890374
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.12673459999496117
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.20032839999475982
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.28146149999520276
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3476219000003766
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.425592499996128
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5028510999982245
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.579101699993771
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6566797999985283
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7416587999978219
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8219435999999405
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8871328999957768
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9523694999952568
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.027580299996771
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0976995999953942
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1784642999991775
+        }
+      ],
+      "seconds": 1.178508699995291,
+      "output_tokens_per_second": 13.576480173683853,
+      "route": "direct",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Sophia is thinking of taking a road trip in her car, and would like to know how far she can drive on a single tank of gas. She has traveled 100 miles since last filling her tank, and she needed to put in 4 gallons of gas to fill it up again. The owner's manual for her car says that her tank holds 12 gallons of gas. How many miles can Sophia drive on a single tank of gas?",
+      "prompt_tokens": 88,
+      "token_ids": [
+        1374,
+        1290,
+        857,
+        673,
+        32621,
+        30,
+        198,
+        3347,
+        1807,
+        607,
+        6873,
+        10783,
+        284,
+        307,
+        5901,
+        422
+      ],
+      "completion": " How far does she messed?\nShe thought her tank ought to be filled from",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2659172999992734
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4791149999946356
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6573704999973415
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8154178999975557
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9701070000010077
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1205375999998068
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.265783899994858
+        },
+        {
+          "proposed": 4,
+          "accepted": 3,
+          "emitted": 4,
+          "ready_seconds": 1.4068593999982113
+        },
+        {
+          "proposed": 3,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 1.5486209000009694
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.6232104000009713
+        }
+      ],
+      "seconds": 1.6232708999959868,
+      "output_tokens_per_second": 9.856641919743375,
+      "route": "fixed",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Sophia is thinking of taking a road trip in her car, and would like to know how far she can drive on a single tank of gas. She has traveled 100 miles since last filling her tank, and she needed to put in 4 gallons of gas to fill it up again. The owner's manual for her car says that her tank holds 12 gallons of gas. How many miles can Sophia drive on a single tank of gas?",
+      "prompt_tokens": 88,
+      "token_ids": [
+        1374,
+        14351,
+        815,
+        673,
+        3708,
+        607,
+        29019,
+        290,
+        3113,
+        25039,
+        377,
+        364,
+        13,
+        29630,
+        5390,
+        17151
+      ],
+      "completion": " How accurately should she drive her pumps and engine hydraulers. HOW TO GET",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.05512516666688801,
+        "draft_seconds_per_token": 0.09468095999909565,
+        "selected_width": 0
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 0,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.08245639999950072
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.14457820000097854
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.19229360000463203
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.24783190000016475
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4335867000045255
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.5821762000050512
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.7410739000042668
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9069915000000037
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9654755000010482
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0253567000036128
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0788590000011027
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.13095869999961
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1976525000063702
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2581578000026639
+        }
+      ],
+      "seconds": 1.2582029000041075,
+      "output_tokens_per_second": 12.716549930021435,
+      "route": "adaptive",
+      "prompt_index": 0,
+      "repeat": 0
+    },
+    {
+      "prompt": "Jim spends 2 hours watching TV and then decides to go to bed and reads for half as long.  He does this 3 times a week.  How many hours does he spend on TV and reading in 4 weeks?",
+      "prompt_tokens": 44,
+      "token_ids": [
+        13,
+        220,
+        10028,
+        284,
+        3555,
+        319,
+        3555,
+        416,
+        3555,
+        13,
+        220,
+        220,
+        220,
+        220,
+        220,
+        7547
+      ],
+      "completion": ".  Move to reading on reading by reading.      Live",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.26296029999502935
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.43643319999682717
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6444396999941091
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8716347999943537
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1195532999990974
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3594301999983145
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5752811999991536
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.7923012999963248
+        },
+        {
+          "proposed": 4,
+          "accepted": 2,
+          "emitted": 3,
+          "ready_seconds": 1.946974999998929
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.084389799994824
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.1842061999996076
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.266882699994312
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.331875600000785
+        }
+      ],
+      "seconds": 2.331916999995883,
+      "output_tokens_per_second": 6.861307670911207,
+      "route": "fixed",
+      "prompt_index": 1,
+      "repeat": 0
+    },
+    {
+      "prompt": "Jim spends 2 hours watching TV and then decides to go to bed and reads for half as long.  He does this 3 times a week.  How many hours does he spend on TV and reading in 4 weeks?",
+      "prompt_tokens": 44,
+      "token_ids": [
+        13896,
+        10185,
+        3228,
+        220,
+        13896,
+        10185,
+        13896,
+        10185,
+        10185,
+        10185,
+        3228,
+        10185,
+        198,
+        198,
+        11242,
+        603
+      ],
+      "completion": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\nDetail",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.05982106666730639,
+        "draft_seconds_per_token": 0.15138006666772222,
+        "selected_width": 0
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.04790119999961462
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.09800569999788422
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1546749999979511
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2273644000015338
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.38898540000081994
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5521885999987717
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6990932999979123
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8431256000039866
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8935992999977316
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9567229000022053
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0146400000012363
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.072628399997484
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.124973800004227
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1817033999977866
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2334311000013258
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2832052000012482
+        }
+      ],
+      "seconds": 1.2832720000005793,
+      "output_tokens_per_second": 12.468128346907575,
+      "route": "adaptive",
+      "prompt_index": 1,
+      "repeat": 0
+    },
+    {
+      "prompt": "Jim spends 2 hours watching TV and then decides to go to bed and reads for half as long.  He does this 3 times a week.  How many hours does he spend on TV and reading in 4 weeks?",
+      "prompt_tokens": 44,
+      "token_ids": [
+        13896,
+        10185,
+        3228,
+        220,
+        13896,
+        3228,
+        10185,
+        4222,
+        3548,
+        3228,
+        3548,
+        37160,
+        3228,
+        50184,
+        3228,
+        3228
+      ],
+      "completion": "!!!!!!!!!!!!!!!!!! Please??!!??!!\"!!!!!!!!!!!",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 1,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.052133899996988475
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.10445459999755258
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.15235560000292026
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.21373769999627257
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.271621400002914
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3175963999965461
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3799347000021953
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4383603000023868
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5010847000012291
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5460051999980351
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.602068699998199
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.659892800002126
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7086112999968464
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7717647000026773
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.826212799998757
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8839162000003853
+        }
+      ],
+      "seconds": 0.8839710999964154,
+      "output_tokens_per_second": 18.10013924670714,
+      "route": "direct",
+      "prompt_index": 1,
+      "repeat": 0
+    },
+    {
+      "prompt": "There are four schools competing at a basketball tournament. Each school has sent a girls\u2019 basketball team and a boys\u2019 basketball team and each team has 5 players each. Each school has also sent a coach for each team. In total, how many people have all of the schools sent?",
+      "prompt_tokens": 59,
+      "token_ids": [
+        8734,
+        428,
+        29595,
+        784,
+        1909,
+        2444,
+        13,
+        8734,
+        29595,
+        29595,
+        784,
+        1909,
+        3012,
+        30437,
+        20740,
+        198
+      ],
+      "completion": " Share this Reporting \u2013 today students. Share Reporting Reporting \u2013 today Google Analytics ].\n",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.051461566666451596,
+        "draft_seconds_per_token": 0.16383883333279906,
+        "selected_width": 0
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 2,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.05468020000262186
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.10628210000140825
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1532673000037903
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.20906490000197664
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.37605120000080206
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5424595000004047
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7163719000018318
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8675676999991992
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9424225000038859
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.998140700001386
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0524815000026138
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1150504000033834
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1832825000019511
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2419221000018297
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3024880000011763
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.354189600002428
+        }
+      ],
+      "seconds": 1.354229700002179,
+      "output_tokens_per_second": 11.814834662077088,
+      "route": "adaptive",
+      "prompt_index": 2,
+      "repeat": 0
+    },
+    {
+      "prompt": "There are four schools competing at a basketball tournament. Each school has sent a girls\u2019 basketball team and a boys\u2019 basketball team and each team has 5 players each. Each school has also sent a coach for each team. In total, how many people have all of the schools sent?",
+      "prompt_tokens": 59,
+      "token_ids": [
+        8734,
+        428,
+        29595,
+        784,
+        604,
+        10753,
+        320,
+        1154,
+        902,
+        784,
+        49688,
+        23449,
+        10619,
+        10619,
+        10619,
+        48451
+      ],
+      "completion": " Share this Reporting \u2013 4 oversimplements \u2013 BASE DEFENDENDENDSPEC",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 2,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.05794439999590395
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.10714319999533473
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.15743169999768725
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2268197000012151
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2891258999952697
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3346851999958744
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.38830749999760883
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.44622199999867007
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5092203999956837
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5600792999975965
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6241546999954153
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6824431999993976
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7268588000006275
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7767858000006527
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8429087999975309
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9068083999954979
+        }
+      ],
+      "seconds": 0.9068456999957561,
+      "output_tokens_per_second": 17.643574866236754,
+      "route": "direct",
+      "prompt_index": 2,
+      "repeat": 0
+    },
+    {
+      "prompt": "There are four schools competing at a basketball tournament. Each school has sent a girls\u2019 basketball team and a boys\u2019 basketball team and each team has 5 players each. Each school has also sent a coach for each team. In total, how many people have all of the schools sent?",
+      "prompt_tokens": 59,
+      "token_ids": [
+        1867,
+        750,
+        484,
+        3758,
+        30,
+        3497,
+        33415,
+        14947,
+        274,
+        13,
+        6914,
+        15698,
+        50256
+      ],
+      "completion": " What did they send? Getomsday impresses. Click HERE",
+      "finish_reason": "stop",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 2,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.21792859999550274
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4109055999942939
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.5498637999990024
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7271875000005821
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8775048999959836
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0222906999988481
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.212938500000746
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3591213999970932
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.5257179999971413
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.7072162999975262
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.8347136000011233
+        }
+      ],
+      "seconds": 1.8347386999957962,
+      "output_tokens_per_second": 7.085477621434478,
+      "route": "fixed",
+      "prompt_index": 2,
+      "repeat": 0
+    },
+    {
+      "prompt": "A treasure hunter found a buried treasure chest filled with gems. There were 175 diamonds, 35 fewer rubies than diamonds, and twice the number of emeralds than the rubies.   How many of the gems were there in the chest?",
+      "prompt_tokens": 50,
+      "token_ids": [
+        198,
+        6090,
+        345,
+        1064,
+        262,
+        23685,
+        13,
+        4149,
+        352,
+        301,
+        1110,
+        13,
+        32,
+        46186,
+        42503,
+        13
+      ],
+      "completion": "\nCan you find the gems. Read 1st day.A furthereset.",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 3,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.06466839999484364
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.11681789999420289
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1970281999965664
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2525026000002981
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.29857159999664873
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3521699999982957
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4072853999969084
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4625116999959573
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5143909999969765
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5823132000004989
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6445509999975911
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6924413999950048
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7553626999942935
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8180519999950775
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8759317999938503
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9245450999951572
+        }
+      ],
+      "seconds": 0.9245890999955009,
+      "output_tokens_per_second": 17.30498445209646,
+      "route": "direct",
+      "prompt_index": 3,
+      "repeat": 0
+    },
+    {
+      "prompt": "A treasure hunter found a buried treasure chest filled with gems. There were 175 diamonds, 35 fewer rubies than diamonds, and twice the number of emeralds than the rubies.   How many of the gems were there in the chest?",
+      "prompt_tokens": 50,
+      "token_ids": [
+        220,
+        34877,
+        837,
+        26542,
+        7224,
+        257,
+        15291,
+        287,
+        30314,
+        68,
+        11,
+        2641,
+        340,
+        338,
+        1438,
+        11898
+      ],
+      "completion": " etsy, Diane sees a diamond in LOTe, inside it's name disk",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 3,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.19956430000456749
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3611287000021548
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5224800000069081
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6825842000034754
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8383898000029149
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.9841244000053848
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1651187000024947
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3539882000040961
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5263263000015286
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.7116679000027943
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.8608766000033938
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.9682358999998542
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.0508551000020816
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.1039625000048545
+        }
+      ],
+      "seconds": 2.104003200001898,
+      "output_tokens_per_second": 7.6045511717784295,
+      "route": "fixed",
+      "prompt_index": 3,
+      "repeat": 0
+    },
+    {
+      "prompt": "A treasure hunter found a buried treasure chest filled with gems. There were 175 diamonds, 35 fewer rubies than diamonds, and twice the number of emeralds than the rubies.   How many of the gems were there in the chest?",
+      "prompt_tokens": 50,
+      "token_ids": [
+        198,
+        6090,
+        345,
+        1064,
+        606,
+        757,
+        13,
+        198,
+        198,
+        32,
+        25,
+        10449,
+        345,
+        13,
+        6952,
+        40716
+      ],
+      "completion": "\nCan you find them again.\n\nA:Thank you. Thankthank",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": {
+        "direct_seconds_per_token": 0.062032566665341925,
+        "draft_seconds_per_token": 0.2691897666663863,
+        "selected_width": 0
+      },
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.8,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 3,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.05298330000368878
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.12865620000229683
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.17886880000150995
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.23908099999971455
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.4000908000016352
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5627139999996871
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8636916000032215
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.207660100000794
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.331874000003154
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.4703888000003644
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.6126692000034382
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.758928499999456
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.856373499998881
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.9317249000014272
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.017926400003489
+        }
+      ],
+      "seconds": 2.017982299999858,
+      "output_tokens_per_second": 7.928711763230593,
+      "route": "adaptive",
+      "prompt_index": 3,
+      "repeat": 0
+    }
+  ],
+  "summary": [
+    {
+      "temperature": 0.0,
+      "route": "direct",
+      "requests": 4,
+      "tokens_per_second": 16.138080238689405,
+      "seconds": 3.9657752999992226,
+      "tokens": 64
+    },
+    {
+      "temperature": 0.0,
+      "route": "fixed",
+      "requests": 4,
+      "tokens_per_second": 8.037912623414861,
+      "seconds": 7.962266200003796,
+      "tokens": 64
+    },
+    {
+      "temperature": 0.0,
+      "route": "adaptive",
+      "requests": 4,
+      "tokens_per_second": 11.746889909933895,
+      "seconds": 5.448250600005849,
+      "tokens": 64
+    },
+    {
+      "temperature": 0.8,
+      "route": "direct",
+      "requests": 4,
+      "tokens_per_second": 16.435902318011806,
+      "seconds": 3.8939145999829634,
+      "tokens": 64
+    },
+    {
+      "temperature": 0.8,
+      "route": "fixed",
+      "requests": 4,
+      "tokens_per_second": 7.727456608504505,
+      "seconds": 7.893929799989564,
+      "tokens": 61
+    },
+    {
+      "temperature": 0.8,
+      "route": "adaptive",
+      "requests": 4,
+      "tokens_per_second": 10.822351788683171,
+      "seconds": 5.913686900006724,
+      "tokens": 64
+    }
+  ],
+  "block_vs_single_row": [
+    {
+      "prompt_index": 0,
+      "proposal_ids": [
+        198,
+        198,
+        50,
+        2522
+      ],
+      "max_abs_logit_difference": 0.015625,
+      "total_variation_per_position": [
+        6.1433233895513695e-06,
+        6.103415216784924e-06,
+        1.834800059441477e-05,
+        7.392849056486739e-06,
+        1.94971416789258e-08
+      ],
+      "greedy_disagreements": 0,
+      "changed_suffix": {
+        "alternative_ids": [
+          50,
+          2522,
+          544,
+          318
+        ],
+        "first_logits_identical": true,
+        "first_max_abs_delta": 0.0,
+        "first_total_variation": 0.0
+      },
+      "prefix_verification": {
+        "logits_identical": true,
+        "max_abs_logit_difference": 0.0,
+        "cache_identical": true
+      },
+      "transformers_greedy_ids": [
+        198,
+        198,
+        50,
+        2522,
+        544,
+        318,
+        3612,
+        326,
+        673,
+        460,
+        3708,
+        319,
+        21408,
+        13,
+        39953,
+        6834
+      ],
+      "matches_transformers": true
+    },
+    {
+      "prompt_index": 1,
+      "proposal_ids": [
+        220,
+        1374,
+        867,
+        2250
+      ],
+      "max_abs_logit_difference": 11.8515625,
+      "total_variation_per_position": [
+        1.7042126273736358e-05,
+        2.15761083381949e-05,
+        2.2318185983749572e-06,
+        0.33372223377227783,
+        0.12999936938285828
+      ],
+      "greedy_disagreements": 1,
+      "changed_suffix": {
+        "alternative_ids": [
+          18050,
+          16887,
+          362,
+          2250
+        ],
+        "first_logits_identical": true,
+        "first_max_abs_delta": 0.0,
+        "first_total_variation": 0.0
+      },
+      "prefix_verification": {
+        "logits_identical": true,
+        "max_abs_logit_difference": 0.0,
+        "cache_identical": true
+      },
+      "transformers_greedy_ids": [
+        220,
+        1374,
+        867,
+        2250,
+        857,
+        339,
+        4341,
+        3555,
+        31557,
+        13,
+        220,
+        8314,
+        339,
+        4341,
+        319,
+        3195
+      ],
+      "matches_transformers": true
+    },
+    {
+      "prompt_index": 2,
+      "proposal_ids": [
+        198,
+        198,
+        464,
+        1271
+      ],
+      "max_abs_logit_difference": 9.0859375,
+      "total_variation_per_position": [
+        8.796807378530502e-06,
+        1.808997694752179e-05,
+        2.3813208827050403e-05,
+        0.3422001600265503,
+        0.13375477492809296
+      ],
+      "greedy_disagreements": 1,
+      "changed_suffix": {
+        "alternative_ids": [
+          1858,
+          389,
+          1440,
+          4266
+        ],
+        "first_logits_identical": true,
+        "first_max_abs_delta": 0.0,
+        "first_total_variation": 0.0
+      },
+      "prefix_verification": {
+        "logits_identical": true,
+        "max_abs_logit_difference": 0.0,
+        "cache_identical": true
+      },
+      "transformers_greedy_ids": [
+        198,
+        198,
+        464,
+        1271,
+        286,
+        4266,
+        1908,
+        318,
+        604,
+        4266,
+        13,
+        5501,
+        1524,
+        468,
+        1908,
+        257
+      ],
+      "matches_transformers": true
+    },
+    {
+      "prompt_index": 3,
+      "proposal_ids": [
+        220,
+        220,
+        220,
+        1374
+      ],
+      "max_abs_logit_difference": 0.015625,
+      "total_variation_per_position": [
+        1.0426766493765172e-05,
+        1.4569919585483149e-05,
+        2.1932768504484557e-05,
+        3.26504377881065e-05,
+        1.4709583240346547e-07
+      ],
+      "greedy_disagreements": 0,
+      "changed_suffix": {
+        "alternative_ids": [
+          32,
+          14068,
+          19177,
+          1043
+        ],
+        "first_logits_identical": true,
+        "first_max_abs_delta": 0.0,
+        "first_total_variation": 0.0
+      },
+      "prefix_verification": {
+        "logits_identical": true,
+        "max_abs_logit_difference": 0.0,
+        "cache_identical": true
+      },
+      "transformers_greedy_ids": [
+        220,
+        220,
+        220,
+        1374,
+        867,
+        23685,
+        547,
+        612,
+        30,
+        220,
+        220,
+        220,
+        1374,
+        867,
+        23685,
+        547
+      ],
+      "matches_transformers": true
+    }
+  ],
+  "greedy_identical": true
+}

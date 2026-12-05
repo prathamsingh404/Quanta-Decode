@@ -1,6 +1,9 @@
 {
   "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
   "format_checkpoint": "PASS",
+  "format_checkpoint_policy": "min_error_neighbors",
+  "original_absmax_gaussian_sqnr_db": 20.42575825468401,
+  "original_absmax_reaches_sqnr_target": false,
   "greedy_token_agreement": 1.0,
   "greedy_sample_complete": true,
   "zero_budget_identical": true,
