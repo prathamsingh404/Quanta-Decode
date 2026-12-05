@@ -2,6 +2,8 @@
 
 Quanta-Decode runs text generation on a Windows NVIDIA GPU using a trained target model, a trained draft model, packed NVFP4 decoder weights and speculative verification. It includes a command line, a local HTTP service and reproducible GPU and model benchmarks. The verified device is an 8 GB GeForce RTX 5050 Laptop GPU (SM120), driver 621.40. The inference engine uses Transformers and PyTorch.
 
+The latest study found that changing four future tokens changed an earlier prediction and its cached state in all 48 tensor-wide FP4 model–question cases. Replaying the original activation scales removed the effect in all 48. In a separate serving comparison, two drafts trained against the deployed quantized target achieved 7.46–7.63 tokens/s, the original draft reached 7.69, and the same target alone reached 16.33. The evidence supports the correctness diagnostic. A serving speedup remains open. [Research report, prior art and reproduction commands](RESEARCH.md)
+
 ## Run a model
 
 From the repository root in PowerShell, install the CUDA build of PyTorch first. The recorded environment used Python 3.13.15, PyTorch 2.13.0+cu130, CUDA 13.0 NVRTC, CUDA bindings 13.5.0, Transformers 4.57.6 and triton-windows 3.9.0.post30. CUDA headers come from the NVIDIA runtime package. The default build compiles the GEMV on first use using NVRTC. Initial model loading, weight packing, Triton compilation and shape calibration can take substantially longer than subsequent requests.
