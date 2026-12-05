@@ -1,0 +1,1700 @@
+{
+  "target": "21def0189f5705e2521767faed922f1f15e7d7db",
+  "draft": "77f1b168e219585646439073245fe87e56b3023e",
+  "trained": "TinyStories-gptneo-rowwise-seed109-v1",
+  "trained_weights": {
+    "model.safetensors": "acce4b9db27acf21a074d9802d619c5a87218b51935803f3ad253cddf824f67f"
+  },
+  "packed_layers": 72,
+  "dataset_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "dtype": "float16",
+  "width": 4,
+  "max_new_tokens": 16,
+  "temperature": 0.0,
+  "runs": [
+    {
+      "prompt": "Harry slept 9 hours last night. His friend James slept only 2/3 of what Harry slept. How many more hours did Harry sleep than James?",
+      "prompt_tokens": 30,
+      "token_ids": [
+        1374,
+        867,
+        517,
+        2250,
+        750,
+        3700,
+        21256,
+        30,
+        1374,
+        867,
+        517,
+        750,
+        3700,
+        21256,
+        30,
+        1374
+      ],
+      "completion": " How many more hours did James slept? How many more did James slept? How",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 419,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.06229710000479827
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.13236029999825405
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.18628249999892432
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.24923280000075465
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.326962300001469
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4029681000029086
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4740682000046945
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5508319000000483
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.620966700000281
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6943639000019175
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7613125999996555
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8213155999983428
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.877938700003142
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.943952800000261
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0188756999996258
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0959924999988289
+        }
+      ],
+      "seconds": 1.0960720000002766,
+      "output_tokens_per_second": 14.597581180794657,
+      "route": "direct",
+      "source_row": 96,
+      "repeat": 0
+    },
+    {
+      "prompt": "Harry slept 9 hours last night. His friend James slept only 2/3 of what Harry slept. How many more hours did Harry sleep than James?",
+      "prompt_tokens": 30,
+      "token_ids": [
+        1374,
+        867,
+        517,
+        2250,
+        750,
+        3700,
+        21256,
+        30,
+        1374,
+        867,
+        517,
+        750,
+        3700,
+        21256,
+        30,
+        1374
+      ],
+      "completion": " How many more hours did James slept? How many more did James slept? How",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 419,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3039871000000858
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5209233999994467
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7513441999981296
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9626764999993611
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1653312999987975
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3712366999970982
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5790783999982523
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.7795808000009856
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.9584777999989456
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.12698090000049
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.3004911999960314
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.476456099997449
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.65053149999585
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.7945558999999776
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.889770599998883
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.9551250000004075
+        }
+      ],
+      "seconds": 2.955176900002698,
+      "output_tokens_per_second": 5.4142274866812174,
+      "route": "base",
+      "source_row": 96,
+      "repeat": 0
+    },
+    {
+      "prompt": "Harry slept 9 hours last night. His friend James slept only 2/3 of what Harry slept. How many more hours did Harry sleep than James?",
+      "prompt_tokens": 30,
+      "token_ids": [
+        1374,
+        867,
+        517,
+        2250,
+        750,
+        3700,
+        21256,
+        30,
+        1374,
+        867,
+        517,
+        750,
+        3700,
+        21256,
+        30,
+        1374
+      ],
+      "completion": " How many more hours did James slept? How many more did James slept? How",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 419,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2957287000026554
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.4804149999981746
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6449202000003424
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8023895000005723
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9622355999963474
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1570630999995046
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3230809000015142
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.4874799000026542
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.6719502999985707
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.8216594999976223
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.953962200001115
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.068666099999973
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.166768900002353
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.230560800002422
+        }
+      ],
+      "seconds": 2.2306869000021834,
+      "output_tokens_per_second": 7.172678514400357,
+      "route": "trained",
+      "source_row": 96,
+      "repeat": 0
+    },
+    {
+      "prompt": "Harry slept 9 hours last night. His friend James slept only 2/3 of what Harry slept. How many more hours did Harry sleep than James?",
+      "prompt_tokens": 30,
+      "token_ids": [
+        198,
+        198,
+        18308,
+        21256,
+        860,
+        2250,
+        938,
+        1755,
+        13,
+        2399,
+        1545,
+        3700,
+        21256,
+        691,
+        362,
+        14
+      ],
+      "completion": "\n\nHarry slept 9 hours last night. His friend James slept only 2/",
+      "finish_reason": "length",
+      "target_verification": "block",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 419,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.06313099999533733
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.09111169999960111
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.11416929999541026
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.15083669999876292
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.17240649999439484
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.19003949999751057
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2074808999968809
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.23068829999829177
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2520812000002479
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2701748999970732
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.291449600001215
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.31434839999565156
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.33085709999431856
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.34713840000040364
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3636125999983051
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.38933299999916926
+        }
+      ],
+      "seconds": 0.3893785999971442,
+      "output_tokens_per_second": 41.09111286577472,
+      "route": "dense_direct",
+      "source_row": 96,
+      "repeat": 0
+    },
+    {
+      "prompt": "When Freda cooks canned tomatoes into sauce, they lose half their volume. Each 16 ounce can of tomatoes that she uses contains three tomatoes. Freda\u2019s last batch of tomato sauce made 32 ounces of sauce. How many tomatoes did Freda use?",
+      "prompt_tokens": 52,
+      "token_ids": [
+        8559,
+        64,
+        38383,
+        23972,
+        656,
+        10746,
+        13,
+        8559,
+        64,
+        38383,
+        23972,
+        656,
+        10746,
+        13,
+        8559,
+        64
+      ],
+      "completion": " Freda cooks tomatoes into sauce. Freda cooks tomatoes into sauce. Freda",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 420,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2291834999996354
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.38807570000062697
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5503634999986389
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7111543999999412
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8838762000013958
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0481202000009944
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2163086000000476
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3709920000037528
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5270877000002656
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.6937713000006624
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.8566786000010325
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.0133025999966776
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.143797700002324
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.2755833999981405
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.3745928999996977
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.4350703000018257
+        }
+      ],
+      "seconds": 2.435109400001238,
+      "output_tokens_per_second": 6.57054668672868,
+      "route": "base",
+      "source_row": 97,
+      "repeat": 0
+    },
+    {
+      "prompt": "When Freda cooks canned tomatoes into sauce, they lose half their volume. Each 16 ounce can of tomatoes that she uses contains three tomatoes. Freda\u2019s last batch of tomato sauce made 32 ounces of sauce. How many tomatoes did Freda use?",
+      "prompt_tokens": 52,
+      "token_ids": [
+        8559,
+        64,
+        38383,
+        23972,
+        656,
+        10746,
+        13,
+        8559,
+        64,
+        38383,
+        23972,
+        656,
+        10746,
+        13,
+        8559,
+        64
+      ],
+      "completion": " Freda cooks tomatoes into sauce. Freda cooks tomatoes into sauce. Freda",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 420,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.25557730000582524
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4249292000022251
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6072655000025406
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7750467000005301
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9745786000057706
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1512651000011829
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.333652000001166
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.4917642000000342
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.6525642000051448
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.8032543000008445
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.96629170000233
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.1325415000028443
+        },
+        {
+          "proposed": 2,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 2.244997300003888
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.3161682999998447
+        }
+      ],
+      "seconds": 2.316223900001205,
+      "output_tokens_per_second": 6.907795053833818,
+      "route": "trained",
+      "source_row": 97,
+      "repeat": 0
+    },
+    {
+      "prompt": "When Freda cooks canned tomatoes into sauce, they lose half their volume. Each 16 ounce can of tomatoes that she uses contains three tomatoes. Freda\u2019s last batch of tomato sauce made 32 ounces of sauce. How many tomatoes did Freda use?",
+      "prompt_tokens": 52,
+      "token_ids": [
+        198,
+        198,
+        30847,
+        64,
+        447,
+        247,
+        82,
+        23972,
+        389,
+        257,
+        1049,
+        2723,
+        286,
+        7532,
+        13,
+        1119
+      ],
+      "completion": "\n\nFreda\u2019s tomatoes are a great source of protein. They",
+      "finish_reason": "length",
+      "target_verification": "block",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 420,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.07476690000476083
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.10637819999828935
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.12720160000026226
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.14429999999993015
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.17316120000032242
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1932849000004353
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.21250529999815626
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2360737999988487
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2589153000008082
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2785701000029803
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.29820420000032755
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3258590000041295
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3468859999993583
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3673038000051747
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.40768219999881694
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.433251400005247
+        }
+      ],
+      "seconds": 0.43329780000203755,
+      "output_tokens_per_second": 36.926104863502104,
+      "route": "dense_direct",
+      "source_row": 97,
+      "repeat": 0
+    },
+    {
+      "prompt": "When Freda cooks canned tomatoes into sauce, they lose half their volume. Each 16 ounce can of tomatoes that she uses contains three tomatoes. Freda\u2019s last batch of tomato sauce made 32 ounces of sauce. How many tomatoes did Freda use?",
+      "prompt_tokens": 52,
+      "token_ids": [
+        8559,
+        64,
+        38383,
+        23972,
+        656,
+        10746,
+        13,
+        8559,
+        64,
+        38383,
+        23972,
+        656,
+        10746,
+        13,
+        8559,
+        64
+      ],
+      "completion": " Freda cooks tomatoes into sauce. Freda cooks tomatoes into sauce. Freda",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 420,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.05684669999754988
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.10770849999971688
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.16725310000038007
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.22789799999736715
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.28371879999758676
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.33848009999928763
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4047917999996571
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.46323000000120373
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5222330999968108
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5844242999955895
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6451182999953744
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7131920999963768
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7710660000011558
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8230537999988883
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8768694999962463
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.9332304999988992
+        }
+      ],
+      "seconds": 0.9332714999982272,
+      "output_tokens_per_second": 17.14399293242148,
+      "route": "direct",
+      "source_row": 97,
+      "repeat": 0
+    },
+    {
+      "prompt": "Cars have lined up on the motorway. Some of the cars drive through in the first 15 minutes of the traffic jam, then 20 more cars drive through in the remaining 15 minutes of the jam. 5 cars from the line take an exit so they don't have to drive through the traffic jam. If there were originally 30 cars on the motorway, how many cars drove through the traffic jam in the first 15 minutes?",
+      "prompt_tokens": 86,
+      "token_ids": [
+        1374,
+        867,
+        5006,
+        547,
+        19584,
+        319,
+        262,
+        5584,
+        1014,
+        30,
+        1374,
+        867,
+        5006,
+        547,
+        19584,
+        319
+      ],
+      "completion": " How many cars were parked on the motorway? How many cars were parked on",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 421,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.23491719999583438
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 0.4048292000006768
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5632589999950142
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7208651999972062
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.8898016999955871
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.0774852999966242
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2485392999951728
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.4290489999984857
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.623120199998084
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.8346163999958662
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.9617576999953599
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.0466414999973495
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.106142799995723
+        }
+      ],
+      "seconds": 2.106189300000551,
+      "output_tokens_per_second": 7.596658097159554,
+      "route": "trained",
+      "source_row": 98,
+      "repeat": 0
+    },
+    {
+      "prompt": "Cars have lined up on the motorway. Some of the cars drive through in the first 15 minutes of the traffic jam, then 20 more cars drive through in the remaining 15 minutes of the jam. 5 cars from the line take an exit so they don't have to drive through the traffic jam. If there were originally 30 cars on the motorway, how many cars drove through the traffic jam in the first 15 minutes?",
+      "prompt_tokens": 86,
+      "token_ids": [
+        198,
+        198,
+        464,
+        4979,
+        16853,
+        318,
+        257,
+        1917,
+        329,
+        262,
+        6643,
+        13,
+        383,
+        6643,
+        389,
+        407
+      ],
+      "completion": "\n\nThe traffic jam is a problem for the drivers. The drivers are not",
+      "finish_reason": "length",
+      "target_verification": "block",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 421,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.05012859999987995
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.07762280000315513
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.09849799999938114
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.12490470000193454
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1541261000020313
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.18078900000546128
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.20652720000362024
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.23375920000398764
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.26263870000548195
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.28607950000150595
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.31833349999942584
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.33809910000127275
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3596735000028275
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3910801000020001
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.4132530000060797
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.43724740000470774
+        }
+      ],
+      "seconds": 0.4372972000055597,
+      "output_tokens_per_second": 36.58838885727276,
+      "route": "dense_direct",
+      "source_row": 98,
+      "repeat": 0
+    },
+    {
+      "prompt": "Cars have lined up on the motorway. Some of the cars drive through in the first 15 minutes of the traffic jam, then 20 more cars drive through in the remaining 15 minutes of the jam. 5 cars from the line take an exit so they don't have to drive through the traffic jam. If there were originally 30 cars on the motorway, how many cars drove through the traffic jam in the first 15 minutes?",
+      "prompt_tokens": 86,
+      "token_ids": [
+        1374,
+        867,
+        5006,
+        547,
+        19584,
+        319,
+        262,
+        5584,
+        1014,
+        30,
+        1374,
+        867,
+        5006,
+        547,
+        19584,
+        319
+      ],
+      "completion": " How many cars were parked on the motorway? How many cars were parked on",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 421,
+      "steps": [
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.06851950000418583
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.1397547000015038
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.2067730000053416
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.28194620000431314
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.3525484000056167
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.438438800003496
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5134691999992356
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5936236000052304
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6673565000019153
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7278255000055651
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.7780554000055417
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0463025000062771
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1003245000028983
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.1480740000042715
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.209484999999404
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.2645329000006313
+        }
+      ],
+      "seconds": 1.2645776999997906,
+      "output_tokens_per_second": 12.652445160153187,
+      "route": "direct",
+      "source_row": 98,
+      "repeat": 0
+    },
+    {
+      "prompt": "Cars have lined up on the motorway. Some of the cars drive through in the first 15 minutes of the traffic jam, then 20 more cars drive through in the remaining 15 minutes of the jam. 5 cars from the line take an exit so they don't have to drive through the traffic jam. If there were originally 30 cars on the motorway, how many cars drove through the traffic jam in the first 15 minutes?",
+      "prompt_tokens": 86,
+      "token_ids": [
+        1374,
+        867,
+        5006,
+        547,
+        19584,
+        319,
+        262,
+        5584,
+        1014,
+        30,
+        1374,
+        867,
+        5006,
+        547,
+        19584,
+        319
+      ],
+      "completion": " How many cars were parked on the motorway? How many cars were parked on",
+      "finish_reason": "length",
+      "target_verification": "prefix_attention",
+      "draft_routing": null,
+      "relaxation_spent": null,
+      "policy": {
+        "temperature": 0.0,
+        "low_temperature": 0.2,
+        "reference_entropy": 0.0,
+        "window": 16,
+        "reset": false,
+        "beta": 0.0,
+        "relaxation_budget": null
+      },
+      "seed": 421,
+      "steps": [
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.21941359999618726
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.36324889999377774
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.5279917999941972
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.6880053999993834
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 0.856201599999622
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.0327338999995845
+        },
+        {
+          "proposed": 4,
+          "accepted": 1,
+          "emitted": 2,
+          "ready_seconds": 1.21388389999629
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.3824165999976685
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.5604591999945114
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.739436799995019
+        },
+        {
+          "proposed": 4,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 1.9026020999954198
+        },
+        {
+          "proposed": 3,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.0564236999998684
+        },
+        {
+          "proposed": 2,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.182230399994296
+        },
+        {
+          "proposed": 1,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.2793916999944486
+        },
+        {
+          "proposed": 0,
+          "accepted": 0,
+          "emitted": 1,
+          "ready_seconds": 2.3386463999995613
+        }
+      ],
+      "seconds": 2.3386874999996508,
+      "output_tokens_per_second": 6.841444186109683,
+      "route": "base",
+      "source_row": 98,
+      "repeat": 0
+    }
+  ],
+  "summary": {
+    "base": {
+      "tokens_per_second": 6.210397556267783,
+      "ratio_to_direct": 0.4261783368960011,
+      "paired_prompt_bootstrap_95": [
+        0.3708989468614471,
+        0.5407211095967202
+      ],
+      "accepted": 1,
+      "proposed": 158,
+      "rounds": 47,
+      "tokens": 48
+    },
+    "dense_direct": {
+      "tokens_per_second": 38.09603629776002,
+      "ratio_to_direct": 2.6142779499395057,
+      "paired_prompt_bootstrap_95": [
+        2.1538800796907775,
+        2.891803789239247
+      ],
+      "accepted": 0,
+      "proposed": 0,
+      "rounds": 48,
+      "tokens": 48
+    },
+    "direct": {
+      "tokens_per_second": 14.572297600812325,
+      "ratio_to_direct": 1.0,
+      "paired_prompt_bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "accepted": 0,
+      "proposed": 0,
+      "rounds": 48,
+      "tokens": 48
+    },
+    "trained": {
+      "tokens_per_second": 7.214681769175783,
+      "ratio_to_direct": 0.4950956923068607,
+      "paired_prompt_bootstrap_95": [
+        0.4029280157232389,
+        0.6004102765119259
+      ],
+      "accepted": 7,
+      "proposed": 138,
+      "rounds": 41,
+      "tokens": 48
+    }
+  }
+}

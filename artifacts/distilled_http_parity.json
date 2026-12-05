@@ -1,0 +1,243 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.13.0+cu130",
+  "dtype": "float16",
+  "precision": "rowwise_w4a4",
+  "target_revision": "21def0189f5705e2521767faed922f1f15e7d7db",
+  "draft_revision": "TinyStories-gptneo-rowwise-seed109-v1",
+  "max_new_tokens": 16,
+  "packed_projections": 72,
+  "cases": [
+    {
+      "index": 0,
+      "prompt": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+      "direct": [
+        1374,
+        881,
+        857,
+        673,
+        5160,
+        30,
+        198,
+        198,
+        464,
+        6714,
+        22876,
+        45637,
+        198,
+        4023,
+        1378,
+        2503
+      ],
+      "speculative": [
+        1374,
+        881,
+        857,
+        673,
+        5160,
+        30,
+        198,
+        198,
+        464,
+        6714,
+        22876,
+        45637,
+        198,
+        4023,
+        1378,
+        2503
+      ],
+      "matches": 16,
+      "compared": 16,
+      "transformers_greedy": [
+        1374,
+        881,
+        857,
+        673,
+        5160,
+        30,
+        198,
+        198,
+        464,
+        6714,
+        22876,
+        45637,
+        198,
+        4023,
+        1378,
+        2503
+      ],
+      "transformers_matches": 16,
+      "transformers_compared": 16
+    },
+    {
+      "index": 1,
+      "prompt": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+      "direct": [
+        220,
+        1374,
+        867,
+        24667,
+        286,
+        4171,
+        13608,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034
+      ],
+      "speculative": [
+        220,
+        1374,
+        867,
+        24667,
+        286,
+        4171,
+        13608,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034
+      ],
+      "matches": 16,
+      "compared": 16,
+      "transformers_greedy": [
+        220,
+        1374,
+        867,
+        24667,
+        286,
+        4171,
+        13608,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034,
+        24034
+      ],
+      "transformers_matches": 16,
+      "transformers_compared": 16
+    },
+    {
+      "index": 2,
+      "prompt": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?",
+      "direct": [
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220
+      ],
+      "speculative": [
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220
+      ],
+      "matches": 16,
+      "compared": 16,
+      "transformers_greedy": [
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220
+      ],
+      "transformers_matches": 16,
+      "transformers_compared": 16
+    }
+  ],
+  "health": {
+    "model": "target",
+    "status": "ready"
+  },
+  "http_completion": {
+    "id": "cmpl-a6cd873e501e4f38814cf72eabdbe471",
+    "object": "text_completion",
+    "model": "target",
+    "choices": [
+      {
+        "index": 0,
+        "text": " Visit her gardeners' market. One",
+        "finish_reason": "length"
+      }
+    ],
+    "relaxation_spent": 0.1,
+    "usage": {
+      "prompt_tokens": 65,
+      "completion_tokens": 8,
+      "total_tokens": 73
+    }
+  },
+  "adaptive_http_completion": {
+    "id": "cmpl-65f10b6926aa44d5bb7dd50fe4e12abf",
+    "object": "text_completion",
+    "model": "target",
+    "choices": [
+      {
+        "index": 0,
+        "text": " How much does she earn?\n\nThe Dailyurdyauldron\nhttp://www",
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 65,
+      "completion_tokens": 16,
+      "total_tokens": 81
+    }
+  },
+  "zero_budget_identical": true,
+  "aligned_agreement": 1.0,
+  "identical_sequences": 3,
+  "transformers_aligned_agreement": 1.0,
+  "finished": true,
+  "passes_99_percent": true
+}
